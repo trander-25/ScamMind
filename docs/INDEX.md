@@ -1,5 +1,8 @@
 # Product MVP
 
+[Saved HTML design review](validation/SAVED_HTML_DESIGN_REVIEW.md) ghi source MoMo user cung cấp
+và visual revision mới nhất: artwork gốc ScamMind, palette/style/font đối chiếu source; không retest.
+
 [Design System](frontend/DESIGN_SYSTEM.md), [Components](frontend/COMPONENTS.md),
 [Performance](frontend/PERFORMANCE.md) và [UI system review](validation/UI_SYSTEM_REVIEW.md)
 là nguồn hiện hành cho frontend refactor ngày 30/11/2026. Giữ frontend thuần, có static build

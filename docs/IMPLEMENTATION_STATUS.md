@@ -1,5 +1,10 @@
 # ScamMind product status
 
+Saved-HTML visual revision: đối chiếu HTML MoMo do user cung cấp, cập nhật palette/display font,
+key visual riêng, Landing và chat. Đã build và xem bản render desktop/tablet/mobile/English.
+Không retest hoặc gọi AI inference; metrics cũ không đại diện bản visual mới.
+[Current visual source/scope](validation/SAVED_HTML_DESIGN_REVIEW.md).
+
 UI update 30/11/2026: central tokens, native reusable components, Lucide subset, CSS consolidation,
 esbuild static build và lazy Simulator đã implement. Common JS khoảng 13,5KB gzip; lab trước lượt visual polish cuối
 Lighthouse Performance 99–100, Accessibility/Best Practices/SEO 100 cho bốn route ở mobile/desktop.

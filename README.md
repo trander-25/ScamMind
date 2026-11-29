@@ -135,3 +135,5 @@ Một worker, 6 active turns, cache payload64MiB, external PostgreSQL/DeepSeek t
 sự việc đã bỏ, lịch sử chat giữ nguyên. Hosting/TLS/Linux resource SLO chưa được verify trên VPS.
 
 Frontend 30/11: [Design System](docs/frontend/DESIGN_SYSTEM.md), [Components](docs/frontend/COMPONENTS.md), [Performance](docs/frontend/PERFORMANCE.md), [actual UI review](docs/validation/UI_SYSTEM_REVIEW.md). Static build: npm ci --prefix scripts/frontend --ignore-scripts rồi node scripts/build_frontend.cjs; launcher tự build khi tools đã cài.
+
+Visual revision theo HTML MoMo do user cung cấp: [reference/scope](docs/validation/SAVED_HTML_DESIGN_REVIEW.md). Artwork conversation và font Nunito mở là assets riêng của ScamMind; không retest ở lượt visual này.

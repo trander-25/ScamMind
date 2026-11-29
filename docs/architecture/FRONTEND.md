@@ -67,3 +67,10 @@ câu user có thể hỏi tiếp, tối đa ba, ưu tiên trước quick_replies
 Policy terminal không tự đóng chat; Simulator đọc decision.terminal riêng để hiển thị quyết định.
 Busy admission 503/service_busy hoặc queue timeout giữ input, không tự POST lại. Font 400/600/700
 đã tự host theo Design System 30/11, chat 16px/1,7. Các ảnh và kiểm tra thật ở [VPS review](../validation/VPS_DEMO_REVIEW.md).
+
+## Saved HTML visual revision
+
+Runtime palette/typography/composition hiện tại theo saved HTML do user cung cấp; Nunito700
+cho display, Be Vietnam Pro cho body. conversation-glass.webp là artwork riêng cho hero/empty
+state. Header CTA dùng routing hiện có và ẩn ở <=55rem. Không thay API/business flow.
+[Provenance/scope](../validation/SAVED_HTML_DESIGN_REVIEW.md); lần này chỉ build/visual review, không retest.

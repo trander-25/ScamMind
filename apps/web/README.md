@@ -31,3 +31,7 @@ khi startup, fallback source nếu chưa build; không sửa generated files. Bu
 
 [Design System](../../docs/frontend/DESIGN_SYSTEM.md) · [Components](../../docs/frontend/COMPONENTS.md) ·
 [Performance](../../docs/frontend/PERFORMANCE.md) · [Actual review](../../docs/validation/UI_SYSTEM_REVIEW.md).
+
+Visual revision mới nhất dựa trên HTML MoMo user cung cấp: Nunito display, conversation-glass
+artwork riêng, pink/white/dark chapters và chat surfaces. Xem docs/validation/SAVED_HTML_DESIGN_REVIEW.md.
+Không lấy font/logos/photos độc quyền từ nguồn vào runtime.

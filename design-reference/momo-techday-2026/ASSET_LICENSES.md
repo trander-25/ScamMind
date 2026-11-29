@@ -15,3 +15,16 @@ Medium/semibold 500/600 được lấy từ Google Fonts CSS API cho family Be V
 Ngày 30/11: runtime giữ sáu font files 400/600/700, bỏ 500/800; license OFL không đổi.
 Thêm 11 Lucide Static glyphs từ 1.84.0, integrity SHA-512 kiểm với npm registry; notice ISC/MIT
 giữ nguyên tại apps/web/media/LICENSE-Lucide.txt. Không phân phối package icon đầy đủ.
+
+
+## Saved HTML revision — 30/11/2026
+
+HTML mới do user cung cấp được giữ cục bộ, không đưa original/embedded resources vào web root.
+Source hash/scope tại docs/validation/SAVED_HTML_DESIGN_REVIEW.md. Không tái phân phối font
+Momo Trust, sponsor logos hoặc ảnh nhân sự từ snapshot.
+
+- conversation-glass.webp: artwork mới tạo riêng cho ScamMind bằng image generation, không
+  là asset gốc MoMo; RGBA1080×720, 93.430 bytes. Dùng cho hero và empty state.
+- Nunito700 Latin/Vietnamese: tải từ official Google Fonts CSS, OFL tại media/OFL-Nunito.txt;
+  upstream https://github.com/google/fonts/tree/main/ofl/nunito. Tổng22.188 bytes.
+- decision-shield.webp là artwork hero cũ, đã gỡ khỏi source/runtime; bản cũ còn trong Git history.

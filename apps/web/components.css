@@ -10,7 +10,7 @@
 :is(.ui-button, .button, .sim-button, .icon-button, .language-toggle):hover:not(:disabled) { background: var(--surface-muted); border-color: var(--color-neutral-300); }
 :is(.ui-button, .button, .sim-button):active:not(:disabled) { transform: translateY(1px); }
 .ui-button[data-variant="primary"], .button.solid, .sim-button.primary { color: var(--surface); background: var(--brand); border-color: transparent; box-shadow: var(--shadow-control); }
-.ui-button[data-variant="primary"]:hover:not(:disabled), .button.solid:hover:not(:disabled), .sim-button.primary:hover:not(:disabled) { background: var(--brand-dark); }
+.ui-button[data-variant="primary"]:hover:not(:disabled), .button.solid:hover:not(:disabled), .sim-button.primary:hover:not(:disabled) { background: var(--brand-dark); transform: translateY(-2px); box-shadow: var(--shadow-brand); }
 .ui-button[data-variant="secondary"], .button.outline, .sim-button.secondary { color: var(--ink); }
 .ui-button[data-variant="ghost"], .sim-button.ghost { background: transparent; border-color: transparent; color: var(--muted); box-shadow: none; }
 .ui-button[data-variant="danger"] { color: var(--danger); background: var(--danger-surface); }

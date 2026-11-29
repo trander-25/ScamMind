@@ -1,21 +1,21 @@
 /* Runtime source of truth. Light surfaces for reading and operation; brand contrast for marketing. */
 :root {
   color-scheme: light;
-  --color-brand-50: #fff0f8;
-  --color-brand-100: #fbe0ef;
-  --color-brand-500: #c1177c;
-  --color-brand-600: #a50064;
-  --color-brand-800: #720944;
-  --color-plum-950: #311026;
+  --color-brand-50: #fef1f9;
+  --color-brand-100: #fee5f6;
+  --color-brand-500: #eb2f96;
+  --color-brand-600: #d42a87;
+  --color-brand-800: #a50064;
+  --color-plum-950: #2e0319;
   --color-neutral-0: #fff;
-  --color-neutral-25: #fdfbfc;
-  --color-neutral-50: #f8f5f7;
+  --color-neutral-25: #fff;
+  --color-neutral-50: #fff8fc;
   --color-neutral-100: #f1eaef;
-  --color-neutral-200: #e7dce4;
+  --color-neutral-200: #eddae7;
   --color-neutral-300: #d4c4cf;
   --color-neutral-500: #756471;
-  --color-neutral-600: #65515e;
-  --color-neutral-900: #281526;
+  --color-neutral-600: #6b5d66;
+  --color-neutral-900: #2a0a1d;
 
   --brand: var(--color-brand-600);
   --brand-dark: var(--color-brand-800);
@@ -38,19 +38,24 @@
   --elevated: #754806;
   --elevated-surface: #fff4df;
   --scrim: #28152666;
-  --hero-background: linear-gradient(118deg, #311026, #68113f 66%, #982564);
+  --hero-background: radial-gradient(ellipse at 95% 8%, #ff8aca 0%, transparent 46%), linear-gradient(118deg, #430425 9%, #a50064 58%, #e71686 100%);
   --hero-ink: #fff;
-  --hero-muted: #f9dfed;
+  --hero-muted: #ffe5f2;
+  --ambient-background: radial-gradient(ellipse at 55% 0, #ffd3e9 0, transparent 57%), linear-gradient(150deg, #fff8fc, #fff 65%, #f2f9ff);
+  --stage-background: radial-gradient(ellipse at 65% 0, #8b104e 0, transparent 65%), #2e0319;
+  --workspace-background: radial-gradient(ellipse at 45% 0, #ffe1f1 0, transparent 62%), #fff8fc;
+  --border-interactive: #edb3d2;
 
   --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-display: "Nunito", "Be Vietnam Pro", sans-serif;
   --font-mono: Consolas, ui-monospace, monospace;
   --text-xs: .75rem;
   --text-sm: .875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
-  --text-2xl: clamp(1.65rem, 3vw, 2.5rem);
-  --text-display: clamp(2.8rem, 5vw, 4.75rem);
+  --text-2xl: clamp(2rem, 3.5vw, 3.25rem);
+  --text-display: clamp(3rem, 5vw, 5rem);
   --weight-regular: 400;
   --weight-semibold: 600;
   --weight-bold: 700;
@@ -70,11 +75,12 @@
   --space-16: 4rem;
   --space-section: clamp(3.5rem, 7vw, 6rem);
   --radius-sm: .5rem;
-  --radius-control: .5rem;
-  --radius-card: .75rem;
+  --radius-control: .625rem;
+  --radius-card: 1.25rem;
   --radius-pill: 99rem;
   --shadow-sm: 0 2px 8px #28152608;
   --shadow-control: 0 1px 2px #28152614, inset 0 1px 0 #ffffff1a;
+  --shadow-brand: 0 10px 24px #a5006424;
   --shadow-card: 0 12px 32px #2815260d;
   --shadow-overlay: 0 24px 72px #28152633;
   --ease: cubic-bezier(.2,.7,.22,1);
@@ -86,10 +92,9 @@
   --phone-width: 26rem;
   --phone-radius: 2.5rem;
   --phone-bezel: 8px;
-  --hero-art-mask: radial-gradient(ellipse closest-side, black 70%, transparent);
-  --wrap: 80rem;
+  --wrap: 85rem;
   --gutter: clamp(1rem, 3vw, 3rem);
-  --header-height: 4.5rem;
+  --header-height: 4rem;
 }
 
 /* Breakpoints: compact <=42rem; tablet <=55rem; workspace stack <=68rem.

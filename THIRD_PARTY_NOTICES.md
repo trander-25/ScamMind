@@ -24,3 +24,7 @@ chỉ lấy package metadata, README và tài liệu mapping. Raw/source assets 
 Runtime dependencies sử dụng giấy phép upstream của FastAPI, SQLAlchemy, Psycopg,
 HTTPX, Pydantic, certifi, Uvicorn. `uv.lock` pin phiên bản. Khi phân phối binary image,
 cần giữ license notices được đóng gói cùng các installed distributions.
+
+Saved-HTML design revision thêm Nunito700 Latin/Vietnamese (OFL notice media/OFL-Nunito.txt)
+và artwork conversation-glass.webp tạo mới cho ScamMind. Không phân phối proprietary MoMo
+font, logo hoặc nhân sự từ nguồn HTML. Xem docs/validation/SAVED_HTML_DESIGN_REVIEW.md.

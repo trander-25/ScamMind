@@ -17,7 +17,7 @@ window.ScamMindCopy = {
   heroA: ['Yên tâm hơn', 'Pause and check'],
   heroB: ['trước khi chuyển tiền.', 'before you pay.'],
   tagline: ['Bảo vệ quyết định, không chỉ giao dịch.', 'Protect decisions, beyond transactions.'],
-  heroBody: ['AI phòng vệ nhận thức giúp người dùng nhận diện dấu hiệu thao túng và xác minh trước giao dịch, kể cả khi người nhận chưa có trong cơ sở dữ liệu cảnh báo.', 'Cognitive defense AI helps people recognise manipulation and verify before payment, including when a recipient has no warning history.'],
+  heroBody: ['Một tin nhắn lạ, một yêu cầu chuyển tiền gấp. Cùng ScamMind nhìn rõ điều cần xác minh trước khi quyết định.', 'An unexpected message. An urgent payment request. Let ScamMind help you see what needs verifying before you decide.'],
   startChat: ['Sử dụng trợ lý AI', 'Use the AI assistant'],
   tryDemo: ['Trải nghiệm mô phỏng giao dịch', 'Try a simulated transfer'],
   starterTransfer: ['Tôi sắp chuyển tiền.', 'I am about to send money.'],

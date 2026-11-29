@@ -1,5 +1,8 @@
 # Product MVP ngày 2026-11-29
 
+Visual revision mới dựa trên saved HTML MoMo đã implement; xem docs/validation/SAVED_HTML_DESIGN_REVIEW.md.
+Không mở phase/backend work hoặc retest khi chỉ chỉnh visual theo yêu cầu hiện tại.
+
 Ngày 30/11: refactor UI theo [Design System](docs/frontend/DESIGN_SYSTEM.md), primitives dùng
 chung, route feature lazy và production static build. Bốn route đã được kiểm tra trước/sau
 với Lighthouse, axe và browser fixtures. [Actual review](docs/validation/UI_SYSTEM_REVIEW.md).

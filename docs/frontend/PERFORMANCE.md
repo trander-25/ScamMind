@@ -38,8 +38,9 @@ mọi lần sửa source phải build lại. Dist/generated reports/node_modules
 
 Build bundle/minify common client và CSS, giữ hai Simulator scripts tách riêng. Source HTML có
 tiếng Việt mặc định ngay từ build; boot.js chọn đúng surface trước app init để giảm layout shift.
-Chỉ regular font được preload; six WOFF2 subsets/weights tự host. Hero art không tải ở route
-khác hoặc mobile nơi nó không hiển thị. Nội dung chính không lazy; Simulator tải khi thật sự mở.
+Chỉ regular font được preload; eight WOFF2 files tự host: Be Vietnam Pro400/600/700 và Nunito700, mỗi loại Latin/Vietnamese.
+Conversation artwork hiển thị ở hero kể cả mobile và chat empty state; các bề mặt này dùng chung
+WebP93KB, không có animation runtime engine hoặc canvas. Nội dung chính không lazy; Simulator tải khi thật sự mở.
 
 Static assets dùng ETag/revalidation public, max-age=0; không immutable-cache file chưa có hash.
 HTML, API/session/SSE và lỗi tiếp tục no-store. Caddy template nén zstd/gzip chỉ public UI paths;
@@ -72,3 +73,6 @@ Artifacts ở local/design-system-review; metrics đã đối chiếu ở báo c
 - Chỉ claim smooth low-end khi đã đo thiết bị thật; lab CPU/network throttling là bằng chứng giới hạn.
 
 [Kết quả thực](../validation/UI_SYSTEM_REVIEW.md) · [Design System](DESIGN_SYSTEM.md).
+
+Saved-HTML revision sau các số đo lab đã thêm Nunito22KB và WebP93KB, thay palette/visual.
+Không áp điểm số cũ cho bản mới khi chưa đo lại. Xem SAVED_HTML_DESIGN_REVIEW.md.

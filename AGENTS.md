@@ -1,5 +1,10 @@
 # UI task ngày 2026-11-30
 
+Visual authority hiện tại: docs/validation/SAVED_HTML_DESIGN_REVIEW.md + docs/frontend/DESIGN_SYSTEM.md.
+User cung cấp HTML MoMo để tham khảo, đã chỉnh palette/chapters/header/font. Artwork conversation-glass
+là hình mới riêng cho ScamMind; không đưa proprietary embedded MoMo assets vào repo. Display Nunito700
+OFL, body Be Vietnam Pro. Chỉ build và xem screenshot, không chạy thêm tests theo yêu cầu user.
+
 UI đã refactor trên develop theo docs/frontend/DESIGN_SYSTEM.md, COMPONENTS.md và PERFORMANCE.md.
 Đọc thêm apps/web/AGENTS.md. Tokens runtime ở apps/web/tokens.css; primitives ở components.js/css.
 client.js là common entry, Simulator lazy. Có optional esbuild static build trong apps/web/dist;

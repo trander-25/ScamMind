@@ -1,8 +1,8 @@
 # ScamMind Design System
 
 Ngày 30/11/2026. Áp dụng cho Trang chủ, Trợ lý AI, Mô phỏng giao dịch và Developers.
-Đây là refinement của thương hiệu ScamMind hiện có: giữ magenta và hình khiên, làm bề mặt
-thao tác nhẹ hơn. Không đổi framework, API, authorization hoặc logic phân tích.
+Tham chiếu hiện hành là bản HTML MoMo TechDay do user cung cấp; palette, typography và bố cục
+được đối chiếu trực tiếp. Giữ brand ScamMind, thay key visual bằng artwork conversation riêng. Không đổi framework, API, authorization hoặc logic phân tích.
 
 ## Nguồn chuẩn và thứ tự
 
@@ -24,14 +24,14 @@ không duy trì thêm một bảng màu JSON độc lập có nguy cơ lệch ru
 
 | Vai trò | Token | Giá trị |
 | --- | --- | --- |
-| Primary action | --brand | #a50064 |
-| Primary hover / brand text | --brand-dark | #720944 |
-| Selected / user bubble | --pink-light | #fff0f8 |
-| Nội dung chính | --ink | #281526 |
-| Nội dung phụ | --muted | #65515e |
-| Nền trang / mặt phẳng | --paper / --surface | #fdfbfc / #ffffff |
-| Nền thao tác phụ | --surface-muted | #f8f5f7 |
-| Border | --line | #e7dce4 |
+| Primary action | --brand | #d42a87 |
+| Primary hover / brand text | --brand-dark | #a50064 |
+| Selected / user bubble | --pink-light | #fef1f9 |
+| Nội dung chính | --ink | #2a0a1d |
+| Nội dung phụ | --muted | #6b5d66 |
+| Nền trang / mặt phẳng | --paper / --surface | #ffffff / #ffffff |
+| Nền thao tác phụ | --surface-muted | #fff8fc |
+| Border | --line | #eddae7 |
 | Success | --success / --success-surface | #126044 / #eaf7ef |
 | Warning | --warning / --warning-surface | #82321e / #fff3e9 |
 | Error | --danger / --danger-surface | #941d3e / #fff0f3 |
@@ -42,7 +42,8 @@ hiện tại cho đọc hội thoại; chưa thêm dark theme hoặc nút theme 
 
 ## Typography
 
-Be Vietnam Pro tự host WOFF2, hai unicode subsets Latin/Vietnamese, ba weights **400/600/700**.
+Body dùng Be Vietnam Pro tự host WOFF2, hai unicode subsets Latin/Vietnamese, ba weights **400/600/700**.
+Display dùng Nunito700, thêm hai WOFF2 Latin/Vietnamese theo OFL, thay cho font độc quyền của nguồn.
 Đã bỏ 500/800 và bốn font files tương ứng; 600 dùng cho controls/emphasis, 700 cho wordmark/display.
 Không dùng synthetic bold. Preload regular Latin/Vietnamese, các weight còn lại tải theo nhu cầu.
 
@@ -55,7 +56,7 @@ Không dùng synthetic bold. Preload regular Latin/Vietnamese, các weight còn 
 ## Spacing, hình dạng và phân cấp
 
 Spacing dùng scale 4/8/12/16/20/24/32/40/48/64px và section spacing fluid.
-Radius: 8px cho controls/fields, 12px cho panels/cards. Phone bezel là ngoại lệ
+Radius: 10px cho controls/fields, 20px cho panels/cards. Phone bezel là ngoại lệ
 hình học có token riêng. Feature-specific measures như chiều cao phone/column không phải
 primitive mới; giữ chúng trong feature stylesheet nếu chỉ có một trách nhiệm.
 
@@ -88,6 +89,7 @@ Favicon và hero illustration ScamMind được giữ; không dùng tài nguyên
 [Component API](COMPONENTS.md) · [Performance](PERFORMANCE.md) ·
 [Actual verification](../validation/UI_SYSTEM_REVIEW.md).
 
-Visual polish cuối: navigation underline, secondary button màu ink, context/scenario list phẳng,
-gợi ý chat icon/text và assistant text không có nền bubble. Không chạy lại test sau polish theo
-yêu cầu user; xem report để phân biệt metrics đã đo trước đó.
+Saved-HTML revision: navigation underline, desktop CTA, context cards trên ambient pink, dark defense
+loop, experience cards có nền tương phản. Chat có artwork conversation, toolbar hồng nhạt và user
+bubble hồng. Scenario list và adapter/business logic giữ nguyên. Không retest theo yêu cầu user.
+[Source provenance và actual scope](../validation/SAVED_HTML_DESIGN_REVIEW.md).
