@@ -36,3 +36,13 @@ vẫn atomic SQL. Database rate backend giữ lựa chọn persistent frequency 
 được kiểm tra theo câu và có thể bị từ chối khi final validation fail; chưa là final assessment.
 Adapter metadata dư có audit và không tự sửa facts/enum. Redaction email đã giới hạn độ dài regex
 và bỏ qua scan khi không có @ để tránh độ trễ với chuỗi dài không có khoảng trắng.
+
+## ADR-0014 updates
+
+Cache giữ quyền owner/retention và payload target64MiB, 96 sessions, hai recent replay results.
+Admission 6 active/12 waiting/15s, queue full trả busy và không gọi model. Prompt/schema cache
+chỉ chứa static content, không chia sẻ verdict giữa users. Claim+checkpoint commit atomic.
+Safety checks từng field, giữ scope phủ định trong ngoặc/past disclosure; OTP/PIN dùng word
+boundary. Optional unsupported hypotheses bị quarantine/audit; core grounding không bị bỏ qua.
+Unique case-only quote match được đổi về source span thật, không semantic/fuzzy repair. Model
+HTML không được render, emphasis/bullets dùng text nodes. Không log raw private user/model data.

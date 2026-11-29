@@ -10,6 +10,10 @@ background final save và giới hạn RAM cache một worker.
 SSE, context dài và memory rate limit. [Latency/context review](validation/LATENCY_AND_CONTEXT_REVIEW.md)
 ghi actual live smoke, nguồn benchmark và giới hạn chất lượng/độ trễ.
 
+[VPS demo review](validation/VPS_DEMO_REVIEW.md) và
+[ADR-0014](decisions/0014-vps-cache-and-chat-experience.md) là trạng thái mới nhất trên develop,
+theo cấu hình 2 vCPU/3 GB, khu vực Việt Nam/Singapore, cache và UX chat.
+
 [Frontend TechDay](architecture/FRONTEND.md) mô tả component, tích hợp API, demo và phạm vi kiểm tra.
 
 [Demo guide](DEMO_GUIDE.md) hướng dẫn giám khảo trải nghiệm bốn tab và Cold-start. [Sandbox architecture](architecture/SANDBOX_ARCHITECTURE.md) mô tả Phone Simulator, state machine, fixtures và ranh giới với API.

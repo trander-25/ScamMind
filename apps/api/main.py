@@ -24,7 +24,7 @@ from pipelines.scammind.safety import redact
 from pipelines.scammind.schemas import AnalyzeInput, Evidence, SessionInput, State, TurnInput
 from pipelines.scammind.storage import Conflict, QuotaExceeded, Store
 
-from .interactive import InteractiveSessions
+from .interactive import InteractiveBusy, InteractiveSessions
 from .security import (
     BodyLimitMiddleware,
     MemoryRateLimiter,
@@ -46,6 +46,8 @@ def create_app(
         settings.database_url.get_secret_value(),
         settings.retention_days,
         settings.database_timeout_seconds,
+        settings.database_pool_size,
+        settings.database_max_overflow,
     )
     gateway = provider or DeepSeekGateway(settings, database)
     database.lease_seconds = settings.request_lease_seconds
@@ -61,7 +63,9 @@ def create_app(
             await asyncio.to_thread(database.migrate)
         else:
             # Verify schema and warm the SQL connection before accepting the first visitor.
-            await asyncio.gather(*(asyncio.to_thread(database.ready) for _ in range(3)))
+            await asyncio.gather(
+                *(asyncio.to_thread(database.ready) for _ in range(settings.database_pool_size))
+            )
 
         async def maintenance() -> None:
             while True:
@@ -98,6 +102,12 @@ def create_app(
     @app.exception_handler(QuotaExceeded)
     async def quota(request: Request, exc: QuotaExceeded) -> JSONResponse:
         return JSONResponse(status_code=429, content={"error": "quota_exceeded"})
+
+    @app.exception_handler(InteractiveBusy)
+    async def busy(request: Request, exc: InteractiveBusy) -> JSONResponse:
+        return JSONResponse(
+            status_code=503, content={"error": "service_busy"}, headers={"Retry-After": "5"}
+        )
 
     @app.middleware("http")
     async def security(request: Request, call_next: RequestResponseEndpoint) -> Response:
@@ -181,7 +191,12 @@ def create_app(
             cached = interactive.load(session_id, token)
             if cached is not None:
                 return cached
-            return await asyncio.to_thread(database.load, session_id, token)
+            state = await asyncio.to_thread(database.load, session_id, token)
+            try:
+                await interactive.register(state, token)
+            except QuotaExceeded:
+                pass  # Reads remain available even when every cache slot is busy.
+            return state
         except KeyError as exc:
             raise HTTPException(404, "session_unavailable") from exc
 

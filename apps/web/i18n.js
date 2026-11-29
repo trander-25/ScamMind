@@ -1,4 +1,5 @@
 const copy = {
+  aiBusy: ['Hệ thống đang phục vụ nhiều lượt. Nội dung vẫn còn trong ô chat; bạn có thể gửi lại sau ít giây.', 'The system is busy. Your input is still in the chat box; try again shortly.'],
   storageFailed: ['Chưa đồng bộ được phiên. Hãy giữ nội dung và thử kiểm tra lại sau.', 'The session could not sync. Keep your input and check again later.'],
   aiTimeout: ['AI phản hồi quá thời gian cho phép. Bạn có thể thử một lượt mới.', 'The AI response timed out. You can submit a new turn.'],
   aiContext: ['Nội dung phiên vượt giới hạn xử lý. Hãy mở phiên mới với nội dung ngắn hơn.', 'The session exceeds the context limit. Start a new chat with shorter input.'],
@@ -124,11 +125,14 @@ const copy = {
   activity_joint: ['Phân tích và soạn phản hồi', 'Analysis and response'],
   activity_input_checkpoint: ['Tiếp nhận nội dung', 'Input received'],
   activity_output_adapter: ['Kiểm tra định dạng', 'Format check'],
+  activity_optional_grounding: ['Kiểm tra căn cứ giả thuyết', 'Check hypothesis support'],
+  activity_source_span_adapter: ['Đối chiếu trích dẫn', 'Match source quote'],
   activity_turn: ['Xử lý lượt', 'Turn processing'],
   activity_recovery: ['Khôi phục phiên', 'Session recovery'],
   status_completed: ['Đã hoàn tất', 'Completed'],
   status_failed: ['Chưa hoàn tất', 'Incomplete'],
   status_interrupted: ['Đã gián đoạn', 'Interrupted'],
+  status_quarantined: ['Đã loại phần chưa đủ căn cứ', 'Unsupported content excluded'],
   seconds: ['giây', 'seconds']
 };
 

@@ -2,7 +2,7 @@
 
 ## Entry points và tổ chức
 
-FastAPI phục vụ cùng một HTML tại `/`, `/protect`, `/sandbox` và `/developers`. Bốn mục navigation tương ứng Trang chủ, Trợ lý AI, Mô phỏng giao dịch và Developers. Query cũ `?view=personal|sandbox|report` tiếp tục mở được. Ghi lại sự việc nằm trong sidebar Trợ lý AI. [Hướng dẫn demo](../DEMO_GUIDE.md)
+FastAPI phục vụ cùng một HTML tại `/`, `/protect`, `/sandbox` và `/developers`. Bốn mục navigation tương ứng Trang chủ, Trợ lý AI, Mô phỏng giao dịch và Developers. Query cũ `?view=personal|sandbox|report` tiếp tục mở được. Sidebar tập trung vào lịch sử chat; nút Ghi lại sự việc đã bỏ. Legacy report URLs giữ tương thích. [Hướng dẫn demo](../DEMO_GUIDE.md)
 
 | File | Trách nhiệm |
 | --- | --- |
@@ -54,3 +54,13 @@ provider_timeout và schema/safety validation thay vì gộp mọi trường h�
 Thiết kế hiện tại ưu tiên nền sáng, chữ dễ đọc, primary magenta và một hero có sắc mận. Phone và controls giữ phân cấp fintech, motion chỉ dùng entrance/feedback. Giảm chuyển động tôn trọng prefers-reduced-motion. [Design reference](../../design-reference/momo-techday-2026/DESIGN.md)
 
 Browser validation và kết quả nằm tại [báo cáo kiểm tra](../validation/JUDGE_EXPERIENCE_REVIEW.md). Chạy native bằng `./scripts/start_product.ps1`. Build của frontend là các asset native được FastAPI phục vụ trực tiếp.
+
+## VPS chat profile
+
+Theo [ADR-0014](../decisions/0014-vps-cache-and-chat-experience.md), bubble render paragraph,
+bullet và emphasis bằng text nodes. Shared assessment.js cung cấp renderer và model-suggestion
+selection cho Personal/Simulator. Không render model HTML. suggested_questions từ model là
+câu user có thể hỏi tiếp, tối đa ba, ưu tiên trước quick_replies cũ. Không gọi model riêng cho chips.
+Policy terminal không tự đóng chat; Simulator đọc decision.terminal riêng để hiển thị quyết định.
+Busy admission 503/service_busy hoặc queue timeout giữ input, không tự POST lại. Font 500/600
+đã tự host, chat 16px/1,7. Các ảnh và kiểm tra thật ở [VPS review](../validation/VPS_DEMO_REVIEW.md).

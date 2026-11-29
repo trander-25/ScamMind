@@ -35,7 +35,7 @@ async function main() {
     assert.deepEqual(errors,[]);
     const report = await page.evaluate(()=>({first_text_seconds:window.streamArrivals[0]/1000,
       total_seconds:(performance.now()-window.streamStarted)/1000,text_updates:window.streamArrivals.length,
-      answer:document.querySelector('#messages .bubble:not(.user) p')?.textContent}));
+      answer:document.querySelector('#messages .bubble:not(.user) .message-content')?.innerText}));
     assert(report.text_updates>0 && report.first_text_seconds<report.total_seconds);
     await page.screenshot({path:'local/streaming-native-final.png',fullPage:true});
     await fs.writeFile('local/streaming-native-browser.json',JSON.stringify({passed:true,

@@ -203,7 +203,8 @@ window.ScamMindSimulator = (() => {
   function intervention(screen) {
     screen.append(heading('ScamMind', L('Kiểm tra trước khi chuyển tiền', 'Check before you pay')));
     const response = result?.response;
-    const message = E('div', response?.message || L('Dịch vụ chưa trả lời hoàn chỉnh.', 'The service did not return a complete answer.'), 'intervention-message');
+    const message = E('div', '', 'intervention-message message-content');
+    A.renderMessage(message, response?.message || L('Dịch vụ chưa trả lời hoàn chỉnh.', 'The service did not return a complete answer.'));
     if (result?.decision?.risk_level === 'high') message.classList.add('warning');
     screen.append(E('p', A.risk(result?.decision?.risk_level), 'assessment-label'), message);
     for (const item of response?.verification_checklist || []) screen.append(E('p', '• ' + item, 'verification-line'));
@@ -227,7 +228,7 @@ window.ScamMindSimulator = (() => {
     form.onsubmit = event => { event.preventDefault(); void send(input.value); };
     screen.append(form);
     const replies = E('div', '', 'sim-replies');
-    for (const reply of response?.quick_replies || []) replies.append(button(reply, () => void send(reply), 'secondary'));
+    for (const reply of A.suggestions(response)) replies.append(button(reply, () => void send(reply), 'secondary'));
     screen.append(replies);
     if (response?.optional_evidence_reason) {
       screen.append(E('p', response.optional_evidence_reason, 'muted'),
@@ -279,17 +280,18 @@ window.ScamMindSimulator = (() => {
     entry.pending = null;
     const level = result.context_level;
     if (evolution.at(-1) !== level) evolution.push(level);
-    answer = evidenceDraft = '';
+    if (!['storage_unavailable', 'service_busy'].includes(payload.error)) answer = evidenceDraft = '';
     if (payload.error) {
       const reasons = {
         context_limit: L('Nội dung vượt giới hạn xử lý. Hãy mở phiên mới với nội dung ngắn hơn.', 'Context limit reached. Start a new chat with shorter input.'),
         quota_exceeded: L('Đã đạt giới hạn ngân sách AI. Vui lòng thử lại sau.', 'AI budget limit reached. Please try later.'),
         provider_timeout: L('AI phản hồi quá thời gian cho phép. Bạn có thể gửi lượt mới.', 'The AI response timed out. You can submit a new turn.'),
+        queue_busy: L('Hệ thống đang bận. Nội dung vẫn còn; hãy thử gửi lại sau ít giây.', 'The system is busy. Your input is preserved; try again shortly.'),
         storage_unavailable: L('Chưa đồng bộ được dữ liệu. Hãy giữ nội dung để kiểm tra lại.', 'Data has not synced. Keep your input and check again.')
       };
       errorText = reasons[payload.error_code || payload.error] || L('Phản hồi AI chưa đạt yêu cầu kiểm tra. Bạn có thể gửi lượt mới.', 'The AI response did not pass validation. You can submit a new turn.');
       phase = 'ERROR';
-    } else phase = result.status === 'completed' ? 'DECISION' : 'COGNITIVE_INTERVENTION';
+    } else phase = result.status === 'completed' || result.decision?.terminal ? 'DECISION' : 'COGNITIVE_INTERVENTION';
     persist();
   }
   async function send(text, {initial = false, share = false, external = '', decline = false} = {}) {
@@ -323,7 +325,7 @@ window.ScamMindSimulator = (() => {
       };
       received(await request('/v1/sessions/' + entry.id + '/messages', {method: 'POST', body: JSON.stringify(input)}));
     } catch (error) {
-      if (entry?.pending && [400, 403, 404, 413, 422, 429].includes(error.status)) entry.pending = null;
+      if (entry?.pending && ([400, 403, 404, 413, 422, 429].includes(error.status) || error.code === 'service_busy')) entry.pending = null;
       const messages = {
         403: L('Yêu cầu bị từ chối. Hãy tải lại trang và thử lại.', 'The request was rejected. Reload the page and try again.'),
         404: L('Phiên đã hết hạn. Chọn Làm lại để mở phiên mới.', 'The session expired. Choose Replay to start again.'),
@@ -332,6 +334,7 @@ window.ScamMindSimulator = (() => {
         429: L('Đã đạt giới hạn sử dụng. Hãy thử lại sau.', 'Rate limit reached. Try again later.')
       };
       errorText = messages[error.status] || L('Dịch vụ tạm thời chưa hoàn tất yêu cầu. Kiểm tra lượt trước khi gửi lại.', 'The request did not finish. Check the previous turn before resubmitting.');
+      if (error.code === 'service_busy') errorText = L('Hệ thống đang bận. Nội dung vẫn còn; hãy gửi lại sau ít giây.', 'The system is busy. Your input is preserved; try again shortly.');
       if (error.status === 429 && error.retryAfter) {
         errorText = L('Đã đạt giới hạn sử dụng. Vui lòng thử lại sau khoảng ', 'Usage limit reached. Try again in about ')
           + error.retryAfter + L(' giây.', ' seconds.');
@@ -375,7 +378,7 @@ window.ScamMindSimulator = (() => {
       if (evolution.at(-1) !== result.context_level) evolution.push(result.context_level);
       outcome = entry.simulationOutcome || '';
       phase = entry.pending ? 'ERROR' : outcome ? 'TRANSFER_OUTCOME'
-        : result.status === 'completed' ? 'DECISION' : result.revision ? 'COGNITIVE_INTERVENTION' : 'TRANSFER_REVIEW';
+        : result.status === 'completed' || result.decision?.terminal ? 'DECISION' : result.revision ? 'COGNITIVE_INTERVENTION' : 'TRANSFER_REVIEW';
       errorText = entry.pending ? L('Có lượt chưa xác nhận. Kiểm tra trạng thái để tiếp tục.', 'An unconfirmed turn needs a status check.') : '';
       persist();
       if (entry.pending) {

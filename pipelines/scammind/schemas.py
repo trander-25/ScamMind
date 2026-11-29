@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -88,6 +88,9 @@ class Defense(Contract):
     referenced_evidence_ids: list[str] = Field(default_factory=list, max_length=12)
     verification_checklist: list[str] = Field(default_factory=list, max_length=5)
     optional_evidence_reason: str = Field(default="", max_length=500)
+    suggested_questions: list[Annotated[str, Field(min_length=1, max_length=160)]] = Field(
+        default_factory=list, max_length=3
+    )
 
 
 class JointTurn(Defense):

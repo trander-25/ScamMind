@@ -14,6 +14,14 @@ let current = null;
 let state = null;
 let busy = false;
 let echo = '';
+let chatPinned = true;
+$('messages').addEventListener('scroll', () => {
+  const list = $('messages');
+  chatPinned = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
+});
+new ResizeObserver(() => {
+  if (chatPinned) $('messages').scrollTop = $('messages').scrollHeight;
+}).observe($('messages'));
 
 function t(key, fallback = key) {
   return localText(copy[key]) || fallback;
@@ -121,6 +129,7 @@ async function api(path, options = {}) {
 }
 
 function displayError(error) {
+  if (error.code === 'service_busy') { flash('error', 'aiBusy'); return; }
   if (error.status === 429 && error.retryAfter) {
     flash('error', '', language === 'en'
       ? 'Usage limit reached. Try again in about ' + error.retryAfter + ' seconds.'
@@ -240,12 +249,14 @@ function renderMessages() {
     const user = message.role === 'user';
     const bubble = node('div', '', user ? 'bubble user' : 'bubble');
     if (!user && state?.decision?.risk_level === 'high' && message === transcript.at(-1)) bubble.classList.add('warning');
-    bubble.append(node('strong', user ? t('you') : message.source === 'decision_policy' ? t('system') : 'ScamMind'),
-      node('p', message.content));
+    const content = node('div', '', 'message-content');
+    if (user) content.append(node('p', message.content));
+    else window.ScamMindAssessment.renderMessage(content, message.content);
+    bubble.append(node('strong', user ? t('you') : message.source === 'decision_policy' ? t('system') : 'ScamMind'), content);
     messages.append(bubble);
   }
   if (state?.status === 'active' && !current?.pending && view !== 'report') {
-    for (const reply of state.response?.quick_replies || []) {
+    for (const reply of window.ScamMindAssessment.suggestions(state.response)) {
       const button = node('button', reply, 'example-chip');
       button.type = 'button';
       button.disabled = busy;
@@ -430,8 +441,9 @@ async function createSession() {
 function acceptResult(result) {
   setPending(null);
   updateState(result.state);
-  if (result.error !== 'storage_unavailable') $('message').value = '';
+  if (!['storage_unavailable', 'service_busy'].includes(result.error)) $('message').value = '';
   const reason = {provider_timeout: 'aiTimeout', context_limit: 'aiContext', quota_exceeded: 'aiQuota',
+    queue_busy: 'aiBusy',
     schema_validation: 'aiOutput', incomplete_output: 'aiOutput',
     'sensitive information request': 'aiOutput', 'repeated question': 'aiOutput'}[result.error_code];
   if (result.error) flash('error', reason || (result.error === 'storage_unavailable' ? 'storageFailed'
@@ -480,7 +492,7 @@ async function submit(ending = false) {
         end_session: ending})
     }));
   } catch (error) {
-    if (current?.pending && [400, 403, 413, 422, 429].includes(error.status)) setPending(null);
+    if (current?.pending && ([400, 403, 413, 422, 429].includes(error.status) || error.code === 'service_busy')) setPending(null);
     if (current && error.status === 404) {
       removeRecord(current.id);
       writeValue(sessionStorage, activeKey, null);
@@ -550,7 +562,6 @@ $('message').onkeydown = event => {
   $('turn-form').requestSubmit();
 };
 $('new-session').onclick = () => { newSession(); $('message').focus(); };
-$('report-open').onclick = () => newSession('report');
 $('restart').onclick = $('new-session').onclick;
 $('end').onclick = () => void submit(true);
 $('delete').onclick = () => void deleteSession();
@@ -615,10 +626,10 @@ window.addEventListener('scammind-text', event => {
   let bubble = $('live-response');
   if (!bubble) {
     bubble = node('div', '', 'bubble'); bubble.id = 'live-response';
-    bubble.append(node('strong', 'ScamMind'), node('p', ''));
+    bubble.append(node('strong', 'ScamMind'), node('div', '', 'message-content'));
     $('messages').append(bubble);
   }
-  bubble.querySelector('p').textContent = event.detail.text;
+  window.ScamMindAssessment.renderMessage(bubble.querySelector('.message-content'), event.detail.text);
   $('messages').scrollTop = $('messages').scrollHeight;
 });
 

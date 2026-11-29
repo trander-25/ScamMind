@@ -55,7 +55,8 @@ phần nội dung, FULL khi có đủ purpose/request/requester/circumstances v�
 State cũ thiếu context_coverage dùng purpose_known/sufficient_context. Đây là project heuristic
 dựa trên structured extraction, chưa là coverage classifier được đánh giá độc lập.
 
-Stop khi user end/decline, giới hạn turns, hoặc đủ ngữ cảnh và policy terminal. Mỗi lần gửi tạo một
+Stop khi user end/decline hoặc đạt giới hạn turns; policy terminal là advisory và chat vẫn mở.
+Mỗi lần gửi tạo một
 tracked task; không có vòng lặp inference tự chạy. Joint mode mặc định dùng một call; sequential
 là phương án đối chiếu hai calls. Streaming không tự retry paid call sau khi mở stream. Budget
 reserve trước từng attempt. LLM_MAX_INPUT_BYTES=262144 giới hạn serialized input theo UTF-8 bytes.
@@ -76,6 +77,24 @@ trước final save; GET status trả result và persistence pending/saved/faile
 claim và ngân sách vẫn được xác nhận trước inference. Lượt sau chờ save của lượt trước để giữ
 thứ tự. Deletion và graceful shutdown drain tracked tasks.
 
-Cache có giới hạn 128 session, TTL mặc định 300 giây, kiểm tra retention deadline. Chỉ dùng một
+Cache có giới hạn 96 session, TTL mặc định 300 giây, kiểm tra retention deadline. Chỉ dùng một
 native worker. Forced kill có thể làm mất dữ liệu chưa commit; SQL recovery vẫn dùng checkpoint
 và lease. Không có durable task queue hoặc multi-worker coordination. [ADR-0012](../decisions/0012-interactive-background-persistence.md)
+
+## VPS/cache profile — ADR-0014
+
+Claim revision/request và input checkpoint hiện atomic trong cùng transaction; checkpoint()
+riêng chỉ giữ compatibility. Final save không lặp update replay. Global reserve mutex được giữ
+trước statement đọc active count để có fresh snapshot; session check/count được gộp an toàn.
+System prompt/schema cache là immutable, không chứa session data; user verdict không cache chung.
+Joint input ở lượt sau kèm previous_assessment cùng phiên, cần đối chiếu lại evidence/corrections;
+memory không là nguồn xác minh độc lập và không chia sẻ giữa sessions.
+Owner GET backfill session cache, TTL/ownership/retention giữ nguyên. RAM giữ hai recent results,
+replay cũ đọc SQL. Serialized payload target 64MiB/96 sessions; pending output được bảo toàn.
+
+Admission tối đa 6 active/12 waiting, slot timeout 15s; release AI slot khi có result để final save
+chạy song song. SQL pool 3+2, provider semaphore 6, one Uvicorn worker. Quarantine optional invalid
+hypotheses và canonicalize unique case-only source spans có audit; core grounding vẫn strict.
+Policy terminal là advisory completion, end/decline/turn cap mới đóng session. Xem
+[ADR-0014](../decisions/0014-vps-cache-and-chat-experience.md) và
+[VPS evaluation](../validation/VPS_DEMO_REVIEW.md). Chưa có distributed cache/job queue.

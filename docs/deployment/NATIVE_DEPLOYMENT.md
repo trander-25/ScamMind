@@ -79,3 +79,21 @@ Giữ một worker. Ngân sách daily 2000 attempts/5 USD và concurrency 8 khô
 Browser smoke với API thật đã thấy text đầu 6,682s và hoàn tất 12,249s ở một lần đo. Chưa có SLO
 hoặc load test chứng minh nhiều user đồng thời. [ADR-0013](../decisions/0013-joint-streaming-long-context.md)
 và [evidence](../validation/LATENCY_AND_CONTEXT_REVIEW.md) thay thế mô tả latency profile cũ.
+
+## Profile VPS dự kiến 2 vCPU / 3 GB
+
+[ADR-0014](../decisions/0014-vps-cache-and-chat-experience.md) và
+[VPS review](../validation/VPS_DEMO_REVIEW.md) là cấu hình mới nhất. Một Uvicorn worker,
+6 active turns/12 waiting/15s queue timeout, cache payload target 64MiB và 96 sessions. SQL pool
+3+2. Không tăng workers khi cache/rate backend còn local. Không cài model hoặc headless browser
+trên VPS; browser tests chạy máy phát triển. Product không cần Node bundler, Redis hoặc Celery.
+
+Template systemd đặt MemoryHigh1GiB, MemoryMax1,5GiB, CPUQuota175%, TasksMax128, MALLOC_ARENA_MAX2.
+Đây là cấu hình chuẩn bị, chưa áp dụng lên VPS thật. MemoryMax có thể kill process khi vượt trần;
+không coi là bảo đảm không OOM. 30GB đủ cho source/dependencies demo nhỏ khi không đặt raw datasets
+hoặc browser artifacts trên VPS. Giữ retention/purge, log không chứa body và access logging tắt.
+
+VPS ở Việt Nam/Singapore nên đi cùng PostgreSQL Singapore. Không thể che hết RTT tới US East bằng
+cache vì ownership/revision/budget phải bền vững trước inference. Nếu đổi database, migrate đủ
+session/replay/usage/counter và verify TLS/runtime grants/backup; không tạo DB mới rồi reset ledger.
+Host/domain/TLS/service/backup và SLO thực tế cần kiểm tra trên máy được cung cấp trước public release.

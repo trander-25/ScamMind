@@ -62,3 +62,11 @@ DeepSeek/PostgreSQL thật; có text khi gửi vẫn bị khóa và không có p
 Bộ Python liên quan gồm test_fast_turn, test_streaming, test_interactive, test_product và
 test_product_hardening có 35 tests pass (3,95s ở lần gần nhất). [Chi tiết live/budget và các
 fail được sửa](LATENCY_AND_CONTEXT_REVIEW.md). Các bảng ở trên giữ lịch sử đợt UI trước.
+
+## Develop VPS/readability changes
+
+Entry report đã bỏ. Browser fixture suite đã kiểm tra model-suggestion rendering, safe emphasis/
+bullets/XSS, font500/600, bốn viewport, SSE và preservation khi HTTP503/service_busy. Các report
+trước giữ lịch sử. Actual native browser mới nhất có text đầu5,847s/toàn lượt10,726s; test chat
+hai lượt bấm đúng generated question, một session/revision2, vẫn active. 46 targeted Python tests
+pass gần nhất. [VPS review](VPS_DEMO_REVIEW.md) ghi protocol, failures/rechecks và phần chưa verify.

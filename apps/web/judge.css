@@ -188,3 +188,7 @@ blockquote small { display: block; margin-top: .35rem; color: var(--muted); font
   .site-nav nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-nav nav a { justify-content: center; }
 }
+
+.intervention-message { font-size: .95rem; line-height: 1.65; }
+.intervention-message strong { font-weight: 600; }
+.sim-button, .analysis-button { font-weight: 500; }

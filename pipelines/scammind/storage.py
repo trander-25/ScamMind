@@ -84,14 +84,23 @@ class Store:
         self.lease_seconds = lease_seconds
 
     @classmethod
-    def connect(cls, url: str, retention_days: int = 7, timeout_seconds: int = 5) -> "Store":
+    def connect(
+        cls,
+        url: str,
+        retention_days: int = 7,
+        timeout_seconds: int = 5,
+        pool_size: int = 3,
+        max_overflow: int = 2,
+    ) -> "Store":
         parsed = make_url(url)
         options: dict[str, Any] = {}
         if parsed.get_backend_name() == "postgresql":
             parsed = parsed.update_query_dict({"sslrootcert": certifi.where()})
             options = {
-                "pool_size": 5,
-                "max_overflow": 3,
+                "pool_size": pool_size,
+                "max_overflow": max_overflow,
+                "pool_recycle": 900,
+                "pool_use_lifo": True,
                 "pool_timeout": timeout_seconds,
                 "connect_args": {
                     "connect_timeout": timeout_seconds,
@@ -208,6 +217,7 @@ class Store:
         fingerprint: str,
         expected_revision: int,
         has_new_information: bool = True,
+        checkpoint_state: State | None = None,
     ) -> dict[str, Any] | None:
         key = state.session_id + ":" + request_id
         with self.engine.begin() as connection:
@@ -242,10 +252,19 @@ class Store:
                 or state.status != "active"
             ):
                 raise Conflict("invalid revision or completed session")
+            values: dict[str, Any] = {"revision": state.revision + 1}
+            if checkpoint_state is not None:
+                if (
+                    checkpoint_state.session_id != state.session_id
+                    or checkpoint_state.revision != state.revision + 1
+                    or not checkpoint_state.processing
+                ):
+                    raise ValueError("invalid checkpoint state")
+                values["state"] = checkpoint_state.model_dump(mode="json")
             result = connection.execute(
                 update(sessions)
                 .where(sessions.c.id == state.session_id, sessions.c.revision == state.revision)
-                .values(revision=state.revision + 1)
+                .values(**values)
             )
             if result.rowcount != 1:
                 raise Conflict("revision changed")
@@ -296,11 +315,6 @@ class Store:
             )
             if changed.rowcount != 1:
                 raise Conflict("session removed or superseded")
-            connection.execute(
-                update(requests)
-                .where(requests.c.id == state.session_id + ":" + request_id)
-                .values(status="complete", response=response)
-            )
 
     def remove(self, session_id: str) -> None:
         with self.engine.begin() as connection:
@@ -359,13 +373,36 @@ class Store:
         day = datetime.now(UTC).date().isoformat()
         reservation = secrets.token_hex(16)
         with self.engine.begin() as connection:
+            # Acquire the global mutex first, then take a fresh READ COMMITTED snapshot
+            # for the active count. Combining these in one CTE would risk a stale snapshot.
+            statement = (
+                pg_insert(counters)
+                if self.engine.dialect.name == "postgresql"
+                else sqlite_insert(counters)
+            )
+            connection.execute(
+                statement.values(id="inflight-lock", calls=0, cost=0.0).on_conflict_do_update(
+                    index_elements=[counters.c.id], set_={"calls": counters.c.calls}
+                )
+            )
+            active_count = (
+                select(func.count())
+                .select_from(usage)
+                .where(
+                    usage.c.status.in_(["reserved", "failed_unknown_usage"]),
+                    usage.c.created > time.time() - settings.turn_timeout_seconds - 15,
+                )
+                .scalar_subquery()
+            )
             existing = connection.execute(
-                select(sessions.c.id)
+                select(sessions.c.id, active_count)
                 .where(sessions.c.id == session_id, sessions.c.expires > time.time())
-                .with_for_update()
+                .with_for_update(of=sessions)
             ).first()
             if existing is None:
                 raise Conflict("session removed before inference")
+            if existing[1] >= settings.llm_max_concurrent_requests:
+                raise QuotaExceeded("AI concurrency limit reached")
             scopes = [
                 (
                     "daily:" + day,
@@ -381,23 +418,6 @@ class Store:
                         settings.live_test_max_estimated_cost_usd,
                     )
                 )
-            # One row lock protects global concurrency and all scope reservations atomically.
-            self.ensure_counter(connection, "inflight-lock")
-            connection.execute(
-                update(counters)
-                .where(counters.c.id == "inflight-lock")
-                .values(calls=counters.c.calls)
-            )
-            active = connection.execute(
-                select(func.count())
-                .select_from(usage)
-                .where(
-                    usage.c.status.in_(["reserved", "failed_unknown_usage"]),
-                    usage.c.created > time.time() - settings.turn_timeout_seconds - 15,
-                )
-            ).scalar_one()
-            if active >= settings.llm_max_concurrent_requests:
-                raise QuotaExceeded("AI concurrency limit reached")
             for key, max_calls, max_cost in scopes:
                 self.charge_in(connection, key, 1, amount, max_calls, max_cost)
             connection.execute(

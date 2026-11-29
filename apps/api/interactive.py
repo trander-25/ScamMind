@@ -3,6 +3,7 @@
 import asyncio
 import copy
 import hashlib
+import json
 import secrets
 import time
 from dataclasses import dataclass, field
@@ -15,6 +16,10 @@ from pipelines.scammind.engine import Engine, request_fingerprint, turn_has_info
 from pipelines.scammind.safety import redact
 from pipelines.scammind.schemas import State, TurnInput
 from pipelines.scammind.storage import Conflict, QuotaExceeded, Store
+
+
+class InteractiveBusy(QuotaExceeded):
+    pass
 
 
 @dataclass
@@ -36,6 +41,7 @@ class LiveSession:
     jobs: dict[str, TurnJob] = field(default_factory=dict)
     tail: asyncio.Task[None] | None = None
     deleting: bool = False
+    payload_bytes: int = 0
 
 
 class InteractiveSessions:
@@ -43,6 +49,31 @@ class InteractiveSessions:
         self.store, self.engine, self.settings = store, engine, settings
         self.sessions: dict[str, LiveSession] = {}
         self.deleting: set[str] = set()
+        self.slots = asyncio.Semaphore(settings.interactive_max_running_turns)
+        self.tasks: set[asyncio.Task[None]] = set()
+
+    @property
+    def payload_bytes(self) -> int:
+        return sum(live.payload_bytes for live in self.sessions.values())
+
+    def measure(self, live: LiveSession) -> None:
+        live.payload_bytes = len(live.state.model_dump_json().encode()) + sum(
+            len(json.dumps(job.result, ensure_ascii=False).encode())
+            for job in live.jobs.values()
+            if job.result is not None
+        )
+
+    def trim_results(self, live: LiveSession) -> None:
+        keep = set(list(live.jobs)[-self.settings.interactive_recent_results :])
+        for request_id, job in list(live.jobs.items()):
+            if (
+                request_id not in keep
+                and job.persistence in {"saved", "not_started"}
+                and (job.task is None or job.task.done())
+                and (job.task is None or job.task is not live.tail)
+            ):
+                del live.jobs[request_id]
+        self.measure(live)
 
     def cleanup(self) -> None:
         now = time.monotonic()
@@ -52,13 +83,17 @@ class InteractiveSessions:
             if live.expires < now
             and live.creation.done()
             and (live.tail is None or live.tail.done())
+            and all(job.persistence in {"saved", "not_started"} for job in live.jobs.values())
         ]
         for sid in expired:
             del self.sessions[sid]
 
-    def _capacity(self) -> None:
+    def _capacity(self, incoming_bytes: int = 0, adding_session: bool = True) -> None:
         self.cleanup()
-        if len(self.sessions) >= self.settings.interactive_max_sessions:
+        while (
+            len(self.sessions) + int(adding_session) > self.settings.interactive_max_sessions
+            or self.payload_bytes + incoming_bytes > self.settings.interactive_cache_max_bytes
+        ):
             saved = [
                 sid
                 for sid, live in self.sessions.items()
@@ -66,16 +101,17 @@ class InteractiveSessions:
                 and not live.creation.cancelled()
                 and live.creation.exception() is None
                 and (live.tail is None or live.tail.done())
-                and all(job.persistence == "saved" for job in live.jobs.values())
+                and all(job.persistence in {"saved", "not_started"} for job in live.jobs.values())
             ]
             if saved:
                 oldest = min(saved, key=lambda sid: self.sessions[sid].expires)
                 del self.sessions[oldest]
-        if len(self.sessions) >= self.settings.interactive_max_sessions:
-            raise QuotaExceeded("interactive session capacity reached")
+            else:
+                raise InteractiveBusy("interactive cache capacity reached")
 
     def create(self, state: State) -> tuple[State, str]:
-        self._capacity()
+        size = len(state.model_dump_json().encode())
+        self._capacity(size)
         token = secrets.token_urlsafe(32)
         creation = asyncio.create_task(
             asyncio.to_thread(self.store.create, state.model_copy(deep=True), token)
@@ -88,6 +124,7 @@ class InteractiveSessions:
             expires=time.monotonic() + self.settings.interactive_cache_seconds,
             retained_until=time.time() + self.store.retention_days * 86400,
             creation=creation,
+            payload_bytes=size,
         )
         return state, token
 
@@ -120,7 +157,8 @@ class InteractiveSessions:
         live = self.sessions.get(state.session_id)
         if live is not None:
             return live
-        self._capacity()
+        size = len(state.model_dump_json().encode())
+        self._capacity(size)
 
         # This session has already been authenticated and loaded from SQL.
         async def existing() -> str:
@@ -133,6 +171,7 @@ class InteractiveSessions:
             expires=time.monotonic() + self.settings.interactive_cache_seconds,
             retained_until=retained_until,
             creation=creation,
+            payload_bytes=size,
         )
         self.sessions[state.session_id] = live
         return live
@@ -156,6 +195,7 @@ class InteractiveSessions:
                 live.jobs[turn.request_id] = TurnJob(
                     fingerprint, result=cached, persistence="saved"
                 )
+                self.trim_results(live)
                 return
             raise Conflict("invalid revision or completed session")
         if not turn_has_information(live.state, turn):
@@ -164,8 +204,11 @@ class InteractiveSessions:
             latest = next(job for job in live.jobs.values() if job.task is live.tail)
             if latest.result is None:
                 raise Conflict("request in progress")
-        if len(live.jobs) >= self.settings.session_max_turns + 2:
-            raise QuotaExceeded("session turn limit reached")
+        if len(self.tasks) >= (
+            self.settings.interactive_max_running_turns + self.settings.interactive_max_queued_turns
+        ):
+            raise InteractiveBusy("interactive queue capacity reached")
+        self.trim_results(live)
         job = TurnJob(fingerprint)
         previous_task = live.tail
         live.jobs[turn.request_id] = job
@@ -173,6 +216,8 @@ class InteractiveSessions:
             self._run(live, job, turn.model_copy(deep=True), previous_task, outcome)
         )
         live.tail = job.task
+        self.tasks.add(job.task)
+        job.task.add_done_callback(self.tasks.discard)
 
     async def _run(
         self,
@@ -182,14 +227,35 @@ class InteractiveSessions:
         previous: asyncio.Task[None] | None,
         outcome: bool,
     ) -> None:
+        acquired = False
+
         def publish(result: dict[str, Any]) -> None:
+            nonlocal acquired
             job.result = result
             live.state = State.model_validate(result["state"])
+            self.measure(live)
+            # The next session can start AI while this result is being saved.
+            if acquired:
+                self.slots.release()
+                acquired = False
 
         try:
             await asyncio.shield(live.creation)
             if previous is not None:
                 await asyncio.shield(previous)
+            try:
+                await asyncio.wait_for(
+                    self.slots.acquire(), timeout=self.settings.interactive_queue_timeout_seconds
+                )
+                acquired = True
+            except TimeoutError:
+                job.result = {
+                    "state": live.state.model_dump(mode="json"),
+                    "error": "service_busy",
+                    "error_code": "queue_busy",
+                }
+                job.persistence = "not_started"
+                return
             state = live.state.model_copy(deep=True)
             if outcome:
                 state.outcome = redact(turn.text)
@@ -220,7 +286,14 @@ class InteractiveSessions:
                     "message": "Lượt xử lý bị gián đoạn. Hãy tải lại phiên để kiểm tra.",
                 }
         finally:
+            if acquired:
+                self.slots.release()
             live.expires = time.monotonic() + self.settings.interactive_cache_seconds
+            self.trim_results(live)
+            try:
+                self._capacity(adding_session=False)
+            except QuotaExceeded:
+                pass  # Preserve pending output; refuse new sessions until writes finish.
 
     def status(self, session_id: str, request_id: str) -> dict[str, Any] | None:
         live = self.sessions.get(session_id)
@@ -272,3 +345,4 @@ class InteractiveSessions:
         await asyncio.gather(
             *(self.flush(sid) for sid in list(self.sessions)), return_exceptions=True
         )
+        await asyncio.gather(*list(self.tasks), return_exceptions=True)

@@ -10,8 +10,9 @@ Group=scammind
 WorkingDirectory=/opt/scammind
 Environment=PYTHONPATH=/opt/scammind
 Environment=APP_ENV=production
+Environment=MALLOC_ARENA_MAX=2
 EnvironmentFile=/etc/scammind/runtime.env
-ExecStart=/opt/scammind/.venv/bin/uvicorn apps.api.main:app --host 127.0.0.1 --port 8080 --workers 1 --no-access-log --proxy-headers --forwarded-allow-ips 127.0.0.1 --timeout-graceful-shutdown 110
+ExecStart=/opt/scammind/.venv/bin/uvicorn apps.api.main:app --host 127.0.0.1 --port 8080 --workers 1 --no-access-log --proxy-headers --forwarded-allow-ips 127.0.0.1 --timeout-graceful-shutdown 110 --limit-concurrency 64 --backlog 128 --timeout-keep-alive 5
 Restart=on-failure
 RestartSec=5
 TimeoutStopSec=125
@@ -20,6 +21,11 @@ PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
 ReadWritePaths=/opt/scammind/local
+MemoryHigh=1G
+MemoryMax=1536M
+CPUQuota=175%
+TasksMax=128
+LimitNOFILE=4096
 
 [Install]
 WantedBy=multi-user.target

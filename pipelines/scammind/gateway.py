@@ -17,6 +17,7 @@ from .storage import Store
 
 OutputT = TypeVar("OutputT", bound=BaseModel)
 turn_calls: ContextVar[int] = ContextVar("turn_calls", default=0)
+provider_metrics: ContextVar[dict[str, int | float]] = ContextVar("provider_metrics")
 
 
 class ProviderUnavailable(Exception):
@@ -211,6 +212,7 @@ class DeepSeekGateway:
         max_tokens: int,
         on_chunk: Callable[[str], None] | None = None,
     ) -> str:
+        provider_metrics.set({})
         if not self.settings.deepseek_api_key.get_secret_value():
             raise ProviderUnavailable("AI chưa được cấu hình.")
         serialized = json.dumps(messages, ensure_ascii=False)
@@ -229,6 +231,7 @@ class DeepSeekGateway:
                 if turn_calls.get() >= self.settings.llm_max_calls_per_turn:
                     raise ProviderUnavailable("Đã đạt giới hạn xử lý của lượt này.")
                 turn_calls.set(turn_calls.get() + 1)
+                reserve_started = time.monotonic()
                 reservation = await asyncio.to_thread(
                     self.store.reserve,
                     session_id,
@@ -236,9 +239,17 @@ class DeepSeekGateway:
                     maximum,
                     self.settings,
                 )
+                provider_metrics.get()["reserve_seconds"] = round(
+                    time.monotonic() - reserve_started, 3
+                )
                 try:
+                    http_started = time.monotonic()
                     async with asyncio.timeout(self.settings.deepseek_timeout_seconds):
                         payload = await self._send(messages, max_tokens, on_chunk)
+                    provider_metrics.get()["provider_seconds"] = round(
+                        time.monotonic() - http_started, 3
+                    )
+                    provider_metrics.get()["input_bytes"] = bound
                     if not isinstance(payload, dict):
                         raise ValueError("invalid provider payload")
                     tokens = payload.get("usage")
@@ -250,6 +261,14 @@ class DeepSeekGateway:
                         assert isinstance(tokens, dict)
                         input_tokens = tokens["prompt_tokens"]
                         output_tokens = tokens["completion_tokens"]
+                        for key in (
+                            "prompt_tokens",
+                            "completion_tokens",
+                            "prompt_cache_hit_tokens",
+                            "prompt_cache_miss_tokens",
+                        ):
+                            if isinstance(tokens.get(key), int) and tokens[key] >= 0:
+                                provider_metrics.get()[key] = tokens[key]
                         cost = (
                             input_tokens * self.settings.llm_input_usd_per_million
                             + output_tokens * self.settings.llm_output_usd_per_million

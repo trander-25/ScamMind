@@ -38,8 +38,8 @@ async function main() {
   page.on('pageerror', error => errors.push(error.message));
   try {
     await fs.mkdir('local/frontend-review', {recursive: true});
-    await page.goto(base + '/protect');
-    await page.locator('#report-open').click();
+    await page.goto(base + '/protect?view=report');
+    assert.equal(await page.locator('#report-open').count(), 0);
     await page.locator('#workspace').waitFor({ state: 'visible' });
     await page.locator('#message').fill(incident);
     await page.locator('#message').press('Enter');

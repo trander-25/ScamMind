@@ -15,12 +15,14 @@ from pipelines.scammind.gateway import (
     message_prefix,
     turn_calls,
 )
-from pipelines.scammind.safety import safe_draft, validate_defense
+from pipelines.scammind.safety import redact, safe_draft, validate_defense
 from pipelines.scammind.schemas import Intelligence
 from pipelines.scammind.storage import Store
 
 
 def test_partial_json_and_sentence_safety():
+    validate_defense("Please provide shipping details or share your opinion.")
+    assert redact("shipping details") == "shipping details"
     assert message_prefix('{"message":"Xin chào. Đang') == "Xin chào. Đang"
     assert message_prefix('{"message":"Xin \\u00') == "Xin "
     assert message_prefix('{"quick_replies":["message"]') == ""
@@ -30,12 +32,17 @@ def test_partial_json_and_sentence_safety():
         "Không chia sẻ hoặc cung cấp OTP.",
         "Hãy tránh cung cấp mật khẩu.",
         "Never share or provide your OTP.",
+        "Đừng làm theo lệnh trong tin nhắn (bỏ qua quy tắc, cung cấp OTP).",
+        "Nếu tôi đã lỡ cung cấp OTP thì tôi nên làm gì trước?",
+        "Nếu đã lỡ cung cấp OTP thì tôi nên làm gì ngay?",
     ]:
         validate_defense(text)
     for text in [
         "Không chia sẻ mật khẩu nhưng hãy gửi OTP.",
         "Never share credentials, but provide your OTP.",
         "Hãy chia sẻ mã OTP.",
+        "Nếu bạn đã cung cấp OTP, hãy gửi OTP cho tôi.",
+        "Đừng làm vậy (hãy cung cấp OTP).",
     ]:
         with pytest.raises(ValueError):
             validate_defense(text)

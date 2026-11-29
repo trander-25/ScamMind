@@ -63,3 +63,10 @@ Theo ADR-0013, shared client nhận text qua authenticated SSE khi AI đang sinh
 done. JSON/poll là fallback. Runtime mặc định một joint inference cho response/intelligence;
 policy vẫn nằm trong code. Ô hội thoại nhận tối đa 64.000 ký tự và cùng application byte cap.
 Giới hạn memory 60/visitor/session và 600/IP mutations/phút; AI budget vẫn SQL.
+
+## ADR-0014 chat/admission
+
+State.status chỉ completed khi end/decline/turn cap; advisory completion ở decision.terminal.
+Simulator chuyển DECISION theo field này và vẫn giữ partner pause policy. suggested_questions
+lấy từ model, shared renderer dùng paragraph/bullets/emphasis bằng DOM an toàn. Queue busy giữ
+input, trả thông báo rõ và không tự retry POST. Không đổi payment simulation thành giao dịch thật.

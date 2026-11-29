@@ -12,6 +12,11 @@ JSON/poll là fallback. Joint mode một call là mặc định; ô nhập tối
 Reload pending request tiếp tục theo dõi trạng thái, không gọi lại model. Persistence lỗi có
 thông báo riêng. Backend cache/task hiện chỉ hỗ trợ một native worker, xem ADR-0012.
 
+Profile mới theo ADR-0014 bỏ nút Ghi lại sự việc; legacy data/URL giữ tương thích. Chat tiếp tục
+sau advisory decision, có suggested_questions từ model trong cùng response. assessment.js
+render paragraph/bullet/emphasis bằng text nodes. Font local 500/600 và chat 16px/1,7 cho Việt/Anh.
+Queue full giữ input và báo busy. Xem docs/validation/VPS_DEMO_REVIEW.md cho actual checks.
+
 Xem [component, API, demo và kiểm tra](../../docs/architecture/FRONTEND.md) và
 [design reference](../../design-reference/momo-techday-2026/DESIGN.md) và
 [demo guide](../../docs/DEMO_GUIDE.md).

@@ -95,3 +95,24 @@ Lỗi AI thêm `error_code` ổn định như context_limit, quota_exceeded, pro
 schema_validation hoặc incomplete_output. Timeline validation chỉ giữ path/type, không raw output.
 Memory rate limits 60/visitor/session/min và 600/IP/min, tối đa 20.000 keys. Window reset khi
 restart; chọn database backend để giữ counter qua restart. AI budget/concurrency luôn trong SQL.
+
+## VPS/chat profile — ADR-0014
+
+Defense/State.response thêm optional `suggested_questions` mặc định [], tối đa 3 strings, mỗi
+string 1–160 ký tự. Đây là câu hỏi model gợi ý user hỏi tiếp, cùng inference với message; không
+là câu trả lời giả của user. UI ưu tiên chúng và vẫn đọc quick_replies cũ. Message có thể chứa
+newline, bullets và **emphasis**; render dùng DOM text nodes, không HTML từ model.
+
+Decision.terminal là kết luận kiểm tra giao dịch. Nó không tự chuyển State.status thành completed;
+user vẫn có thể gửi follow-up. End/decline/turn cap mới kết thúc session. Simulator dùng cả
+decision.terminal và status. Outcome endpoint/legacy report URL giữ compatibility, entry UI đã bỏ.
+
+Claim request/revision và input checkpoint commit atomic trước model. Owner-authenticated GET
+nạp cache; cache eviction không xóa dữ liệu SQL hoặc quyền sở hữu. Giới hạn payload cache 64MiB,
+96 sessions, 2 recent results, TTL 300s. Replay cũ vẫn đọc SQL. Đây không là distributed cache.
+
+Mặc định 6 active turns, 12 waiting, đợi slot tối đa 15s. Admission full trả HTTP503
+`{error:service_busy}` và Retry-After5 trước inference. Queue timeout sau 202 trả done với
+error service_busy, error_code queue_busy và persistence not_started; chưa claim revision/call AI.
+Client giữ input và cho user gửi lại có chủ đích. Không tự retry POST. Unknown transport errors
+vẫn kiểm tra request_id trước khi resubmit.

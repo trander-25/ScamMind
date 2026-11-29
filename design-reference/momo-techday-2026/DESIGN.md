@@ -23,7 +23,7 @@ Nguồn runtime nằm ở style.css, landing.css, workspace.css và judge.css.
 | Paper / surface | #fff9fc / #ffffff |
 | Line | #eddae7 |
 | Hero | #39102b → #751447 → #a52c72 |
-| Font | Be Vietnam Pro 400/700/800, tự host |
+| Font | Be Vietnam Pro 400/500/600/700/800, tự host; chat 16px/1,7 |
 | Body | 16px, line-height 1,55 |
 | Container | 80rem, gutter clamp(1rem, 3vw, 3rem) |
 | Controls | Hit target tối thiểu 44px cho button/input chính |

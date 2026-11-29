@@ -2,7 +2,7 @@
 
 ScamMind hỗ trợ làm rõ yêu cầu chuyển tiền trước giao dịch. Personal Protection và Fintech Sandbox
 chạy cùng API origin, mặc định một joint inference qua DeepSeek cho response và structured intelligence.
-Đã xác minh live HTTP/SSE, persistence và browser lifecycle. PostgreSQL database/runtime role đã provision. 35 targeted offline tests pass.
+Đã xác minh live HTTP/SSE, persistence và browser lifecycle. PostgreSQL database/runtime role đã provision. 46 targeted offline tests pass.
 [Production review](docs/validation/PRODUCTION_READINESS_REVIEW.md) ghi kết quả, latency và release gates.
 
 Website có bốn tab **Trang chủ**, **Trợ lý AI**, **Mô phỏng giao dịch** và **Developers**. Ví demo có điện thoại tương tác và bảy kịch bản, dùng chung API/Engine với Trợ lý AI. Monitor lấy state, evidence và timeline từ máy chủ. [Hướng dẫn demo](docs/DEMO_GUIDE.md) · [Frontend](docs/architecture/FRONTEND.md) · [Sandbox](docs/architecture/SANDBOX_ARCHITECTURE.md)
@@ -126,3 +126,10 @@ Root chỉ điều phối workspace, tooling và quy tắc chung; không đặt 
 Mỗi vùng có README về thành phần được phép, phụ thuộc và cách mở rộng.
 Paper độc lập; shared packages không phụ thuộc research/product. Thêm code khi có nhiệm vụ
 cụ thể, không tạo Python package rỗng. Xem [dependency rules](docs/architecture/DEPENDENCY_RULES.md).
+
+## Native VPS demo trên develop
+
+main lưu snapshot ban đầu; develop chứa cache/pool/queue theo VPS 2 vCPU/3 GB, atomic checkpoint,
+adaptive model questions và safe readable chat. [VPS profile và evaluation](docs/validation/VPS_DEMO_REVIEW.md).
+Một worker, 6 active turns, cache payload64MiB, external PostgreSQL/DeepSeek thật. Nút Ghi lại
+sự việc đã bỏ, lịch sử chat giữ nguyên. Hosting/TLS/Linux resource SLO chưa được verify trên VPS.

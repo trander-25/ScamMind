@@ -53,3 +53,11 @@ SSE, rồi cập nhật assessment khi result cuối hợp lệ. Bằng chứng 
 application prompt cap 256KiB và body cap 512KiB. Memory rate limits 60 mutations/phút theo
 visitor/session và 600/IP/phút dùng chung hai bề mặt. Money/concurrency vẫn ở SQL. Xem
 [review live nhỏ](validation/LATENCY_AND_CONTEXT_REVIEW.md); chưa có public scale hoặc quality SLO.
+
+## Develop VPS profile
+
+Nút Ghi lại sự việc đã bỏ; dùng lịch sử chat. Sau đánh giá, user vẫn hỏi tiếp được trong cùng
+session và bấm câu hỏi gợi ý do model tạo theo nội dung vừa trao đổi. Message có paragraph/bullet
+và emphasis nhẹ, font Việt/Anh có weights500/600. Legacy report links còn đọc được dữ liệu cũ.
+Khi server busy, giữ nội dung để user gửi lại sau; không tự thêm paid inference. Native profile
+2 vCPU/3GB và actual checks ở [VPS review](validation/VPS_DEMO_REVIEW.md).

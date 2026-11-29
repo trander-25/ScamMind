@@ -1,6 +1,6 @@
 # Product MVP ngày 2026-11-29
 
-Frontend phục vụ giám khảo có bốn tab, Phone Simulator tương tác, bảy kịch bản đầu vào và Developers portal. Ghi lại sự việc nằm trong Trợ lý AI. [Demo guide](docs/DEMO_GUIDE.md) · [Frontend](docs/architecture/FRONTEND.md)
+Frontend phục vụ giám khảo có bốn tab, Phone Simulator tương tác, bảy kịch bản đầu vào và Developers portal. Sidebar hiện chỉ giữ lịch sử chat; entry report đã bỏ. [Demo guide](docs/DEMO_GUIDE.md) · [Frontend](docs/architecture/FRONTEND.md)
 
 Interactive UX đã triển khai với một ô chat, optimistic history, 202/background tasks và kết quả
 trước final SQL save. Native runtime giữ một worker; crash durability và multi-worker cần bước
@@ -105,3 +105,13 @@ explicit resources/config/rights và protocol, không tự chuyển phase.
 
 Mỗi phase phải cập nhật docs và có kiểm tra phù hợp trước khi mở rộng. Không tự cài SDK,
 training stack hoặc infrastructure cho các bước mới chỉ nằm trên roadmap.
+
+## Develop — VPS demo optimization
+
+- [x] Push snapshot main, tạo develop.
+- [x] Atomic checkpoint, bounded session/prompt/schema cache, SQL pool và turn admission.
+- [x] Model-generated follow-up questions, chat continuation, safe rich text và font500/600.
+- [x] Small live development/evaluation/rechecks cùng engineering tests; giữ failures và nguồn metrics.
+- [ ] Deploy/verify VPS Việt Nam hoặc Singapore, database gần VPS, HTTPS/backup và multi-user SLO.
+
+[Review](docs/validation/VPS_DEMO_REVIEW.md) giữ phạm vi completed vs outstanding.

@@ -1,5 +1,15 @@
 # ScamMind product status
 
+Cập nhật mới nhất trên develop theo [ADR-0014](decisions/0014-vps-cache-and-chat-experience.md):
+main snapshot 24cbf7b đã push, cache/pool/queue có giới hạn cho VPS 2 vCPU/3 GB. Atomic
+claim+checkpoint, prompt/schema cache, structured follow-up memory, adaptive suggested_questions,
+rich text an toàn, chat
+tiếp tục sau advisory và nút report đã bỏ. 46 targeted tests pass gần nhất, live small evaluation
+và 2-turn browser thật có audit. Browser single-turn đã đo text đầu 5,847s, toàn lượt 10,726s.
+[VPS review](validation/VPS_DEMO_REVIEW.md) ghi failures/rechecks, metrics proxy và limitations.
+Hosting thật chưa deploy; VPS dự kiến Việt Nam/Singapore, nên đặt PostgreSQL gần VPS.
+
+
 Frontend có bốn route, landing giải thích sản phẩm, Trợ lý AI cùng assessment panel, Phone Simulator với bảy fixture đầu vào, Intelligence Monitor và Developers portal. [Demo guide](DEMO_GUIDE.md) · [Frontend](architecture/FRONTEND.md) · [Kiểm tra](validation/JUDGE_EXPERIENCE_REVIEW.md)
 
 Sandbox mở công khai, dùng chung rate limits và ngân sách AI với Trợ lý AI. Đã bỏ bước nhập

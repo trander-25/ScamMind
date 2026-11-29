@@ -16,6 +16,7 @@ FILES = (
     ".env.example",
     ".gitignore",
     "evaluation/fixtures/product_latency_cases.json",
+    "evaluation/fixtures/product_holdout_cases.json",
     "design-reference/momo-techday-2026/DESIGN.md",
     "design-reference/momo-techday-2026/animations.md",
     "design-reference/momo-techday-2026/ASSET_LICENSES.md",

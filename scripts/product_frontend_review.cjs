@@ -59,7 +59,7 @@ async function fixtureAPI(context) {
     if (failNext) {
       const status = failNext;
       failNext = 0;
-      return route.fulfill({status,headers:status===429?{'Retry-After':'60'}:{},json:{}});
+      return route.fulfill({status,headers:status===429?{'Retry-After':'60'}:{},json:status===503?{error:'service_busy'}:{}});
     }
     assert.equal(input.revision,state.revision);
     calls.turns.push({id,input});
@@ -77,7 +77,9 @@ async function fixtureAPI(context) {
       action:stopped?'END_SESSION':legitimate?'NO_ADDITIONAL_WARNING':full||state.input.transaction.mandatory_warning?'PAUSE_AND_VERIFY':state.revision>1?'RECOMMEND_VERIFICATION':'ASK_CONTEXT',
       summary:'Khuyến nghị từ fixture kiểm thử',terminal:state.status==='completed'};
     state.response = {message:stopped?'Phiên kiểm tra đã kết thúc.':legitimate?'Chưa thấy dấu hiệu bổ sung. Hãy tiếp tục tự xác minh.':full?'Tạm hoãn và xác minh qua kênh chính thức.':'Bạn chuyển tiền để làm gì?',
-      quick_replies:stopped?[]:['Tôi đã xác minh'], verification_checklist:full?['Tự tìm kênh chính thức.']:[],
+      quick_replies:stopped?[]:['Tôi đã xác minh'],
+      suggested_questions:stopped?[]:['Tôi nên xác minh yêu cầu này thế nào?', 'Tôi cần giữ lại bằng chứng gì?'],
+      verification_checklist:full?['Tự tìm kênh chính thức.']:[],
       optional_evidence_reason: state.revision>1&&!stopped?'Bạn có thể chia sẻ phần yêu cầu chuyển tiền để làm rõ.':''};
     state.messages.push({role:'assistant',content:state.response.message,source:stopped?'decision_policy':'llm'});
     state.timeline.push({task:'turn',status:'completed',latency_seconds:.01,revision:state.revision});
@@ -244,6 +246,21 @@ async function workflows(page, fixture) {
   await page.locator('#messages .bubble:not(.user)').waitFor();
   assert.equal(calls.turns.length,turnsBeforeChat+1);
   assert.match(calls.turns.at(-1).input.text,/\n/);
+  fixture.fail(503);
+  await message.fill('Nội dung giữ lại khi server bận.');
+  await message.press('Enter');
+  await page.locator('#error[data-key="aiBusy"]').waitFor();
+  assert.equal(await message.inputValue(),'Nội dung giữ lại khi server bận.');
+  assert.equal(await page.locator('#send').isDisabled(),false);
+  assert.match(await page.locator('#quick-replies').textContent(),/Tôi nên xác minh yêu cầu này thế nào/);
+  await page.evaluate(()=>{
+    const box=document.createElement('div');
+    window.ScamMindAssessment.renderMessage(box,'**Cẩn trọng**\n\n- Dòng một\n- <img src=x onerror=alert(1)>');
+    if(box.querySelectorAll('strong').length!==1 || box.querySelectorAll('li').length!==2
+       || box.querySelector('img')) throw new Error('Unsafe rich-text rendering');
+    if(!document.fonts.check('500 16px "Be Vietnam Pro"') || !document.fonts.check('600 16px "Be Vietnam Pro"'))
+      throw new Error('Medium/semibold font faces unavailable');
+  });
   await page.locator('#analysis-open').click();
   await page.getByRole('tab',{name:'Bằng chứng',exact:true}).click();
   await page.keyboard.press('ArrowRight');
@@ -254,7 +271,8 @@ async function workflows(page, fixture) {
   await shot(page,'assistant-active-1440');
   await page.locator('#delete').click();
   await page.locator('#success[data-key="deleted"]').waitFor();
-  await page.locator('#report-open').click();
+  assert.equal(await page.locator('#report-open').count(),0);
+  await page.goto(base+'/protect?view=report');
   await message.fill('Sự việc tổng hợp kiểm thử giao diện.');
   await message.press('Enter');
   await page.locator('#success[data-key="reportSaved"]').waitFor();
@@ -307,7 +325,8 @@ async function main() {
       'evidence permission','suggested inputs','scenario isolation','decline','partner pause',
       '429 recovery','AI unavailable','request status recovery','deep-link reload','personal chat',
       'optimistic chat and history before session response','SSE text and done consumption','single personal input',
-      'history','report','i18n','keyboard','mobile overflow']};
+      'adaptive follow-ups','safe emphasis and bullets','medium and semibold fonts',
+      'report entry removed','history','legacy report compatibility','i18n','keyboard','mobile overflow']};
     await fs.writeFile(output+'/report.json',JSON.stringify(report,null,2));
     console.log(JSON.stringify(report));
   } finally {await browser.close();}

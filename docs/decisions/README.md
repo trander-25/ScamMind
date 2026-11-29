@@ -22,3 +22,6 @@ owner token theo từng phiên.
 [ADR-0013](0013-joint-streaming-long-context.md) cập nhật inference sang một joint call,
 SSE text, context dài, audited output adapter và rate limit một worker trong RAM.
 
+[ADR-0014](0014-vps-cache-and-chat-experience.md) giới hạn tài nguyên VPS, bounded cache/queue,
+atomic checkpoint, prompt caching và adaptive follow-up chat; có evaluation/failure audit riêng.
+

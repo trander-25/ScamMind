@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     request_timeout_seconds: int = Field(default=110, ge=1, le=300)
     request_lease_seconds: int = Field(default=120, ge=1)
     database_timeout_seconds: int = Field(default=5, ge=1, le=30)
+    database_pool_size: int = Field(default=3, ge=1, le=10)
+    database_max_overflow: int = Field(default=2, ge=0, le=10)
     max_body_bytes: int = Field(default=524288, ge=1024, le=1000000)
     allowed_hosts: list[str] = ["localhost", "127.0.0.1", "testserver"]
     session_secret: SecretStr = SecretStr("")
@@ -37,13 +39,18 @@ class Settings(BaseSettings):
     llm_max_calls_per_turn: int = 3
     llm_intelligence_max_output_tokens: int = Field(default=1536, ge=256, le=4096)
     llm_conversational_max_output_tokens: int = Field(default=512, ge=128, le=2048)
-    llm_max_concurrent_requests: int = 8
+    llm_max_concurrent_requests: int = 6
     rate_limit_user_turns_per_minute: int = 60
     rate_limit_ip_turns_per_minute: int = 600
     rate_limit_backend: Literal["memory", "database"] = "memory"
     rate_limit_max_keys: int = Field(default=20000, ge=100, le=1000000)
-    interactive_max_sessions: int = Field(default=128, ge=1, le=10000)
+    interactive_max_sessions: int = Field(default=96, ge=1, le=10000)
     interactive_cache_seconds: int = Field(default=300, ge=30, le=3600)
+    interactive_cache_max_bytes: int = Field(default=67108864, ge=1024, le=1073741824)
+    interactive_recent_results: int = Field(default=2, ge=1, le=20)
+    interactive_max_running_turns: int = Field(default=6, ge=1, le=32)
+    interactive_max_queued_turns: int = Field(default=12, ge=0, le=100)
+    interactive_queue_timeout_seconds: int = Field(default=15, ge=1, le=30)
     app_env: Literal["development", "test", "production"] = "development"
 
     @model_validator(mode="after")

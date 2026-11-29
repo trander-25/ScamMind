@@ -1,14 +1,17 @@
 # Product task scope ngày 2026-11-29
 
-Master prompt ban đầu cho phép product MVP, PostgreSQL và live smoke 30 attempts/0,50 USD.
-Yêu cầu ngày 2026-11-29 tiếp tục cho phép context dài, kiến trúc nhanh, benchmark-informed
-cases, API thật và nới frequency limits. Đợt mở rộng chọn tối đa 12 calls mới sau mốc 30,
-giữ trần tiền 0,50 USD; đã dùng hết 12 calls. Không tự mở thêm đợt live test.
-Code tại pipelines/scammind và apps/api/web. ADR-0009 ghi adaptation scope. Không import research runtime.
-.env giữ secrets, không in values. Live lifetime counter giữ qua mọi lần chạy. Runtime joint một call + SSE, rate_limit_backend=memory, một worker native. Live-test ledger
-hiện 40 attempts; hai browser smoke calls dùng runtime normal, nằm ngoài live-test counter.
-Không reset ledger. Profile smoke cap 42, runtime LIVE_TEST_ENABLED=false. Xem docs/validation/PRODUCTION_READINESS_REVIEW.md.
-Trạng thái và outstanding tasks tại docs/IMPLEMENTATION_STATUS.md.
+User đã yêu cầu snapshot lên main, tạo develop và tiếp tục tối ưu demo với API thật, cache,
+readability/adaptive suggestions, bỏ entry report và profile VPS 2 vCPU/3 GB/30 GB/200 Mbps.
+Main snapshot 24cbf7b đã push; nhánh phát triển hiện tại develop. VPS dự kiến Việt Nam/Singapore,
+database hiện US East. Chưa có host để deploy, không chạy Docker.
+User cho phép mở rộng live testing; đợt hiện tại đã dùng 23 inference attempts mới (18 qua
+live-test ledger, 5 qua native browser runtime). Không reset ledger. Profile smoke ceiling
+64 attempts/1,50 USD, runtime LIVE_TEST_ENABLED=false; không tự chạy lại benchmark hoặc đợt live
+mới chỉ vì còn quota. Kết quả/failures/rechecks tại docs/validation/VPS_DEMO_REVIEW.md.
+Runtime joint một call + SSE; memory rate/cache một worker; bounded queue và SQL budget giữ nguyên.
+.env giữ secrets, không in values. Product code tại pipelines/scammind và apps/api/web, không
+import research implementation. ADR-0014 supersede các phần chat/performance tương ứng ADR-0013.
+Trạng thái tại docs/IMPLEMENTATION_STATUS.md.
 
 # Quy tắc dành cho AI Coding Agents
 

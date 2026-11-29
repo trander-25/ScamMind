@@ -24,6 +24,7 @@ window.ScamMindAPI = {
       }
       const error = new Error('API request failed');
       error.status = response.status;
+      try { error.code = (await response.json()).error; } catch { /* Status remains usable. */ }
       const retryAfter = Number(response.headers.get('Retry-After'));
       if (Number.isFinite(retryAfter) && retryAfter > 0) error.retryAfter = Math.ceil(retryAfter);
       throw error;

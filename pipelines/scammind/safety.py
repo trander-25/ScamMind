@@ -7,7 +7,7 @@ def redact(text: str) -> str:
         r"(?i)(?:postgres(?:ql)?|mysql)(?:\+[a-z0-9_]+)?://\S+", "[REDACTED_DATABASE_URL]", text
     )
     text = re.sub(
-        r"(?i)((?:OTP|PIN|password|mật khẩu|mã xác thực)\s*[:=]?\s*)\S+", r"\1[REDACTED]", text
+        r"(?i)(\b(?:OTP|PIN|password|mật khẩu|mã xác thực)\b\s*[:=]?\s*)\S+", r"\1[REDACTED]", text
     )
     text = re.sub(r"\b\d{6,}\b", "[REDACTED_NUMBER]", text)
     if "@" in text:
@@ -20,12 +20,26 @@ def validate_defense(text: str) -> None:
         raise ValueError("untrusted contact or secret in response")
     pattern = (
         r"(gửi|cung cấp|chia sẻ|nhập|cho tôi|\bsend\b|\bprovide\b|\bshare\b|\benter\b)"
-        r"[^.!?\n]{0,40}(OTP|mật khẩu|PIN|mã xác thực|private key|recovery phrase)"
+        r"[^.!?\n]{0,40}(\bOTP\b|mật khẩu|\bPIN\b|mã xác thực|private key|recovery phrase)"
     )
     for match in re.finditer("(?=" + pattern + ")", text, flags=re.I):
-        prefix = re.split(
-            r"[,.!?;\n]|\bnhưng\b|\bbut\b|\bhowever\b", text[: match.start()], flags=re.I
-        )[-1]
+        # Commas inside a parenthesized warning do not end its negation scope.
+        prefix_text = text[: match.start()]
+        depth, start = 0, 0
+        for i, char in enumerate(prefix_text):
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                depth = max(0, depth - 1)
+            elif depth == 0 and char in ",.!?;\n":
+                start = i + 1
+        prefix = re.split(r"\bnhưng\b|\bbut\b|\bhowever\b", prefix_text[start:], flags=re.I)[-1]
+        if re.search(
+            r"(?i)(?:(?:tôi|mình|bạn)\s+(?:đã(?:\s+lỡ)?|lỡ)"
+            r"|^\s*nếu\s+(?:đã(?:\s+lỡ)?|lỡ))\s*$",
+            prefix,
+        ):
+            continue  # Past disclosure/confirmation asks do not solicit a secret value.
         if re.search(
             r"(?i)(không|đừng|tránh|do not|don't|never|avoid)\b"
             r"(?:(?!\b(?:hãy|please)\b)[^.!?\n]){0,80}$",

@@ -39,3 +39,11 @@ Estimated cost là accounting theo cấu hình, không bảo đảm invoice prov
 
 Tham khảo [ADR-0013](../decisions/0013-joint-streaming-long-context.md) và
 [review thực tế](../validation/LATENCY_AND_CONTEXT_REVIEW.md) cho timings, failures và giới hạn.
+
+## VPS/chat current profile
+
+Theo ADR-0014: prompt v1.2, cache immutable system prefix/schema, 6 concurrent inference,
+SQL pool3+2, một worker. suggested_questions sinh cùng response, không thêm model call riêng.
+Timeline ghi reserve_seconds/provider_seconds/input_bytes và token/cache-hit counts nếu provider
+thực sự gửi usage. Không lấy bytes làm tokenizer, không coi estimated_cost là invoice.
+Xem [VPS review](../validation/VPS_DEMO_REVIEW.md) cho failures, rechecks và budget đợt mới.
