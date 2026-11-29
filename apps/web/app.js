@@ -266,8 +266,7 @@ function renderAnalysis() {
   const assessment = $('assessment');
   const details = $('details');
   const evidence = $('evidence');
-  const timeline = $('timeline');
-  for (const container of [assessment, details, evidence, timeline]) container.replaceChildren();
+  for (const container of [assessment, details, evidence]) container.replaceChildren();
   $('context').hidden = !state || Boolean(state.outcome);
   $('context').textContent = state ? t(contextKeys[state.context_level], state.context_level) : '';
   if (state?.outcome) {
@@ -316,14 +315,6 @@ function renderAnalysis() {
     evidence.append(card);
   }
   if (!evidence.children.length) evidence.append(node('p', t('noEvidence'), 'muted'));
-  for (const task of [...(state?.timeline || [])].reverse()) {
-    const row = node('div', '', 'source-card');
-    const duration = typeof task.latency_seconds === 'number' ? ' · ' + task.latency_seconds + ' ' + t('seconds') : '';
-    row.append(node('strong', t('activity_' + task.task, task.task)),
-      node('p', t('status_' + task.status, task.status) + duration));
-    timeline.append(row);
-  }
-  if (!timeline.children.length) timeline.append(node('p', t('noActivity'), 'muted'));
 }
 
 let simulatorLoading;
@@ -352,7 +343,7 @@ async function activateSimulator() {
 
 function render() {
   document.documentElement.dataset.view = view;
-  document.title = 'ScamMind · ' + (view === 'home' ? t('heroKicker') : view === 'developers' ? 'Developers' : t(view));
+  document.title = 'ScamMind · ' + (view === 'home' ? t('heroKicker') : view === 'developers' ? (language === 'en' ? 'Developers' : 'Tích hợp') : t(view));
   const landing = view === 'home';
   for (const section of document.querySelectorAll('[data-landing]')) section.hidden = !landing;
   const personal = view === 'personal' || view === 'report';
@@ -608,7 +599,6 @@ $('workspace').addEventListener('keydown', event => {
   }
 });
 $('analysis-open').onclick = () => $('analysis-dialog').showModal();
-$('privacy-open').onclick = () => $('privacy-dialog').showModal();
 for (const button of document.querySelectorAll('[data-close-dialog]')) {
   button.onclick = () => button.closest('dialog').close();
 }

@@ -4,3 +4,5 @@ import './components.js';
 import './api-client.js';
 import './assessment.js';
 import './app.js';
+import './motion.js';
+import './integration.js';

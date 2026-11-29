@@ -7,9 +7,9 @@ Mở app native bằng `./scripts/start_product.ps1`, sau đó vào [ScamMind](h
 | Tab | Vai trò |
 | --- | --- |
 | Trang chủ | Giải thích bài toán, ba mức ngữ cảnh, Cognitive Defense Loop và nền tảng nghiên cứu. |
-| Trợ lý AI | Kể tình huống, số tiền hoặc dán hội thoại trong một ô chat, xem đánh giá và lịch sử. Ghi lại sự việc nằm trong sidebar. |
-| Mô phỏng giao dịch | Chọn vai, thao tác trong ví demo, trả lời ScamMind và xem Intelligence Monitor. |
-| Developers | Kiến trúc thực tế, mức thích ứng của các paper, authentication, session workflow và liên kết Swagger/OpenAPI. |
+| Trợ lý AI | Kể tình huống hoặc dán hội thoại, xem đánh giá và mở lại lịch sử chat. |
+| Mô phỏng giao dịch | Chọn kịch bản trong một danh sách, đọc tình huống, thao tác trong ví và trả lời ScamMind. |
+| Tích hợp / Developers | Hướng dẫn nối ngân hàng/ví với API, streaming, quyết định và khôi phục request. |
 
 ## Bắt đầu với Cold-start
 
@@ -18,21 +18,21 @@ Mở app native bằng `./scripts/start_product.ps1`, sau đó vào [ScamMind](h
 3. Chọn **Xác nhận & kiểm tra**. Lượt này chỉ gửi giao dịch và yêu cầu kiểm tra chung. Câu chuyện tuyển dụng chưa được gửi.
 4. Đọc câu hỏi thực từ API. Nếu có câu hỏi phù hợp, dùng gợi ý nhập vai bên ngoài điện thoại để điền câu trả lời, rồi nhấn **Gửi câu trả lời**. Bạn có thể tự thay nội dung.
 5. Chọn chia sẻ hội thoại. **Điền bằng chứng mẫu** chỉ điền ô nhập. **Chia sẻ & phân tích lại** mới gửi đoạn đó lên máy chủ.
-6. Mở **ScamMind Intelligence Monitor** để xem bối cảnh thực tế, khuyến nghị, evidence và timeline sau từng lượt.
+6. Xem **Đánh giá** bên cạnh phone hoặc phía dưới trên mobile khi đã có kết quả.
 7. Chọn **Xem khuyến nghị & quyết định**, rồi tạm hoãn, hủy hoặc tiếp tục mô phỏng theo lựa chọn mà policy ví demo cho phép.
 
-Kết quả, câu hỏi và số lượt có thể khác nhau theo model. Context evolution hiển thị các thay đổi state thực nhận được. Bối cảnh đầu vào dự kiến trên thẻ chỉ mô tả fixture.
+Kết quả, câu hỏi và số lượt có thể khác nhau theo model. Assessment hiển thị dữ liệu thực nhận được.
 
 ## Các kịch bản khác
 
 - **Partial Context** có một đoạn tin nhắn ngắn. Cho phép sử dụng đoạn đó ở màn xác nhận để thử cách hệ thống hỏi phần còn thiếu.
-- **Full Context** có đầy đủ hoàn cảnh mẫu. Đọc trước và chọn cho phép sử dụng hội thoại. Monitor hiển thị bằng chứng và giải thích khi máy chủ cấp quyền.
+- **Full Context** có đầy đủ hoàn cảnh mẫu. Đọc trước và chọn cho phép sử dụng hội thoại; assessment chỉ hiển thị phần máy chủ cấp quyền.
 - **Giao dịch bất thường** dùng trigger risk-triggered và mandatory warning của ví demo. Quy tắc mô phỏng giữ tạm hoãn khi action là PAUSE_AND_VERIFY.
 - **Giao dịch hợp lệ** chứa thông tin hàng đã nhận và đối chiếu hóa đơn. Theo dõi cách hệ thống xem xét giải thích hợp lý.
 - **Người dùng không muốn chia sẻ** có nút từ chối và kết thúc. Backend xử lý decline để tôn trọng lựa chọn.
-- **Tùy chỉnh** mở Cấu hình để đổi trigger, new recipient, receiver status, anomaly, warning và hội thoại. Nhập số tiền và nội dung trong điện thoại.
+- **Tùy chỉnh** cho nhập số tiền và nội dung trong điện thoại, bổ sung hội thoại khi chia sẻ. Các cờ khác dùng mặc định fixture; không còn dialog Cấu hình.
 
-**Làm lại** hoặc đổi thẻ bắt đầu một lượt mô phỏng mới. Phiên cũ vẫn nằm trong lịch sử. Đổi tab và refresh chỉ đọc lại state, còn yêu cầu phân tích phát sinh từ thao tác gửi có chủ đích. Phiên có lượt đang xử lý tự kiểm tra trạng thái khi mở lại; sau lỗi mạng có thể chọn **Kiểm tra lượt trước**.
+**Làm lại** hoặc đổi kịch bản trong danh sách bắt đầu một lượt mô phỏng mới. Phiên cũ vẫn nằm trong lịch sử. Đổi tab và refresh chỉ đọc lại state, còn yêu cầu phân tích phát sinh từ thao tác gửi có chủ đích. Phiên có lượt đang xử lý tự kiểm tra trạng thái khi mở lại; sau lỗi mạng có thể chọn **Kiểm tra lượt trước**.
 
 Trợ lý AI hiển thị tin nhắn, mục lịch sử tạm và trạng thái xử lý ngay khi gửi. Máy chủ chạy task
 AI sau các kiểm tra quyền/ngân sách và lưu kết quả cuối ở nền. Không cần nhập giao dịch ở form
@@ -58,6 +58,9 @@ visitor/session và 600/IP/phút dùng chung hai bề mặt. Money/concurrency v
 
 Nút Ghi lại sự việc đã bỏ; dùng lịch sử chat. Sau đánh giá, user vẫn hỏi tiếp được trong cùng
 session và bấm câu hỏi gợi ý do model tạo theo nội dung vừa trao đổi. Message có paragraph/bullet
-và emphasis nhẹ, font Việt/Anh có weights500/600. Legacy report links còn đọc được dữ liệu cũ.
+và emphasis nhẹ, font Việt/Anh có weights400/600/700. Legacy report links còn đọc được dữ liệu cũ.
 Khi server busy, giữ nội dung để user gửi lại sau; không tự thêm paid inference. Native profile
 2 vCPU/3GB và actual checks ở [VPS review](validation/VPS_DEMO_REVIEW.md).
+
+Giao diện mới giữ navbar cố định, hero theo viewport và scroll reveal một lần. History có khung;
+không còn mục Lịch sử và dữ liệu hoặc Nhật ký kỹ thuật. [Phạm vi visual](validation/UX_REFINEMENT.md).

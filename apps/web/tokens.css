@@ -88,6 +88,8 @@
   --duration-fast: 140ms;
   --duration-normal: 220ms;
   --duration-enter: 480ms;
+  --duration-reveal-opacity: 600ms;
+  --duration-reveal-transform: 700ms;
   --control-height: 2.75rem;
   --phone-width: 26rem;
   --phone-radius: 2.5rem;

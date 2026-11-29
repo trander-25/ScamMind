@@ -14,12 +14,12 @@ Các primitive không biết session, model, payment, database hoặc i18n; call
 | field(options) | Label chứa input/textarea; label, id, value, type, maxLength | Form giao dịch, trả lời và evidence trong Simulator |
 | badge(label, tone, className) | Span có semantic tone | Context badge trong shared assessment |
 | alert(target, message, tone) | Cập nhật live region đang có, giữ DOM identity | Error/success của Personal |
-| selectTab(active, tabs, focus) | aria-selected, tabindex, panel.hidden | Ba tab trong analysis dialog |
+| selectTab(active, tabs, focus) | aria-selected, tabindex, panel.hidden | Hai tab Đánh giá/Bằng chứng trong analysis dialog |
 | renderMessage(target, value) | Paragraph, list, bold bằng text nodes | Cùng renderer cho Personal/final/stream và Simulator |
 | loadScript(src) | Promise<void>, deduplicate theo src; thất bại cho phép retry | Hai feature scripts Simulator |
 
 Button variants: primary, secondary, ghost, danger. `type` mặc định button để không vô tình
-submit form. Feature `recipient`/`scenario-card` dùng composition class của Simulator, không
+submit form. Feature `recipient` dùng composition class của Simulator, không
 đưa transaction semantics vào primitive. Field `value` nhận string/number; textarea giữ cap
 64.000 ký tự theo interface hiện tại. Checkbox/select dùng native controls và style `.field`.
 
@@ -53,6 +53,9 @@ Không truyền model HTML vào DOM. `renderMessage` chỉ nhận cú pháp nh�
 | EmptyState | .chat-empty, .empty-icon | Personal truyền copy/gợi ý; không chứa inference giả |
 | Header / Footer | .site-header/nav/footer, .wrap | Một shell cho bốn route, current-page indicator |
 | Sidebar / Drawer | .history-panel + history-open | Lịch sử và mobile overlay; state thuộc app.js |
+| ScenarioPicker | native select #sim-mobile-scenario | Một bộ chọn cho mọi viewport; đổi fixture, không gọi AI |
+| IntegrationCode | .code-panel + data-copy-code | Mẫu request từ contract hiện có; sao chép bằng integration.js |
+| StoryReveal | data-reveal + motion.js/motion.css | Một lần khi vào viewport, transform/opacity, reduced-motion và print |
 
 Ví dụ bảng giữ semantic th/td, tên region và tabindex cho keyboard scrolling. Input luôn có
 label kể cả khi composer dùng visually-hidden label. Icon-only button phải có accessible name.
@@ -70,5 +73,10 @@ nhiều lần mới trích xuất. Không biến một layout chỉ dùng một 
 Sửa component phải kiểm caller Personal lẫn Simulator, build lại, kiểm bàn phím và các trạng thái.
 
 Visual polish: button label nằm trong span.button-label; primary có SVG arrow trang trí.
-Scenario button vẫn giữ metadata/aria-pressed, dùng rule và dấu chọn thay cho card outline.
-Không thay callback, API hoặc nguồn dữ liệu khi đổi cách trình bày.
+Simulator dùng một select thay cho danh sách scenario cards và dialog Cấu hình. Tình huống đặt
+trước phone trên mobile; assessment chỉ mở khi đã có kết quả thực. Không còn privacy dialog,
+Intelligence Monitor hoặc tab Nhật ký trong UI. Session ownership/delete/restore giữ nguyên.
+
+motion.js dùng IntersectionObserver, bỏ observation sau lần xuất hiện, không có vòng lặp scroll.
+Các kiểu rise/left/right/scale có delay nhóm 0/70/140ms. Transition entrance được gỡ khi xong
+để hover của card trở về timing riêng. Nội dung hiện mặc định khi thiếu JS/observer hoặc giảm motion.

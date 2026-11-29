@@ -1,5 +1,9 @@
 # Product MVP
 
+[Responsive/UX refinement](validation/UX_REFINEMENT.md): hero theo viewport, navbar fixed,
+scroll reveal, history có khung, chọn scenario đơn giản và Developers hướng dẫn tích hợp.
+Đã build/xem screenshot, không chạy lại test theo yêu cầu.
+
 [Saved HTML design review](validation/SAVED_HTML_DESIGN_REVIEW.md) ghi source MoMo user cung cấp
 và visual revision mới nhất: artwork gốc ScamMind, palette/style/font đối chiếu source; không retest.
 

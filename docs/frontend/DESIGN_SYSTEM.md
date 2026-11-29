@@ -49,7 +49,8 @@ Không dùng synthetic bold. Preload regular Latin/Vietnamese, các weight còn 
 
 - Body: 16px, line-height 1,65; chat 16px/1,7, input 16px để tránh mobile zoom.
 - `--text-xs`: 12px cho metadata; `--text-sm`: 14px cho controls/secondary copy.
-- H1 display fluid 2,8–4,75rem; section heading 1,65–2,5rem; tracking −0,035em.
+- H1 hero fluid theo cả chiều rộng/cao viewport; có rule riêng cho tablet dọc và landscape thấp.
+  Section heading 1,65–2,5rem; tracking −0,035em.
 - Nội dung đọc thường giới hạn 65–75ch. Giá trị tiền/ngày giờ dùng tabular numerals.
 - Vietnamese/English đi qua i18n hiện tại; không nhúng business copy vào primitive.
 
@@ -75,9 +76,18 @@ dịch 1px. Focus ring luôn hiện khi dùng bàn phím, keyboard tabs giữ ro
 Native dialog giữ focus/Escape/focus restoration của browser. Các header được tách khỏi
 business state; không tạo nút trang trí không có action.
 
+Header dùng fixed và body offset theo --header-height; scrollbar-gutter:stable giữ cùng mép
+navigation giữa route dài/ngắn. Hero tối thiểu calc(100svh - header); tablet dọc stack artwork,
+mobile giữ hai dòng heading và landscape thấp thu gọn copy/actions. Không ép fixed height:
+khi zoom hoặc nội dung dài hơn, trang vẫn tăng chiều cao để không che nội dung.
+History có surface/border/radius riêng. Simulator dùng một select kịch bản và khung tình huống,
+không settings/monitor/guide banner. Developers là hướng dẫn tích hợp, không trang giới thiệu.
+
 ## Motion và biểu tượng
 
-Duration 140/220/480ms; hover dùng transform/background/border, hero vào một lần. Không có
+Duration 140/220/480ms; scroll reveal dùng token 600/700ms, delay nhóm 70/140ms.
+Hover dùng transform/background/border, hero vào một lần. Các nhóm dưới fold xuất hiện một lần
+qua IntersectionObserver với rise/left/right/scale, chỉ animate opacity/transform. Không có
 pointer-tracking, decorative loop, scroll-jacking, particle, WebGL hoặc video background.
 Loading dots/ring chỉ xuất hiện khi đang làm việc. `prefers-reduced-motion` tắt toàn bộ animation
 và transition; nội dung vẫn hiển thị đầy đủ. Selection/caret/scrollbar cũng dùng palette chung.
@@ -91,5 +101,7 @@ Favicon và hero illustration ScamMind được giữ; không dùng tài nguyên
 
 Saved-HTML revision: navigation underline, desktop CTA, context cards trên ambient pink, dark defense
 loop, experience cards có nền tương phản. Chat có artwork conversation, toolbar hồng nhạt và user
-bubble hồng. Scenario list và adapter/business logic giữ nguyên. Không retest theo yêu cầu user.
+bubble hồng. Các fixture và adapter/business logic giữ nguyên; presentation đã chuyển sang select.
+Không retest theo yêu cầu user; build và xem screenshot viewport/scroll/reduced-motion.
 [Source provenance và actual scope](../validation/SAVED_HTML_DESIGN_REVIEW.md).
+[Responsive/UX revision](../validation/UX_REFINEMENT.md).

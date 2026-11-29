@@ -6,19 +6,21 @@ FastAPI phục vụ cùng một HTML tại `/`, `/protect`, `/sandbox` và `/dev
 
 | File | Trách nhiệm |
 | --- | --- |
-| index.html | Shell, bốn trang, PhoneFrame, sidebar, monitor và dialog native. |
+| index.html | Shell, bốn trang, PhoneFrame, sidebar và analysis dialog native. |
 | style.css | CSS entrypoint, import fonts/tokens/base/components và feature styles. |
 | tokens.css / fonts.css | Central design tokens, sáu WOFF2 subsets cho 400/600/700. |
 | base.css / components.css / components.js | Shell, controls, fields, badges, alert, tabs, native dialogs và safe renderer. |
 | boot.js / client.js | First-paint route và common module entry; esbuild bundle cho production. |
 | landing.css | Hero, key visual và motion giới thiệu sản phẩm. |
 | workspace.css | Chat, history drawer, analysis dialog và tab bằng chứng. |
-| simulator.css / developers.css | Phone/scenario/monitor và trang Developers, không còn judge.css override. |
+| simulator.css / developers.css | Phone/scenario picker và hướng dẫn tích hợp, không còn judge.css override. |
+| motion.js / motion.css | Scroll reveal một lần, reduced-motion và route visibility. |
+| integration.js | Copy code có chủ đích; fallback chọn text khi clipboard không khả dụng. |
 | api-client.js | Transport cùng origin, ownership, 202/SSE, JSON/poll fallback, persistence tracking và HTTP errors. |
 | assessment.js | Render context, risk, evidence và uncertainty từ state, dùng ở cả hai trải nghiệm. |
 | app.js | Routing, i18n, personal sessions, chat, report và lịch sử. |
 | simulator-scenarios.js | Bảy fixture đầu vào tổng hợp, lazy khi mở Simulator. |
-| simulator.js | Lazy UI state machine, phiên Sandbox, kết quả ví demo và monitor. |
+| simulator.js | Lazy UI state machine, phiên Sandbox và assessment thực của ví demo. |
 
 Hai bề mặt dùng chung `ScamMindAPI.request`, API session workflow và Engine trên máy chủ. UI render dữ liệu bằng textContent, giữ nguyên quyền mà server cấp cho state.intelligence.
 
@@ -74,3 +76,16 @@ Runtime palette/typography/composition hiện tại theo saved HTML do user cung
 cho display, Be Vietnam Pro cho body. conversation-glass.webp là artwork riêng cho hero/empty
 state. Header CTA dùng routing hiện có và ẩn ở <=55rem. Không thay API/business flow.
 [Provenance/scope](../validation/SAVED_HTML_DESIGN_REVIEW.md); lần này chỉ build/visual review, không retest.
+
+## Responsive và tinh gọn luồng demo
+
+Header fixed, body có offset và scrollbar gutter ổn định giữa route. Hero dùng svh và typography
+theo viewport; nội dung dưới fold xuất hiện một lần qua IntersectionObserver. History được đóng
+khung; bỏ privacy dialog và task timeline khỏi UI, API không đổi.
+
+Simulator chỉ có một bộ chọn kịch bản dùng chung desktop/mobile, Làm lại, tình huống ngắn,
+phone và assessment khi có kết quả. Không còn Cấu hình hoặc Intelligence Monitor. Không đổi
+trigger/quyền chia sẻ/state machine/backend. Developers trình bày vị trí trong luồng ngân hàng/ví,
+POST session/messages, Bearer ownership, SSE/status recovery, mapping decision và lỗi. Request
+examples là tài liệu, không thực thi tự động hoặc giả lập partner production integration.
+[Phạm vi và bản render](../validation/UX_REFINEMENT.md).

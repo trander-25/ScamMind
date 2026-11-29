@@ -88,43 +88,21 @@ window.ScamMindSimulator = (() => {
     persist();
     render();
   }
-  function settings() {
-    const dialog = byId('sim-settings');
-    byId('sim-recipient-status').value = transaction.recipient_status;
-    byId('sim-new-recipient').checked = transaction.new_recipient;
-    byId('sim-anomaly').checked = transaction.behavioral_anomaly;
-    byId('sim-warning').checked = transaction.mandatory_warning;
-    byId('sim-trigger').value = scenario.trigger;
-    byId('sim-conversation').value = conversation;
-    byId('sim-settings-save').disabled = Boolean(entry);
-    dialog.showModal();
-  }
-  function saveSettings() {
-    if (entry || inFlight) return;
-    transaction.recipient_status = byId('sim-recipient-status').value;
-    transaction.new_recipient = byId('sim-new-recipient').checked;
-    transaction.behavioral_anomaly = byId('sim-anomaly').checked;
-    transaction.mandatory_warning = byId('sim-warning').checked;
-    scenario = {...scenario, trigger: byId('sim-trigger').value};
-    conversation = byId('sim-conversation').value.trim();
-    byId('sim-settings').close();
-    render();
-  }
   function wallet(screen) {
-    screen.append(heading(L('Xin chào, bạn', 'Hello there'), L('Ví demo — Powered by ScamMind', 'Demo wallet — Powered by ScamMind')));
+    screen.append(heading(L('Xin chào, bạn', 'Hello there')));
     const balance = E('div', '', 'wallet-balance');
-    balance.append(E('p', L('Số dư mô phỏng', 'Simulated balance')), E('strong', currency(25000000)));
+    balance.append(E('p', L('Số dư', 'Balance')), E('strong', currency(25000000)));
     screen.append(balance, button(L('Chuyển tiền', 'Transfer money'), () => goto('SELECT_RECIPIENT')),
-      E('h3', L('Người nhận gần đây · dữ liệu mẫu', 'Recent recipients · sample data')));
+      E('h3', L('Người nhận gần đây', 'Recent recipients')));
     const recent = button(scenario.recipient, () => goto('TRANSFER_FORM'), 'recipient');
     recent.prepend(E('span', scenario.recipient.charAt(0), 'avatar'));
-    screen.append(recent, E('p', L('Tất cả số dư và tài khoản trong ví đều là dữ liệu mô phỏng.', 'All wallet balances and accounts are simulated.'), 'muted'));
+    screen.append(recent);
   }
   function recipient(screen) {
     screen.append(heading(L('Chọn người nhận', 'Select recipient')));
     const choice = button(scenario.recipient, () => goto('TRANSFER_FORM'), 'recipient');
     choice.prepend(E('span', scenario.recipient.charAt(0), 'avatar'));
-    screen.append(choice, E('p', L('Ngân hàng Demo · tài khoản mẫu 0000 2026', 'Demo Bank · sample account 0000 2026'), 'muted'),
+    screen.append(choice, E('p', L('Ngân hàng Demo · 0000 2026', 'Demo Bank · 0000 2026'), 'muted'),
       E('p', transaction.recipient_status === 'reported'
         ? L('Ví demo có cảnh báo về người nhận.', 'The demo wallet has a recipient warning.')
         : transaction.recipient_status === 'known'
@@ -151,7 +129,7 @@ window.ScamMindSimulator = (() => {
       transaction.purpose = byId('sim-purpose').value.trim();
       goto('TRANSFER_REVIEW');
     };
-    screen.append(form, E('p', L('Phí mô phỏng · 0 ₫', 'Simulated fee · 0 VND'), 'muted'),
+    screen.append(form, E('p', L('Phí · 0 ₫', 'Fee · 0 VND'), 'muted'),
       button(L('Chọn lại người nhận', 'Choose another recipient'), () => goto('SELECT_RECIPIENT'), 'ghost'));
   }
   function review(screen) {
@@ -161,7 +139,7 @@ window.ScamMindSimulator = (() => {
     for (const [title, value] of [
       [L('Người nhận', 'Recipient'), scenario.recipient],
       [L('Nội dung', 'Note'), transaction.purpose || L('Chưa cung cấp', 'Not provided')],
-      [L('Phí mô phỏng', 'Simulated fee'), '0 ₫']
+      [L('Phí', 'Fee'), '0 ₫']
     ]) facts.append(E('dt', title), E('dd', value));
     screen.append(facts);
     if (conversation) {
@@ -200,7 +178,7 @@ window.ScamMindSimulator = (() => {
       screen.append(button(L('Tạm hoãn để xác minh', 'Pause to verify'), () => finish('paused'), 'secondary'));
       // Demo partner policy blocks continuing while an explicit high-risk pause applies.
       if (result?.decision?.action !== 'PAUSE_AND_VERIFY') screen.append(button(L('Tiếp tục giao dịch mô phỏng', 'Continue simulated transfer'), () => finish('completed')));
-      else screen.append(E('p', L('Quy tắc ví demo yêu cầu tạm hoãn khi có PAUSE_AND_VERIFY.', 'Demo-wallet policy requires a pause for PAUSE_AND_VERIFY.'), 'muted'));
+      else screen.append(E('p', L('Hãy xác minh yêu cầu trước khi tiếp tục.', 'Verify the request before continuing.'), 'muted'));
       screen.append(button(L('Hủy giao dịch', 'Cancel transfer'), () => finish('cancelled'), 'ghost'));
       return;
     }
@@ -397,34 +375,15 @@ window.ScamMindSimulator = (() => {
       phase = 'ERROR';
     } finally { inFlight = false; render(); }
   }
-  function monitor() {
-    byId('sim-monitor-status').textContent = result
-      ? A.context(result.context_level) + ' · ' + A.risk(result.decision?.risk_level)
-      : L('Chưa có kết quả AI', 'No AI assessment yet');
-    A.render(byId('sim-assessment'), result, evolution);
-    const events = byId('sim-timeline');
-    events.replaceChildren();
-    for (const event of result?.timeline || []) {
-      events.append(E('li', event.task + ' · ' + event.status +
-        (typeof event.latency_seconds === 'number' ? ' · ' + event.latency_seconds + ' s' : '')));
-    }
-    byId('sim-receiver').textContent = L('Trạng thái người nhận từ ví demo', 'Demo-wallet recipient status') + ' · ' + transaction.recipient_status;
-    byId('sim-initial').textContent = L('Bối cảnh đầu vào dự kiến', 'Intended initial context') + ' · ' + A.context(scenario.initialContext);
-    // Allowlisted, redacted state fields only. Owner tokens and keys never enter this view.
-    byId('sim-technical').textContent = JSON.stringify(result ? {
-      revision: result.revision, status: result.status, context_level: result.context_level,
-      decision: result.decision, timeline: result.timeline,
-      evidence_count: result.evidence.length
-    } : {status: 'not_started'}, null, 2);
+  function renderAssessment() {
+    byId('sim-assessment-panel').hidden = !result;
+    if (result) A.render(byId('sim-assessment'), result, evolution);
     byId('sim-delete').hidden = !entry;
     byId('sim-delete').disabled = inFlight;
   }
   function render() {
     if (!initialized) return;
     byId('sim-replay').disabled = inFlight;
-    byId('sim-settings-open').disabled = inFlight;
-    const list = byId('sim-scenarios');
-    list.replaceChildren();
     const selector = byId('sim-mobile-scenario');
     selector.disabled = inFlight;
     selector.replaceChildren();
@@ -433,17 +392,8 @@ window.ScamMindSimulator = (() => {
       option.value = value.id;
       option.selected = value.id === scenario.id;
       selector.append(option);
-      const card = button(translated(value.name), () => reset(value.id), 'scenario-card');
-      card.dataset.scenario = value.id;
-      card.setAttribute('aria-pressed', String(value.id === scenario.id));
-      const triggers = {preventive: L('Kiểm tra phòng ngừa', 'Preventive screening'),
-        risk_triggered: L('Tín hiệu từ ví', 'Wallet risk signal'), user_triggered: L('Người dùng yêu cầu', 'User requested')};
-      card.append(E('span', translated(value.description)), E('small', A.context(value.initialContext) + ' · ' + triggers[value.trigger]));
-      list.append(card);
     }
     byId('sim-role').textContent = translated(scenario.role);
-    byId('sim-known').textContent = translated(scenario.known);
-    byId('sim-observe').textContent = translated(scenario.observe);
     const suggestions = byId('sim-suggestions');
     suggestions.replaceChildren();
     if (phase === 'COGNITIVE_INTERVENTION') {
@@ -464,8 +414,7 @@ window.ScamMindSimulator = (() => {
     if (inFlight) {
       const loading = E('div', '', 'phone-loading');
       loading.setAttribute('role', 'status');
-      loading.append(E('span', '', 'loading-ring'), E('h2', L('Đang xử lý yêu cầu', 'Processing your request')),
-        E('p', L('Bạn có thể theo dõi kết quả khi máy chủ trả lời.', 'The result appears when the server responds.')));
+      loading.append(E('span', '', 'loading-ring'), E('h2', L('Đang kiểm tra', 'Checking your situation')));
       screen.append(loading);
     } else if (phase === 'ERROR' || phase === 'RATE_LIMITED') {
       screen.append(heading(L('Kiểm tra chưa hoàn tất', 'Check not completed')), E('p', errorText, 'alert error'));
@@ -473,27 +422,14 @@ window.ScamMindSimulator = (() => {
       else screen.append(button(L('Thử lại', 'Try again'), () => goto(result?.revision ? 'COGNITIVE_INTERVENTION' : 'TRANSFER_REVIEW')));
       screen.append(button(L('Làm lại', 'Replay'), () => reset(scenario.id), 'ghost'));
     } else renderers[phase]?.(screen);
-    monitor();
+    renderAssessment();
   }
   function init(id) {
     if (!initialized) {
       initialized = true;
       byId('sim-replay').onclick = () => reset(scenario.id);
       byId('sim-mobile-scenario').onchange = () => reset(byId('sim-mobile-scenario').value);
-      byId('sim-story').open = !matchMedia('(max-width: 42rem)').matches;
-      byId('sim-settings-open').onclick = settings;
-      byId('sim-settings-save').onclick = saveSettings;
       byId('sim-delete').onclick = () => void remove();
-      byId('sim-change-scenario').onclick = () => {
-        byId('scenario-heading').tabIndex = -1;
-        byId('scenario-heading').focus();
-        byId('scenario-heading').scrollIntoView({block: 'center', behavior: 'auto'});
-      };
-      byId('sim-dismiss-guide').onclick = () => {
-        byId('sim-guide').hidden = true;
-        write('scammind.simulator.guideDismissed', true);
-      };
-      try { byId('sim-guide').hidden = Boolean(JSON.parse(localStorage.getItem('scammind.simulator.guideDismissed'))); } catch { /* Show first-use guidance. */ }
       reset(id || 'cold');
       if (!id) {
         try {

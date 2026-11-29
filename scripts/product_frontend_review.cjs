@@ -156,8 +156,8 @@ async function workflows(page, fixture) {
   await phone.getByRole('button',{name:'Chia sẻ & phân tích lại'}).click();
   await phase(page,'COGNITIVE_INTERVENTION');
   assert.equal(calls.turns.at(-1).input.external_conversation,evidence);
-  await page.locator('#sim-monitor').evaluate(el=>{el.open=true;});
-  assert.match(await page.locator('.context-evolution').textContent(),/Limited Context → Partial Context → Full Context/);
+  assert(await page.locator('#sim-assessment-panel').isVisible());
+  assert.match(await page.locator('.context-evolution').textContent(),/Còn ít thông tin → Cần làm rõ thêm → Đã đủ bối cảnh/);
   await shot(page,'cold-assessed-1440');
   await phone.getByRole('button',{name:'Xem khuyến nghị & quyết định'}).click();
   assert.equal(await phone.getByRole('button',{name:'Tiếp tục giao dịch mô phỏng',exact:true}).count(),0);
@@ -171,7 +171,7 @@ async function workflows(page, fixture) {
   assert.equal(calls.turns.length,count);
 
   for(const id of ['partial','full','risk','legitimate','insufficient','custom']) {
-    await page.locator('[data-scenario="'+id+'"]').click();
+    await page.locator('#sim-mobile-scenario').selectOption(id);
     await phase(page,'WALLET_HOME');
     const before=calls.turns.length;
     assert.equal(calls.turns.length,before);
@@ -189,11 +189,7 @@ async function workflows(page, fixture) {
       assert.equal(calls.turns.at(-1).input.decline,true);
     }
   }
-  await page.locator('[data-scenario="custom"]').click();
-  await page.locator('#sim-settings-open').click();
-  await page.locator('#sim-trigger').selectOption('risk_triggered');
-  await page.locator('#sim-anomaly').check();
-  await page.locator('#sim-settings-save').click();
+  await page.locator('#sim-mobile-scenario').selectOption('risk');
   fixture.fail(429);
   await startTransfer(page);
   await phase(page,'RATE_LIMITED');
@@ -207,7 +203,6 @@ async function workflows(page, fixture) {
   await phone.getByRole('button',{name:'Kiểm tra lượt trước'}).click();
   await phase(page,'COGNITIVE_INTERVENTION');
   assert.equal(calls.turns.length,turnsBeforeRecovery);
-  await page.locator('#sim-monitor').evaluate(el=>{el.open=true;});
   await page.locator('#sim-delete').click();
   await phase(page,'WALLET_HOME');
   fixture.unavailable();
@@ -215,11 +210,11 @@ async function workflows(page, fixture) {
   await phase(page,'ERROR');
   await phone.getByRole('button',{name:'Thử lại',exact:true}).click();
   await phase(page,'COGNITIVE_INTERVENTION');
-  assert.equal(await page.locator('#sim-technical').textContent().then(text=>text.includes('ui-test-owner')),false);
+  assert.equal(await page.locator('#simulator').textContent().then(text=>text.includes('ui-test-owner')),false);
   await phone.getByRole('button',{name:'Không chia sẻ thêm & kết thúc'}).click();
   await phase(page,'DECISION');
   await page.goto(base+'/sandbox?scenario=full');
-  assert.equal(await page.locator('[data-scenario="full"]').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('#sim-mobile-scenario').inputValue(),'full');
   const beforeDeepLink=calls.turns.length;
   await startTransfer(page,{share:true});
   await phase(page,'COGNITIVE_INTERVENTION');
@@ -264,7 +259,7 @@ async function workflows(page, fixture) {
   await page.locator('#analysis-open').click();
   await page.getByRole('tab',{name:'Bằng chứng',exact:true}).click();
   await page.keyboard.press('ArrowRight');
-  assert.equal(await page.getByRole('tab',{name:'Nhật ký',exact:true}).getAttribute('aria-selected'),'true');
+  assert.equal(await page.getByRole('tab',{name:'Đánh giá',exact:true}).getAttribute('aria-selected'),'true');
   await page.keyboard.press('Escape');
   await page.reload();
   await page.locator('#messages .bubble.user').waitFor();

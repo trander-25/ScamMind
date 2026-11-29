@@ -1,5 +1,9 @@
 # Product MVP ngày 2026-11-29
 
+30/11 responsive/UX refinement đã implement: viewport hero, fixed navbar, scroll reveal,
+history và scenario picker tinh gọn, Developers hướng dẫn tích hợp. Build/visual review,
+không retest theo yêu cầu. Xem docs/validation/UX_REFINEMENT.md.
+
 Visual revision mới dựa trên saved HTML MoMo đã implement; xem docs/validation/SAVED_HTML_DESIGN_REVIEW.md.
 Không mở phase/backend work hoặc retest khi chỉ chỉnh visual theo yêu cầu hiện tại.
 

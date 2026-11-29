@@ -39,11 +39,9 @@ async function main() {
       await page.locator('.site-nav nav [data-page="sandbox"]').click();
       await page.locator('#phone-screen .sim-button.primary').first().waitFor();
       assert.equal(simulator,2);assert.equal(scenarios,1);
-      await page.locator('#sim-settings-open').click();
-      assert(await page.locator('#sim-settings').evaluate(el=>el.open));
-      await page.keyboard.press('Escape');
-      assert.equal(await page.locator('#sim-settings').evaluate(el=>el.open),false);
-      assert.equal(await page.evaluate(()=>document.activeElement.id),'sim-settings-open');
+      await page.locator('#sim-mobile-scenario').selectOption('partial');
+      assert.equal(await page.locator('#sim-mobile-scenario').inputValue(),'partial');
+      assert.equal(await page.locator('#sim-settings').count(),0);
       for (const link of ['developers','personal','home']) {
         await page.locator(`.site-nav nav [data-page="${link}"]`).click();
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

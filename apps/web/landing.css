@@ -1,10 +1,10 @@
 /* Reference-led composition. Original ScamMind artwork; no MoMo assets or proprietary fonts. */
 .hero { position: relative; isolation: isolate; overflow: clip; color: var(--hero-ink); background: var(--hero-background); }
 .hero::after { content: ""; position: absolute; z-index: -1; width: 65vw; height: 65vw; right: -22vw; top: -15vw; border: 1px solid var(--color-brand-100); border-radius: 50%; opacity: .22; pointer-events: none; }
-.hero-panel { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: var(--space-4); min-height: min(54rem, calc(100svh - var(--header-height))); padding-block: var(--space-16); }
+.hero-panel { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: var(--space-4); min-height: calc(100svh - var(--header-height)); padding-block: clamp(1.5rem, 5svh, 4rem); }
 .hero-copy { position: relative; z-index: 1; max-width: 43rem; }
 .hero-copy[data-enter] { animation: enter 650ms var(--ease-enter); }
-.hero h1 { font-size: var(--text-display); line-height: 1.1; letter-spacing: -.035em; }
+.hero h1 { font-size: clamp(2rem, min(5vw, 8.5svh), 5rem); line-height: 1.1; letter-spacing: -.035em; }
 .hero h1 span { display: block; white-space: nowrap; }
 .hero-description { max-width: 49ch; margin-top: var(--space-6); color: var(--hero-muted); font-size: 1.06rem; line-height: 1.7; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
@@ -15,7 +15,7 @@
 .hero-actions .hero-secondary:hover { color: var(--brand-dark); background: var(--surface); border-color: transparent; }
 .hero :focus-visible { outline-color: var(--hero-muted); }
 .hero-art { position: relative; width: 117%; max-width: 45rem; margin-left: -3%; justify-self: center; }
-.hero-conversation { width: 100%; aspect-ratio: 3 / 2; background: url("media/conversation-glass.webp") center / contain no-repeat; animation: art-arrive 850ms var(--ease-enter); }
+.hero-conversation { width: 100%; height: min(59svh, 31rem); background: url("media/conversation-glass.webp") center / contain no-repeat; animation: art-arrive 850ms var(--ease-enter); }
 @keyframes art-arrive { from { opacity: .4; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
 .product-section { position: relative; padding-block: var(--space-section); }
 .product-section h2 { max-width: 27ch; font-size: var(--text-2xl); line-height: 1.15; }
@@ -65,22 +65,36 @@
 .research-section .wrap { padding-top: var(--space-10); border-top: 1px solid var(--line); }
 @media (max-width: 68rem) {
   .hero-panel { grid-template-columns: 1.1fr .9fr; }
-  .hero h1 { font-size: clamp(2.4rem, 5.2vw, 4.5rem); }
+  .hero h1 { font-size: clamp(2rem, min(5.2vw, 8.5svh), 4.5rem); }
   .hero-actions .button { padding-inline: var(--space-4); }
   .problem-section > .wrap { column-gap: var(--space-8); }
   .context-card { padding: var(--space-6); }
   .defense-loop { grid-template-columns: 1fr 1fr; }
 }
+@media (max-aspect-ratio: 1/1) and (min-width: 42.01rem) {
+  .hero-panel { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); min-height: calc(100svh - var(--header-height)); padding-block: clamp(2rem, 5svh, 4rem); }
+  .hero-copy { max-width: 100%; }
+  .hero h1 { font-size: clamp(2.8rem, min(8vw, 6svh), 5rem); }
+  .hero-art { width: min(100%, 42rem); margin: 0 auto; }
+  .hero-conversation { height: clamp(14rem, 38svh, 32rem); }
+}
+@media (max-height: 36rem) and (min-width: 42.01rem) {
+  .hero-panel { padding-block: var(--space-5); gap: var(--space-5); }
+  .hero h1 { font-size: clamp(1.65rem, 6.8svh, 2.5rem); }
+  .hero-description { margin-top: var(--space-4); font-size: var(--text-sm); line-height: 1.5; }
+  .hero-actions { margin-top: var(--space-5); flex-wrap: nowrap; gap: var(--space-2); }
+  .hero-actions .button { min-height: var(--control-height); padding-inline: var(--space-3); font-size: var(--text-xs); }
+}
 @media (max-width: 42rem) {
-  .hero-panel { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-4); padding-block: var(--space-10) var(--space-6); min-height: 0; }
-  .hero h1 { font-size: clamp(1.9rem, 9.5vw, 3.5rem); }
+  .hero-panel { display: grid; grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); align-items: center; gap: var(--space-3); padding-block: clamp(1.25rem, 4svh, 2rem); min-height: calc(100svh - var(--header-height)); }
+  .hero h1 { font-size: clamp(1.75rem, min(9.5vw, 6svh), 3.5rem); }
   .hero-description { margin-top: var(--space-5); font-size: var(--text-sm); }
   .hero-actions { margin-top: var(--space-6); flex-wrap: nowrap; gap: var(--space-2); }
   .hero-actions .button { min-height: 3rem; padding-inline: var(--space-3); font-size: var(--text-xs); }
   .hero-actions .hero-primary { flex: 1.2; }
   .hero-actions .hero-secondary { flex: 1; }
-  .hero-art { width: min(100%, 25rem); margin: 0 auto; }
-  .hero-conversation { aspect-ratio: 3 / 1.8; }
+  .hero-art { width: min(100%, 25rem); margin: 0 auto; align-self: center; }
+  .hero-conversation { height: min(32svh, 17rem); }
   .product-section { padding-block: var(--space-12); }
   .product-section h2 { font-size: 2rem; }
   .problem-section > .wrap { display: block; }

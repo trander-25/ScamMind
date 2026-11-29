@@ -27,7 +27,9 @@ stateDiagram-v2
     TRANSFER_OUTCOME --> WALLET_HOME: replay
 ```
 
-Loading phản ánh request đang chạy. Timeline chỉ hiển thị các event có trong state.timeline, gồm status và latency do server ghi. API state trong monitor có allowlist revision, status, context, decision, timeline và evidence_count. Tokens và key bị loại khỏi view.
+Loading phản ánh request đang chạy. Assessment hiển thị kết quả API khi đã có; task timeline,
+raw API state và Intelligence Monitor không còn trong UI. Backend state/contract giữ nguyên.
+Chọn kịch bản qua một native select, không dialog Cấu hình. Tình huống đặt trước phone trên mobile.
 
 ## Fixture đầu vào
 
@@ -41,7 +43,7 @@ Nguồn duy nhất là `apps/web/simulator-scenarios.js`. Initial Context là m�
 | risk | Limited | risk_triggered | 15 triệu, anomaly và mandatory warning từ ví demo. |
 | legitimate | Full | preventive | 1,8 triệu, hàng đã nhận, đối chiếu hóa đơn, recipient known. |
 | insufficient | Limited | user_triggered | 2 triệu, quyền từ chối và kết thúc. |
-| custom | Limited mặc định | user_triggered mặc định | Tự cấu hình amount, purpose, status, new_recipient, anomaly, warning, trigger và conversation. |
+| custom | Limited mặc định | user_triggered mặc định | Nhập amount/purpose trong phone, bổ sung hội thoại khi được hỏi; các cờ khác giữ mặc định fixture. |
 
 Từ Wallet Home đến Transfer Review chỉ thao tác UI. Khi xác nhận kiểm tra, session mở qua POST /v1/sessions rồi gửi POST /messages. Cả hai dùng Prefer respond-async, nhận 202 và theo dõi GET request status. Engine chạy trong tracked task; kết quả được hiển thị trước final SQL save. Client tiếp tục theo dõi persistence ở nền và báo lỗi đồng bộ nếu có. Hội thoại fixture chỉ gửi nếu checkbox cho phép được chọn. Mẫu trả lời điền ô input, người dùng nhấn gửi mới thực hiện request. Mẫu evidence cũng áp dụng cùng cơ chế.
 
@@ -50,8 +52,8 @@ Sandbox mở công khai ở cả development và production. Tạo phiên trả 
 ## Giới hạn
 
 - Ảnh chưa đi qua OCR. Hỗ trợ paste text.
-- Token usage chưa có trong API session, monitor chỉ nêu trạng thái đó.
-- Một số event như context assessed hoặc policy applied chưa có task event riêng, monitor sử dụng decision/state hiện có.
+- Token usage chưa có trong API session; UI không đưa ra số đo thay thế.
+- Một số event như context assessed hoặc policy applied chưa có task event riêng.
 - Context coverage và risk đều là output/phương pháp hiện có, cần kiểm chứng độc lập.
 - Outcome của ví demo lưu dưới metadata của trình duyệt. Session AI vẫn tuân theo trạng thái server.
 - Scenario và cấu hình đang chọn trước khi có session nằm trong bộ nhớ tab. Refresh trước khi gửi trở về mặc định hoặc deep link. Sau khi có session, refresh đọc lại state.

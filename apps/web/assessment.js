@@ -5,7 +5,9 @@ window.ScamMindAssessment = (() => {
     return [...new Set([...(response?.suggested_questions || []), ...(response?.quick_replies || [])])].slice(0, 3);
   }
   function context(value) {
-    return ({FULL_CONTEXT: 'Full Context', PARTIAL_CONTEXT: 'Partial Context', LIMITED_CONTEXT: 'Limited Context'})[value] || '—';
+    return ({FULL_CONTEXT: text('Đã đủ bối cảnh', 'Enough context'),
+      PARTIAL_CONTEXT: text('Cần làm rõ thêm', 'More context needed'),
+      LIMITED_CONTEXT: text('Còn ít thông tin', 'Limited information')})[value] || '—';
   }
   function risk(value) {
     return {
@@ -25,8 +27,17 @@ window.ScamMindAssessment = (() => {
     badge.dataset.risk = state.decision?.risk_level || 'unknown';
     target.append(badge, window.ScamMindUI.badge(context(state.context_level), 'brand', 'context-badge'));
     if (evolution.length > 1) target.append(element('p', evolution.map(context).join(' → '), 'context-evolution'));
-    if (state.decision) target.append(element('p', window.scamLocale === 'en'
-      ? state.decision.action.replaceAll('_', ' ') : state.decision.summary));
+    if (state.decision) {
+      const descriptions = {
+        ASK_CONTEXT: 'More information is needed about the purpose and circumstances of this payment.',
+        PAUSE_AND_VERIFY: 'Pause and verify this request through an independent channel.',
+        RECOMMEND_VERIFICATION: 'Verify the requests identified in the information you shared.',
+        NO_ADDITIONAL_WARNING: 'No additional indicators were found in this information. Independent verification is still useful.',
+        END_SESSION: 'Further questions have ended according to your choice or the session limit.'
+      };
+      const description = window.scamLocale === 'en' ? descriptions[state.decision.action] : state.decision.summary;
+      if (description) target.append(element('p', description));
+    }
     if (state.response?.verification_checklist?.length) {
       target.append(element('h3', text('Hướng dẫn xác minh', 'Verification guidance')));
       const list = element('ul');

@@ -1,5 +1,9 @@
 # ScamMind product status
 
+Responsive/UX refinement: viewport hero, fixed navbar, scroll reveals một lần, history có khung,
+Simulator một select, bỏ settings/monitor/privacy/task timeline, Developers thành integration guide.
+Build và visual review native đã thực hiện; không retest/live AI. [Phạm vi](validation/UX_REFINEMENT.md).
+
 Saved-HTML visual revision: đối chiếu HTML MoMo do user cung cấp, cập nhật palette/display font,
 key visual riêng, Landing và chat. Đã build và xem bản render desktop/tablet/mobile/English.
 Không retest hoặc gọi AI inference; metrics cũ không đại diện bản visual mới.

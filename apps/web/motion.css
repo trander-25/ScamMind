@@ -1,0 +1,13 @@
+/* Opt-in below-fold reveals. No visibility/display changes, no scroll handler or permanent loop. */
+[data-landing] { overflow: clip; }
+.reveal-armed { transition: opacity var(--duration-reveal-opacity) var(--ease-enter), transform var(--duration-reveal-transform) var(--ease-enter); transition-delay: var(--reveal-delay, 0ms); }
+.reveal-pending { opacity: 0; transform: translateY(24px); }
+.reveal-pending[data-reveal="left"] { transform: translateX(-28px); }
+.reveal-pending[data-reveal="right"] { transform: translateX(28px); }
+.reveal-pending[data-reveal="scale"] { transform: translateY(16px) scale(.965); }
+[data-reveal-delay="1"] { --reveal-delay: 70ms; }
+[data-reveal-delay="2"] { --reveal-delay: 140ms; }
+@media (prefers-reduced-motion: reduce), print {
+  .reveal-pending { opacity: 1; transform: none; }
+  .reveal-armed { transition: none; }
+}
