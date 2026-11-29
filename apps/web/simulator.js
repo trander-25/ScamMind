@@ -59,29 +59,17 @@ window.ScamMindSimulator = (() => {
     byId('phone-screen').focus({preventScroll: true});
   }
   function button(label, action, kind = 'primary') {
-    const item = E('button', label, 'sim-button ' + kind);
-    item.type = 'button';
-    item.disabled = inFlight;
-    item.onclick = action;
-    return item;
+    return window.ScamMindUI.button({label, onClick:action, variant:kind,
+      className:'sim-button ' + kind, disabled:inFlight});
   }
   function heading(title, subtitle = '') {
     const block = E('div', '', 'phone-heading');
-    block.append(E('span', 'SCAMMIND WALLET', 'eyebrow'), E('h2', title));
+    block.append(E('h2', title));
     if (subtitle) block.append(E('p', subtitle, 'muted'));
     return block;
   }
   function field(label, id, value, type = 'text') {
-    const group = E('label', '', 'field');
-    group.htmlFor = id;
-    group.append(E('span', label));
-    const input = E(type === 'textarea' ? 'textarea' : 'input');
-    input.id = id;
-    if (type !== 'textarea') input.type = type;
-    input.value = value;
-    input.maxLength = type === 'textarea' ? 64000 : 2000;
-    group.append(input);
-    return group;
+    return window.ScamMindUI.field({label, id, value, type});
   }
   function reset(id) {
     if (inFlight) return;

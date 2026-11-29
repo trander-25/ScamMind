@@ -2,7 +2,7 @@
 
 ScamMind hỗ trợ làm rõ yêu cầu chuyển tiền trước giao dịch. Personal Protection và Fintech Sandbox
 chạy cùng API origin, mặc định một joint inference qua DeepSeek cho response và structured intelligence.
-Đã xác minh live HTTP/SSE, persistence và browser lifecycle. PostgreSQL database/runtime role đã provision. 46 targeted offline tests pass.
+Đã xác minh live HTTP/SSE, persistence và browser lifecycle. PostgreSQL database/runtime role đã provision. 47 targeted offline tests pass.
 [Production review](docs/validation/PRODUCTION_READINESS_REVIEW.md) ghi kết quả, latency và release gates.
 
 Website có bốn tab **Trang chủ**, **Trợ lý AI**, **Mô phỏng giao dịch** và **Developers**. Ví demo có điện thoại tương tác và bảy kịch bản, dùng chung API/Engine với Trợ lý AI. Monitor lấy state, evidence và timeline từ máy chủ. [Hướng dẫn demo](docs/DEMO_GUIDE.md) · [Frontend](docs/architecture/FRONTEND.md) · [Sandbox](docs/architecture/SANDBOX_ARCHITECTURE.md)
@@ -133,3 +133,5 @@ main lưu snapshot ban đầu; develop chứa cache/pool/queue theo VPS 2 vCPU/3
 adaptive model questions và safe readable chat. [VPS profile và evaluation](docs/validation/VPS_DEMO_REVIEW.md).
 Một worker, 6 active turns, cache payload64MiB, external PostgreSQL/DeepSeek thật. Nút Ghi lại
 sự việc đã bỏ, lịch sử chat giữ nguyên. Hosting/TLS/Linux resource SLO chưa được verify trên VPS.
+
+Frontend 30/11: [Design System](docs/frontend/DESIGN_SYSTEM.md), [Components](docs/frontend/COMPONENTS.md), [Performance](docs/frontend/PERFORMANCE.md), [actual UI review](docs/validation/UI_SYSTEM_REVIEW.md). Static build: npm ci --prefix scripts/frontend --ignore-scripts rồi node scripts/build_frontend.cjs; launcher tự build khi tools đã cài.

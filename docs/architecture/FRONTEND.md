@@ -7,15 +7,18 @@ FastAPI phục vụ cùng một HTML tại `/`, `/protect`, `/sandbox` và `/dev
 | File | Trách nhiệm |
 | --- | --- |
 | index.html | Shell, bốn trang, PhoneFrame, sidebar, monitor và dialog native. |
-| style.css | Font cục bộ, màu thương hiệu, controls và header. |
+| style.css | CSS entrypoint, import fonts/tokens/base/components và feature styles. |
+| tokens.css / fonts.css | Central design tokens, sáu WOFF2 subsets cho 400/600/700. |
+| base.css / components.css / components.js | Shell, controls, fields, badges, alert, tabs, native dialogs và safe renderer. |
+| boot.js / client.js | First-paint route và common module entry; esbuild bundle cho production. |
 | landing.css | Hero, key visual và motion giới thiệu sản phẩm. |
 | workspace.css | Chat, history drawer, analysis dialog và tab bằng chứng. |
-| judge.css | Product landing sáu phần, phone, scenarios, Developers và responsive. |
+| simulator.css / developers.css | Phone/scenario/monitor và trang Developers, không còn judge.css override. |
 | api-client.js | Transport cùng origin, ownership, 202/SSE, JSON/poll fallback, persistence tracking và HTTP errors. |
 | assessment.js | Render context, risk, evidence và uncertainty từ state, dùng ở cả hai trải nghiệm. |
 | app.js | Routing, i18n, personal sessions, chat, report và lịch sử. |
-| simulator-scenarios.js | Bảy fixture đầu vào tổng hợp và gợi ý nhập vai. |
-| simulator.js | UI state machine, phiên Sandbox, kết quả ví demo và monitor. |
+| simulator-scenarios.js | Bảy fixture đầu vào tổng hợp, lazy khi mở Simulator. |
+| simulator.js | Lazy UI state machine, phiên Sandbox, kết quả ví demo và monitor. |
 
 Hai bề mặt dùng chung `ScamMindAPI.request`, API session workflow và Engine trên máy chủ. UI render dữ liệu bằng textContent, giữ nguyên quyền mà server cấp cho state.intelligence.
 
@@ -53,14 +56,14 @@ provider_timeout và schema/safety validation thay vì gộp mọi trường h�
 
 Thiết kế hiện tại ưu tiên nền sáng, chữ dễ đọc, primary magenta và một hero có sắc mận. Phone và controls giữ phân cấp fintech, motion chỉ dùng entrance/feedback. Giảm chuyển động tôn trọng prefers-reduced-motion. [Design reference](../../design-reference/momo-techday-2026/DESIGN.md)
 
-Browser validation và kết quả nằm tại [báo cáo kiểm tra](../validation/JUDGE_EXPERIENCE_REVIEW.md). Chạy native bằng `./scripts/start_product.ps1`. Build của frontend là các asset native được FastAPI phục vụ trực tiếp.
+Browser validation và kết quả nằm tại [báo cáo kiểm tra](../validation/JUDGE_EXPERIENCE_REVIEW.md). Chạy native bằng `./scripts/start_product.ps1`. Frontend có optional esbuild static build tại apps/web/dist. FastAPI chọn build nếu đã tồn tại lúc startup, fallback source khi chưa build. Launcher PowerShell tự build khi dev tools đã cài. API/database/auth không đổi. Xem [Design System](../frontend/DESIGN_SYSTEM.md), [Components](../frontend/COMPONENTS.md) và [Performance](../frontend/PERFORMANCE.md).
 
 ## VPS chat profile
 
 Theo [ADR-0014](../decisions/0014-vps-cache-and-chat-experience.md), bubble render paragraph,
-bullet và emphasis bằng text nodes. Shared assessment.js cung cấp renderer và model-suggestion
+bullet và emphasis bằng text nodes. Shared components.js cung cấp renderer; assessment.js giữ adapter và model-suggestion
 selection cho Personal/Simulator. Không render model HTML. suggested_questions từ model là
 câu user có thể hỏi tiếp, tối đa ba, ưu tiên trước quick_replies cũ. Không gọi model riêng cho chips.
 Policy terminal không tự đóng chat; Simulator đọc decision.terminal riêng để hiển thị quyết định.
-Busy admission 503/service_busy hoặc queue timeout giữ input, không tự POST lại. Font 500/600
-đã tự host, chat 16px/1,7. Các ảnh và kiểm tra thật ở [VPS review](../validation/VPS_DEMO_REVIEW.md).
+Busy admission 503/service_busy hoặc queue timeout giữ input, không tự POST lại. Font 400/600/700
+đã tự host theo Design System 30/11, chat 16px/1,7. Các ảnh và kiểm tra thật ở [VPS review](../validation/VPS_DEMO_REVIEW.md).

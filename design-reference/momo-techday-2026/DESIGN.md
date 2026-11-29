@@ -1,4 +1,6 @@
-# ScamMind design system dành cho giám khảo
+# ScamMind design reference dành cho giám khảo
+
+Runtime ngày 30/11 dùng [Design System](../../docs/frontend/DESIGN_SYSTEM.md), tokens.css và components.js/css. Bảng dưới giữ snapshot tham chiếu ngày 29/11; không là bảng cấu hình runtime mới.
 
 Phiên bản 29/11/2026 tập trung vào hiểu sản phẩm và thử luồng thanh toán. Primary magenta, typography và nhịp spacing được tham khảo từ [MoMo TechDay](https://techday.momo.vn/). Logo, icon và hình khiên thuộc ScamMind. [Nguồn tài nguyên](ASSET_LICENSES.md)
 

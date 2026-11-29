@@ -1,0 +1,252 @@
+{
+  "date": "2026-11-30",
+  "provenance": "local_lab_measured_before_final_visual_polish",
+  "not_field_vitals": true,
+  "lighthouse_version": "13.6.0",
+  "runs_per_route_device": 1,
+  "final_visual_polish_retested": false,
+  "reason": "User requested UI work without rerunning tests",
+  "inference_calls_this_ui_task": 0,
+  "measurements": [
+    {
+      "route": "/",
+      "device": "mobile",
+      "before": {
+        "scores": {
+          "performance": 87,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp_ms": 3087.2458,
+        "cls": 0.15673565933676642,
+        "tbt_ms": 0
+      },
+      "before_final_visual_polish": {
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp_ms": 1607.8158531688957,
+        "cls": 0.0003268737825089575,
+        "tbt_ms": 50
+      }
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "before": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp_ms": 773.4696000000001,
+        "cls": 0.03340618065572469,
+        "tbt_ms": 0.4511999999999716
+      },
+      "before_final_visual_polish": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp_ms": 613.944,
+        "cls": 0.0002715189879042387,
+        "tbt_ms": 0
+      }
+    },
+    {
+      "route": "/protect",
+      "device": "mobile",
+      "before": {
+        "scores": {
+          "performance": 90,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp_ms": 3603.72575,
+        "cls": 0.005695641213107676,
+        "tbt_ms": 0
+      },
+      "before_final_visual_polish": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp_ms": 1210.5242,
+        "cls": 0.0009276922321969789,
+        "tbt_ms": 8
+      }
+    },
+    {
+      "route": "/protect",
+      "device": "desktop",
+      "before": {
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp_ms": 863.50585,
+        "cls": 0.00013377670519218977,
+        "tbt_ms": 0
+      },
+      "before_final_visual_polish": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp_ms": 387.1975,
+        "cls": 0.0005017456877681464,
+        "tbt_ms": 0
+      }
+    },
+    {
+      "route": "/sandbox",
+      "device": "mobile",
+      "before": {
+        "scores": {
+          "performance": 87,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp_ms": 3336.2370249999994,
+        "cls": 0.0001606411169991575,
+        "tbt_ms": 263.5
+      },
+      "before_final_visual_polish": {
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp_ms": 1593.4461,
+        "cls": 0.04521837978824505,
+        "tbt_ms": 33
+      }
+    },
+    {
+      "route": "/sandbox",
+      "device": "desktop",
+      "before": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp_ms": 743.6970000000001,
+        "cls": 0.0001204372492787076,
+        "tbt_ms": 0
+      },
+      "before_final_visual_polish": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp_ms": 410.4942,
+        "cls": 0.0014729211373072715,
+        "tbt_ms": 0
+      }
+    },
+    {
+      "route": "/developers",
+      "device": "mobile",
+      "before": {
+        "scores": {
+          "performance": 94,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp_ms": 3076.6272,
+        "cls": 0.0001606411169991575,
+        "tbt_ms": 27
+      },
+      "before_final_visual_polish": {
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp_ms": 1598.2866,
+        "cls": 0.0003474006513835534,
+        "tbt_ms": 37
+      }
+    },
+    {
+      "route": "/developers",
+      "device": "desktop",
+      "before": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp_ms": 718.0804,
+        "cls": 0.01391936233559951,
+        "tbt_ms": 0
+      },
+      "before_final_visual_polish": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp_ms": 399.8596,
+        "cls": 0.00019609402586642048,
+        "tbt_ms": 0
+      }
+    }
+  ],
+  "final_build_outputs": [
+    {
+      "name": "client.js",
+      "bytes": 38768,
+      "gzip_bytes": 13391
+    },
+    {
+      "name": "boot.js",
+      "bytes": 268,
+      "gzip_bytes": 200
+    },
+    {
+      "name": "simulator.js",
+      "bytes": 20925,
+      "gzip_bytes": 7336
+    },
+    {
+      "name": "simulator-scenarios.js",
+      "bytes": 9957,
+      "gzip_bytes": 3272
+    },
+    {
+      "name": "style.css",
+      "bytes": 39799,
+      "gzip_bytes": 8070
+    },
+    {
+      "name": "index.html",
+      "bytes": 34611,
+      "gzip_bytes": 9408
+    }
+  ]
+}

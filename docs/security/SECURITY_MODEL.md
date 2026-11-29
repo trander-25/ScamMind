@@ -46,3 +46,7 @@ Safety checks từng field, giữ scope phủ định trong ngoặc/past disclos
 boundary. Optional unsupported hypotheses bị quarantine/audit; core grounding không bị bỏ qua.
 Unique case-only quote match được đổi về source span thật, không semantic/fuzzy repair. Model
 HTML không được render, emphasis/bullets dùng text nodes. Không log raw private user/model data.
+
+UI static assets (/assets/* thành công/304) được public revalidation bằng ETag, max-age=0;
+không chứa session data. HTML/API/SSE/errors giữ no-store. Đây là ngoại lệ cache chỉ cho asset
+trong refactor UI 30/11, không thay ownership hoặc authentication.

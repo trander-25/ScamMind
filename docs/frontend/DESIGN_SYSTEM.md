@@ -1,0 +1,93 @@
+# ScamMind Design System
+
+Ngày 30/11/2026. Áp dụng cho Trang chủ, Trợ lý AI, Mô phỏng giao dịch và Developers.
+Đây là refinement của thương hiệu ScamMind hiện có: giữ magenta và hình khiên, làm bề mặt
+thao tác nhẹ hơn. Không đổi framework, API, authorization hoặc logic phân tích.
+
+## Nguồn chuẩn và thứ tự
+
+`apps/web/tokens.css` là nguồn runtime duy nhất cho palette, semantic colors, type scale,
+spacing, radius, shadows, duration, container và phone geometry. `style.css` import fonts,
+tokens, base, components và bốn bề mặt. Production build gộp/minify thành một stylesheet;
+không duy trì thêm một bảng màu JSON độc lập có nguy cơ lệch runtime.
+
+| Lớp | File | Trách nhiệm |
+| --- | --- | --- |
+| Foundations | tokens.css, fonts.css | Giá trị dùng chung, font tự host |
+| Shell | base.css, boot.js | Reset, header/footer, navigation, first-paint route |
+| Primitives | components.css, components.js | Controls, fields, badge, feedback, tabs, dialog, safe text |
+| Features | landing.css, workspace.css, simulator.css, developers.css | Composition theo mục đích trang |
+| Feature state | app.js, simulator.js | Session/view/interaction; không đặt trong primitive |
+| Transport | api-client.js | Ownership, request, SSE/poll, persistence; không đổi ở đợt UI này |
+
+## Màu sắc và ngữ nghĩa
+
+| Vai trò | Token | Giá trị |
+| --- | --- | --- |
+| Primary action | --brand | #a50064 |
+| Primary hover / brand text | --brand-dark | #720944 |
+| Selected / user bubble | --pink-light | #fff0f8 |
+| Nội dung chính | --ink | #281526 |
+| Nội dung phụ | --muted | #65515e |
+| Nền trang / mặt phẳng | --paper / --surface | #fdfbfc / #ffffff |
+| Nền thao tác phụ | --surface-muted | #f8f5f7 |
+| Border | --line | #e7dce4 |
+| Success | --success / --success-surface | #126044 / #eaf7ef |
+| Warning | --warning / --warning-surface | #82321e / #fff3e9 |
+| Error | --danger / --danger-surface | #941d3e / #fff0f3 |
+
+Risk luôn có nhãn văn bản. Màu không thay thế ý nghĩa hoặc nguồn dữ liệu. Không tự đổi risk
+để hợp palette. Warning/analysis chỉ render từ state/policy hiện có. Light theme là lựa chọn
+hiện tại cho đọc hội thoại; chưa thêm dark theme hoặc nút theme không có yêu cầu sử dụng rõ.
+
+## Typography
+
+Be Vietnam Pro tự host WOFF2, hai unicode subsets Latin/Vietnamese, ba weights **400/600/700**.
+Đã bỏ 500/800 và bốn font files tương ứng; 600 dùng cho controls/emphasis, 700 cho wordmark/display.
+Không dùng synthetic bold. Preload regular Latin/Vietnamese, các weight còn lại tải theo nhu cầu.
+
+- Body: 16px, line-height 1,65; chat 16px/1,7, input 16px để tránh mobile zoom.
+- `--text-xs`: 12px cho metadata; `--text-sm`: 14px cho controls/secondary copy.
+- H1 display fluid 2,8–4,75rem; section heading 1,65–2,5rem; tracking −0,035em.
+- Nội dung đọc thường giới hạn 65–75ch. Giá trị tiền/ngày giờ dùng tabular numerals.
+- Vietnamese/English đi qua i18n hiện tại; không nhúng business copy vào primitive.
+
+## Spacing, hình dạng và phân cấp
+
+Spacing dùng scale 4/8/12/16/20/24/32/40/48/64px và section spacing fluid.
+Radius: 8px cho controls/fields, 12px cho panels/cards. Phone bezel là ngoại lệ
+hình học có token riêng. Feature-specific measures như chiều cao phone/column không phải
+primitive mới; giữ chúng trong feature stylesheet nếu chỉ có một trách nhiệm.
+
+Surface thông thường dùng border. Overlay dùng shadow; không ghép nhiều halo và blur.
+Landing có hero tương phản và các section thoáng. Chat ưu tiên chiều cao hội thoại/composer.
+Không áp chiều cao một viewport cho các thao tác hoặc tài liệu đọc.
+
+## Responsive và tương tác
+
+Breakpoints cùng convention cũ: 68rem xếp assessment xuống dưới; 55rem thu phone spacing;
+42rem chuyển mobile; 23rem navigation hai hàng để giữ nhãn rõ. Media queries dùng literal
+vì CSS custom properties không hoạt động trong điều kiện media query.
+
+Controls chính tối thiểu 44px. Links/chips/cards có hover; linked card nâng 2px, press button
+dịch 1px. Focus ring luôn hiện khi dùng bàn phím, keyboard tabs giữ roving tabindex.
+Native dialog giữ focus/Escape/focus restoration của browser. Các header được tách khỏi
+business state; không tạo nút trang trí không có action.
+
+## Motion và biểu tượng
+
+Duration 140/220/480ms; hover dùng transform/background/border, hero vào một lần. Không có
+pointer-tracking, decorative loop, scroll-jacking, particle, WebGL hoặc video background.
+Loading dots/ring chỉ xuất hiện khi đang làm việc. `prefers-reduced-motion` tắt toàn bộ animation
+và transition; nội dung vẫn hiển thị đầy đủ. Selection/caret/scrollbar cũng dùng palette chung.
+
+Lucide Static **1.84.0**, 11 glyphs được chọn, inline SVG symbols giữ IDs cũ. Không tải toàn bộ
+icon library hoặc dùng icon font. Giấy phép ISC/MIT upstream ở media/LICENSE-Lucide.txt.
+Favicon và hero illustration ScamMind được giữ; không dùng tài nguyên độc quyền MoMo.
+
+[Component API](COMPONENTS.md) · [Performance](PERFORMANCE.md) ·
+[Actual verification](../validation/UI_SYSTEM_REVIEW.md).
+
+Visual polish cuối: navigation underline, secondary button màu ink, context/scenario list phẳng,
+gợi ý chat icon/text và assistant text không có nền bubble. Không chạy lại test sau polish theo
+yêu cầu user; xem report để phân biệt metrics đã đo trước đó.

@@ -1,31 +1,6 @@
 window.ScamMindAssessment = (() => {
   const text = (vi, en) => window.scamLocale === 'en' ? en : vi;
-  function element(tag, content = '', className = '') {
-    const item = document.createElement(tag);
-    item.textContent = content;
-    item.className = className;
-    return item;
-  }
-  function inline(target, value) {
-    for (const part of value.split(/(\*\*[^*\n]+\*\*)/g)) {
-      target.append(part.startsWith('**') && part.endsWith('**')
-        ? element('strong', part.slice(2, -2)) : document.createTextNode(part));
-    }
-  }
-  function renderMessage(target, value) {
-    target.replaceChildren();
-    let list = null;
-    for (const line of String(value || '').split('\n').map(value => value.trim())) {
-      if (!line) { list = null; continue; }
-      const bullet = line.match(/^(?:[-*•]|\d+[.)])\s+(.+)/);
-      if (bullet) {
-        if (!list) { list = element('ul'); target.append(list); }
-        const item = element('li'); inline(item, bullet[1]); list.append(item);
-      } else {
-        list = null; const paragraph = element('p'); inline(paragraph, line); target.append(paragraph);
-      }
-    }
-  }
+  const {element, renderMessage} = window.ScamMindUI;
   function suggestions(response) {
     return [...new Set([...(response?.suggested_questions || []), ...(response?.quick_replies || [])])].slice(0, 3);
   }
@@ -48,7 +23,7 @@ window.ScamMindAssessment = (() => {
     }
     const badge = element('div', risk(state.decision?.risk_level), 'risk-card');
     badge.dataset.risk = state.decision?.risk_level || 'unknown';
-    target.append(badge, element('p', context(state.context_level), 'context-badge'));
+    target.append(badge, window.ScamMindUI.badge(context(state.context_level), 'brand', 'context-badge'));
     if (evolution.length > 1) target.append(element('p', evolution.map(context).join(' → '), 'context-evolution'));
     if (state.decision) target.append(element('p', window.scamLocale === 'en'
       ? state.decision.action.replaceAll('_', ' ') : state.decision.summary));

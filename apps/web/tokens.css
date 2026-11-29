@@ -1,0 +1,98 @@
+/* Runtime source of truth. Light surfaces for reading and operation; brand contrast for marketing. */
+:root {
+  color-scheme: light;
+  --color-brand-50: #fff0f8;
+  --color-brand-100: #fbe0ef;
+  --color-brand-500: #c1177c;
+  --color-brand-600: #a50064;
+  --color-brand-800: #720944;
+  --color-plum-950: #311026;
+  --color-neutral-0: #fff;
+  --color-neutral-25: #fdfbfc;
+  --color-neutral-50: #f8f5f7;
+  --color-neutral-100: #f1eaef;
+  --color-neutral-200: #e7dce4;
+  --color-neutral-300: #d4c4cf;
+  --color-neutral-500: #756471;
+  --color-neutral-600: #65515e;
+  --color-neutral-900: #281526;
+
+  --brand: var(--color-brand-600);
+  --brand-dark: var(--color-brand-800);
+  --pink-light: var(--color-brand-50);
+  --ink: var(--color-neutral-900);
+  --muted: var(--color-neutral-600);
+  --line: var(--color-neutral-200);
+  --paper: var(--color-neutral-25);
+  --surface: var(--color-neutral-0);
+  --surface-muted: var(--color-neutral-50);
+  --surface-hover: var(--color-brand-50);
+  --night: var(--color-plum-950);
+  --focus: var(--color-brand-600);
+  --success: #126044;
+  --success-surface: #eaf7ef;
+  --warning: #82321e;
+  --warning-surface: #fff3e9;
+  --danger: #941d3e;
+  --danger-surface: #fff0f3;
+  --elevated: #754806;
+  --elevated-surface: #fff4df;
+  --scrim: #28152666;
+  --hero-background: linear-gradient(118deg, #311026, #68113f 66%, #982564);
+  --hero-ink: #fff;
+  --hero-muted: #f9dfed;
+
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-mono: Consolas, ui-monospace, monospace;
+  --text-xs: .75rem;
+  --text-sm: .875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.65rem, 3vw, 2.5rem);
+  --text-display: clamp(2.8rem, 5vw, 4.75rem);
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --leading-body: 1.65;
+  --leading-heading: 1.2;
+  --tracking-heading: -.035em;
+
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-section: clamp(3.5rem, 7vw, 6rem);
+  --radius-sm: .5rem;
+  --radius-control: .5rem;
+  --radius-card: .75rem;
+  --radius-pill: 99rem;
+  --shadow-sm: 0 2px 8px #28152608;
+  --shadow-control: 0 1px 2px #28152614, inset 0 1px 0 #ffffff1a;
+  --shadow-card: 0 12px 32px #2815260d;
+  --shadow-overlay: 0 24px 72px #28152633;
+  --ease: cubic-bezier(.2,.7,.22,1);
+  --ease-enter: cubic-bezier(.16,1,.3,1);
+  --duration-fast: 140ms;
+  --duration-normal: 220ms;
+  --duration-enter: 480ms;
+  --control-height: 2.75rem;
+  --phone-width: 26rem;
+  --phone-radius: 2.5rem;
+  --phone-bezel: 8px;
+  --hero-art-mask: radial-gradient(ellipse closest-side, black 70%, transparent);
+  --wrap: 80rem;
+  --gutter: clamp(1rem, 3vw, 3rem);
+  --header-height: 4.5rem;
+}
+
+/* Breakpoints: compact <=42rem; tablet <=55rem; workspace stack <=68rem.
+   CSS variables cannot be used inside media query conditions. */
+@media (max-width: 42rem) { :root { --header-height: 6.4rem; } }
+@media (max-width: 23rem) { :root { --header-height: 9rem; } }

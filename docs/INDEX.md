@@ -1,5 +1,10 @@
 # Product MVP
 
+[Design System](frontend/DESIGN_SYSTEM.md), [Components](frontend/COMPONENTS.md),
+[Performance](frontend/PERFORMANCE.md) và [UI system review](validation/UI_SYSTEM_REVIEW.md)
+là nguồn hiện hành cho frontend refactor ngày 30/11/2026. Giữ frontend thuần, có static build
+và lazy Simulator; runtime/API behavior theo các ADR bên dưới.
+
 Rà soát mới nhất tại [production readiness review](validation/PRODUCTION_READINESS_REVIEW.md)
 và [native deployment](deployment/NATIVE_DEPLOYMENT.md). App chạy trực tiếp bằng Uvicorn.
 

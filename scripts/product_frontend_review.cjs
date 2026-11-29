@@ -258,8 +258,8 @@ async function workflows(page, fixture) {
     window.ScamMindAssessment.renderMessage(box,'**Cẩn trọng**\n\n- Dòng một\n- <img src=x onerror=alert(1)>');
     if(box.querySelectorAll('strong').length!==1 || box.querySelectorAll('li').length!==2
        || box.querySelector('img')) throw new Error('Unsafe rich-text rendering');
-    if(!document.fonts.check('500 16px "Be Vietnam Pro"') || !document.fonts.check('600 16px "Be Vietnam Pro"'))
-      throw new Error('Medium/semibold font faces unavailable');
+    if(!document.fonts.check('600 16px "Be Vietnam Pro"') || !document.fonts.check('700 16px "Be Vietnam Pro"'))
+      throw new Error('Semibold/bold font faces unavailable');
   });
   await page.locator('#analysis-open').click();
   await page.getByRole('tab',{name:'Bằng chứng',exact:true}).click();
@@ -325,7 +325,7 @@ async function main() {
       'evidence permission','suggested inputs','scenario isolation','decline','partner pause',
       '429 recovery','AI unavailable','request status recovery','deep-link reload','personal chat',
       'optimistic chat and history before session response','SSE text and done consumption','single personal input',
-      'adaptive follow-ups','safe emphasis and bullets','medium and semibold fonts',
+      'adaptive follow-ups','safe emphasis and bullets','semibold and bold fonts',
       'report entry removed','history','legacy report compatibility','i18n','keyboard','mobile overflow']};
     await fs.writeFile(output+'/report.json',JSON.stringify(report,null,2));
     console.log(JSON.stringify(report));

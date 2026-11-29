@@ -14,9 +14,20 @@ thông báo riêng. Backend cache/task hiện chỉ hỗ trợ một native work
 
 Profile mới theo ADR-0014 bỏ nút Ghi lại sự việc; legacy data/URL giữ tương thích. Chat tiếp tục
 sau advisory decision, có suggested_questions từ model trong cùng response. assessment.js
-render paragraph/bullet/emphasis bằng text nodes. Font local 500/600 và chat 16px/1,7 cho Việt/Anh.
+ủy quyền components.js render paragraph/bullet/emphasis bằng text nodes. Font local 400/600/700 và chat 16px/1,7 cho Việt/Anh.
 Queue full giữ input và báo busy. Xem docs/validation/VPS_DEMO_REVIEW.md cho actual checks.
 
 Xem [component, API, demo và kiểm tra](../../docs/architecture/FRONTEND.md) và
 [design reference](../../design-reference/momo-techday-2026/DESIGN.md) và
 [demo guide](../../docs/DEMO_GUIDE.md).
+
+## UI toolkit và static build
+
+Runtime tokens tại tokens.css; native primitives tại components.js/css. client.js là common entry,
+Simulator scripts chỉ tải khi mở feature. Không có React/Tailwind runtime. Dev tools pin/lock
+trong scripts/frontend: npm ci --prefix scripts/frontend --ignore-scripts, sau đó
+node scripts/build_frontend.cjs. Launcher tự build nếu toolchain đã cài. FastAPI ưu tiên dist
+khi startup, fallback source nếu chưa build; không sửa generated files. Build lại sau mỗi sửa UI.
+
+[Design System](../../docs/frontend/DESIGN_SYSTEM.md) · [Components](../../docs/frontend/COMPONENTS.md) ·
+[Performance](../../docs/frontend/PERFORMANCE.md) · [Actual review](../../docs/validation/UI_SYSTEM_REVIEW.md).

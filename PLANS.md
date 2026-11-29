@@ -1,5 +1,10 @@
 # Product MVP ngày 2026-11-29
 
+Ngày 30/11: refactor UI theo [Design System](docs/frontend/DESIGN_SYSTEM.md), primitives dùng
+chung, route feature lazy và production static build. Bốn route đã được kiểm tra trước/sau
+với Lighthouse, axe và browser fixtures. [Actual review](docs/validation/UI_SYSTEM_REVIEW.md).
+Hosting/device field validation vẫn pending; không mở rộng research/backend logic.
+
 Frontend phục vụ giám khảo có bốn tab, Phone Simulator tương tác, bảy kịch bản đầu vào và Developers portal. Sidebar hiện chỉ giữ lịch sử chat; entry report đã bỏ. [Demo guide](docs/DEMO_GUIDE.md) · [Frontend](docs/architecture/FRONTEND.md)
 
 Interactive UX đã triển khai với một ô chat, optimistic history, 202/background tasks và kết quả

@@ -1,4 +1,4 @@
-const copy = {
+window.ScamMindCopy = {
   aiBusy: ['Hệ thống đang phục vụ nhiều lượt. Nội dung vẫn còn trong ô chat; bạn có thể gửi lại sau ít giây.', 'The system is busy. Your input is still in the chat box; try again shortly.'],
   storageFailed: ['Chưa đồng bộ được phiên. Hãy giữ nội dung và thử kiểm tra lại sau.', 'The session could not sync. Keep your input and check again later.'],
   aiTimeout: ['AI phản hồi quá thời gian cho phép. Bạn có thể thử một lượt mới.', 'The AI response timed out. You can submit a new turn.'],

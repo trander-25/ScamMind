@@ -160,7 +160,11 @@ def create_app(
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
-        response.headers["Cache-Control"] = "no-store"
+        response.headers["Cache-Control"] = (
+            "public, max-age=0, must-revalidate"
+            if request.url.path.startswith("/assets/") and response.status_code in {200, 304}
+            else "no-store"
+        )
         response.headers["X-Request-ID"] = request_id
         response.headers["Server-Timing"] = f"total;dur={(time.monotonic() - started) * 1000:.1f}"
         response.set_cookie(
@@ -399,6 +403,8 @@ def create_app(
         return result
 
     root = Path(__file__).resolve().parents[1] / "web"
+    if (root / "dist" / "index.html").is_file():
+        root = root / "dist"
     app.mount("/assets", StaticFiles(directory=root), name="assets")
 
     @app.get("/", include_in_schema=False)

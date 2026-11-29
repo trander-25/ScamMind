@@ -15,6 +15,7 @@ FILES = (
     ".python-version",
     ".env.example",
     ".gitignore",
+    "eslint.config.mjs",
     "evaluation/fixtures/product_latency_cases.json",
     "evaluation/fixtures/product_holdout_cases.json",
     "design-reference/momo-techday-2026/DESIGN.md",
@@ -32,6 +33,8 @@ EXTENSIONS = {
     ".css",
     ".js",
     ".cjs",
+    ".mjs",
+    ".lock",
     ".typed",
     ".ps1",
     ".service",
@@ -51,7 +54,7 @@ def main() -> None:
             for path in (ROOT / name).rglob("*")
             if path.is_file()
             and (path.suffix in EXTENSIONS or path.name == "Caddyfile")
-            and not set(path.parts) & {"__pycache__", "node_modules", ".venv"}
+            and not set(path.parts) & {"__pycache__", "node_modules", ".venv", "dist"}
         )
     for paper in (ROOT / "research/papers").iterdir():
         if (paper / "pyproject.toml").exists():

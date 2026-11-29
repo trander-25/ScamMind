@@ -97,3 +97,13 @@ VPS ở Việt Nam/Singapore nên đi cùng PostgreSQL Singapore. Không thể c
 cache vì ownership/revision/budget phải bền vững trước inference. Nếu đổi database, migrate đủ
 session/replay/usage/counter và verify TLS/runtime grants/backup; không tạo DB mới rồi reset ledger.
 Host/domain/TLS/service/backup và SLO thực tế cần kiểm tra trên máy được cung cấp trước public release.
+
+## Frontend static build 30/11
+
+Trước restart app: `npm ci --prefix scripts/frontend --ignore-scripts` và
+`node scripts/build_frontend.cjs`. Có thể build trên CI rồi chuyển apps/web/dist lên VPS, không
+cần Node runtime. FastAPI chọn dist nếu có index.html khi startup; source fallback vẫn hoạt động.
+Không deploy stale dist sau khi sửa source. Caddy template bật zstd/gzip chỉ trên public UI paths,
+API/SSE không nằm trong matcher. Static files revalidate ETag; API/HTML/errors giữ no-store.
+[Performance/measurement](../frontend/PERFORMANCE.md). Caddy syntax/TLS/compression phải validate
+trên host thật; local checks hiện chạy trực tiếp Uvicorn và chưa chứng minh wire compression.

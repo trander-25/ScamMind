@@ -32,6 +32,24 @@ def test_rate_limit_returns_429():
         assert response.headers["Retry-After"] == "60"
 
 
+def test_only_static_ui_assets_can_be_revalidated():
+    with TestClient(create_app(Settings(_env_file=None), store())) as client:
+        response = client.get("/assets/style.css")
+        assert response.status_code == 200
+        assert response.headers["Cache-Control"] == "public, max-age=0, must-revalidate"
+        cached = client.get(
+            "/assets/style.css", headers={"If-None-Match": response.headers["ETag"]}
+        )
+        assert cached.status_code == 304
+        assert "must-revalidate" in cached.headers["Cache-Control"]
+        assert client.get("/").headers["Cache-Control"] == "no-store"
+        assert (
+            client.post("/v1/sessions", json={"consent": True}).headers["Cache-Control"]
+            == "no-store"
+        )
+        assert client.get("/assets/does-not-exist.css").headers["Cache-Control"] == "no-store"
+
+
 @pytest.mark.parametrize("modes", [("personal", "sandbox"), ("sandbox", "personal")])
 def test_public_production_sandbox_shares_visitor_limit_and_preserves_ownership(monkeypatch, modes):
     database = store()

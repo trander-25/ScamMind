@@ -1,0 +1,17 @@
+.developers-page { max-width: 67rem; }
+.developer-section { padding-block: var(--space-8); border-bottom: 1px solid var(--line); }
+.developer-section h2 { font-size: 1.35rem; margin-bottom: var(--space-4); }
+.developer-section p { margin-top: var(--space-4); color: var(--muted); }
+.integration-flow { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; font-size: var(--text-sm); }
+.integration-flow > * { padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+.integration-flow > * + *::before { content: "→ "; color: var(--brand); }
+.integration-flow strong { background: var(--pink-light); color: var(--brand-dark); }
+.architecture-flow { display: grid; gap: var(--space-2); }
+.architecture-flow > div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-control); padding: var(--space-3) var(--space-4); font-size: var(--text-sm); }
+.architecture-flow > div small { display: block; color: var(--muted); margin-top: var(--space-1); }
+.architecture-note { color: var(--brand-dark) !important; font-weight: var(--weight-semibold); }
+.api-workflow { font: var(--text-sm)/2 var(--font-mono); padding-left: var(--space-5); overflow-wrap: anywhere; }
+.developers-page details summary { min-height: 44px; align-content: center; color: var(--brand-dark); }
+
+.developers-page { padding-bottom: var(--space-12); }
+.developers-page pre { overflow: auto; padding: var(--space-4); border-radius: var(--radius-sm); background: var(--surface-muted); font: var(--text-sm)/1.7 var(--font-mono); }

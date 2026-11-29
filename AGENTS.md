@@ -1,3 +1,15 @@
+# UI task ngày 2026-11-30
+
+UI đã refactor trên develop theo docs/frontend/DESIGN_SYSTEM.md, COMPONENTS.md và PERFORMANCE.md.
+Đọc thêm apps/web/AGENTS.md. Tokens runtime ở apps/web/tokens.css; primitives ở components.js/css.
+client.js là common entry, Simulator lazy. Có optional esbuild static build trong apps/web/dist;
+không sửa/commit generated output. PowerShell launcher build lại nếu đã cài scripts/frontend tools.
+User yêu cầu không chạy thêm tests ở lượt visual polish cuối; đã build và xem screenshots, metrics
+trong report là trước polish. Không tự chạy lại suite chỉ để cập nhật số.
+Đợt UI không gọi inference thật; backend chỉ thay static-root selection/cache headers cho assets,
+giữ API/session/database/auth/LLM contracts. Actual numbers ở docs/validation/UI_SYSTEM_REVIEW.md.
+Không tự mở live benchmark hoặc API run mới để kiểm UI.
+
 # Product task scope ngày 2026-11-29
 
 User đã yêu cầu snapshot lên main, tạo develop và tiếp tục tối ưu demo với API thật, cache,

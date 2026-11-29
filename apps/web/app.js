@@ -1,4 +1,6 @@
 const $ = id => document.getElementById(id);
+const copy = window.ScamMindCopy;
+const UI = window.ScamMindUI;
 const historyPrefix = 'scammind.history.v2.';
 const activeKey = 'scammind.active.v2';
 const legacyKey = 'scammind-session';
@@ -32,10 +34,7 @@ function localText(values) {
 }
 
 function node(tag, text, classes = '') {
-  const result = document.createElement(tag);
-  result.textContent = text;
-  result.className = classes;
-  return result;
+  return UI.element(tag, text, classes);
 }
 
 function readValue(store, key) {
@@ -101,8 +100,7 @@ function setPending(requestId) {
 function flash(id, key, fallback = '') {
   const item = $(id);
   item.dataset.key = key || '';
-  item.textContent = key ? t(key, fallback) : fallback;
-  item.hidden = !item.textContent;
+  UI.alert(item, key ? t(key, fallback) : fallback, id === 'success' ? 'success' : 'error');
 }
 
 function applyLanguage() {
@@ -117,6 +115,7 @@ function applyLanguage() {
   for (const item of document.querySelectorAll('[data-i18n-aria]')) {
     item.setAttribute('aria-label', t(item.dataset.i18nAria));
   }
+  $('language').setAttribute('aria-label', language === 'vi' ? 'EN — Switch to English' : 'VI — Đổi sang Tiếng Việt');
   for (const item of document.querySelectorAll('[data-vi]')) item.textContent = item.dataset[language] || item.dataset.vi;
   for (const id of ['error', 'success']) {
     if ($(id).dataset.key) flash(id, $(id).dataset.key);
@@ -202,13 +201,7 @@ function renderHistory() {
 }
 
 function selectTab(active, focus = false) {
-  for (const tab of tabs) {
-    const selected = tab === active;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    $(tab.getAttribute('aria-controls')).hidden = !selected;
-  }
-  if (focus) active.focus();
+  UI.selectTab(active, tabs, focus);
 }
 
 function emptyMessage() {
@@ -225,8 +218,9 @@ function emptyMessage() {
   section.append(iconTile, node('h2', t(prefix + 'Heading')), node('p', t(prefix + 'Body')));
   if (view === 'personal') {
     const choices = node('div', '', 'example-chips');
-    for (const label of [t('starterTransfer'), t('starterConversation'), t('starterJob'), t('starterScam')]) {
-      const button = node('button', label, 'example-chip');
+    for (const [label, symbol] of [[t('starterTransfer'), 'send'], [t('starterConversation'), 'chat'], [t('starterJob'), 'note'], [t('starterScam'), 'shield']]) {
+      const button = node('button', '', 'example-chip');
+      button.append(UI.icon(symbol), node('span', label));
       button.type = 'button';
       button.onclick = () => { $('message').value = label; $('message').focus(); };
       choices.append(button);
@@ -258,6 +252,7 @@ function renderMessages() {
   if (state?.status === 'active' && !current?.pending && view !== 'report') {
     for (const reply of window.ScamMindAssessment.suggestions(state.response)) {
       const button = node('button', reply, 'example-chip');
+      button.append(UI.icon('arrow'));
       button.type = 'button';
       button.disabled = busy;
       button.onclick = () => { $('message').value = reply; void submit(); };
@@ -331,7 +326,33 @@ function renderAnalysis() {
   if (!timeline.children.length) timeline.append(node('p', t('noActivity'), 'muted'));
 }
 
+let simulatorLoading;
+async function ensureSimulator() {
+  if (!simulatorLoading) simulatorLoading = UI.loadScript('/assets/simulator-scenarios.js')
+    .then(() => UI.loadScript('/assets/simulator.js'))
+    .catch(error => {simulatorLoading = null;throw error;});
+  await simulatorLoading;
+}
+
+async function activateSimulator() {
+  $('simulator').setAttribute('aria-busy', 'true');
+  try {
+    await ensureSimulator();
+    if (view === 'sandbox') window.ScamMindSimulator.init(window.scamInitialScenario);
+    $('sim-module-error')?.remove();
+  } catch {
+    if (view !== 'sandbox' || $('sim-module-error')) return;
+    const alert = node('div', '', 'alert error');
+    alert.id = 'sim-module-error';alert.setAttribute('role', 'alert');
+    alert.append(node('p', language === 'en' ? 'The demo could not load. Check your connection and retry.' : 'Chưa tải được ví demo. Kiểm tra kết nối rồi thử lại.'),
+      UI.button({label:language === 'en' ? 'Retry' : 'Thử lại', onClick:() => void activateSimulator()}));
+    $('simulator').prepend(alert);
+  } finally {$('simulator').removeAttribute('aria-busy');}
+}
+
 function render() {
+  document.documentElement.dataset.view = view;
+  document.title = 'ScamMind · ' + (view === 'home' ? t('heroKicker') : view === 'developers' ? 'Developers' : t(view));
   const landing = view === 'home';
   for (const section of document.querySelectorAll('[data-landing]')) section.hidden = !landing;
   const personal = view === 'personal' || view === 'report';
@@ -343,7 +364,7 @@ function render() {
     if (link.dataset.page === (view === 'report' ? 'personal' : view)) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
-  if (view === 'sandbox') window.ScamMindSimulator.init(window.scamInitialScenario);
+  if (view === 'sandbox') void activateSimulator();
   if (!personal) return;
   $('workspace-title').textContent = t(view);
   $('analysis-open').hidden = view === 'report';
@@ -393,6 +414,7 @@ async function openSession(entry, push = true) {
   if (busy) return;
   if (entry.view === 'sandbox') {
     navigate('sandbox', push);
+    await ensureSimulator();
     await window.ScamMindSimulator.open(entry);
     return;
   }
@@ -534,7 +556,7 @@ for (const link of document.querySelectorAll('[data-page]')) {
   link.onclick = event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (busy || window.ScamMindSimulator.isBusy()) return;
+    if (busy || window.ScamMindSimulator?.isBusy()) return;
     const next = link.dataset.page;
     if (next !== 'home' && current?.view !== next && view !== next) newSession(next);
     else navigate(next);
@@ -640,7 +662,7 @@ try {
 loadHistory();
 view = locationView();
 const scenario = new URLSearchParams(location.search).get('scenario');
-window.scamInitialScenario = window.ScamMindScenarios.some(item => item.id === scenario) ? scenario : null;
+window.scamInitialScenario = scenario;
 applyLanguage();
 const saved = records.get(readValue(sessionStorage, activeKey));
 if (saved && saved.view === view && view !== 'sandbox') void openSession(saved, false);

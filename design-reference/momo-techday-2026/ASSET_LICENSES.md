@@ -11,3 +11,7 @@
 `.gitignore` loại `assets/`, `screenshots/`, `snapshots/` và đầu ra Playwright MCP dưới `local/techday-audit/`. Submission allowlist chỉ lấy tài liệu phân tích, token JSON và production art/font trong `apps/web/media`. FastAPI phục vụ `apps/web` tại `/assets`. Tệp tham chiếu nằm ngoài web root.
 
 Medium/semibold 500/600 được lấy từ Google Fonts CSS API cho family Be Vietnam Pro ngày 29/11/2026, cùng SIL OFL 1.1 đã kèm. Không lấy font MoMo độc quyền.
+
+Ngày 30/11: runtime giữ sáu font files 400/600/700, bỏ 500/800; license OFL không đổi.
+Thêm 11 Lucide Static glyphs từ 1.84.0, integrity SHA-512 kiểm với npm registry; notice ISC/MIT
+giữ nguyên tại apps/web/media/LICENSE-Lucide.txt. Không phân phối package icon đầy đủ.

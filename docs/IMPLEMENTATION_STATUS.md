@@ -1,5 +1,12 @@
 # ScamMind product status
 
+UI update 30/11/2026: central tokens, native reusable components, Lucide subset, CSS consolidation,
+esbuild static build và lazy Simulator đã implement. Common JS khoảng 13,5KB gzip; lab trước lượt visual polish cuối
+Lighthouse Performance 99–100, Accessibility/Best Practices/SEO 100 cho bốn route ở mobile/desktop.
+47 targeted Python tests pass; browser fixtures 7 scenarios/4 viewports pass. Không gọi AI trong
+đợt UI. Sau yêu cầu mới đã polish controls và không chạy lại test; số đo là bản trước polish. Đây là lab numbers, chưa có field INP hoặc thiết bị cấu hình thấp thật.
+[Frontend review](validation/UI_SYSTEM_REVIEW.md) · [Design system](frontend/DESIGN_SYSTEM.md).
+
 Cập nhật mới nhất trên develop theo [ADR-0014](decisions/0014-vps-cache-and-chat-experience.md):
 main snapshot 24cbf7b đã push, cache/pool/queue có giới hạn cho VPS 2 vCPU/3 GB. Atomic
 claim+checkpoint, prompt/schema cache, structured follow-up memory, adaptive suggested_questions,

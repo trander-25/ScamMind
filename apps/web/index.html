@@ -7,31 +7,44 @@
   <meta name="theme-color" content="#fff9fc">
   <title>ScamMind · Trợ lý kiểm tra giao dịch</title>
   <link rel="icon" type="image/svg+xml" href="/assets/media/scammind.svg">
+  <link rel="preload" href="/assets/media/be-vietnam-pro-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/media/be-vietnam-pro-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
-  <link rel="stylesheet" href="/assets/landing.css">
-  <link rel="stylesheet" href="/assets/workspace.css">
-  <link rel="stylesheet" href="/assets/judge.css">
-  <script src="/assets/i18n.js" defer></script>
-  <script src="/assets/api-client.js" defer></script>
-  <script src="/assets/assessment.js" defer></script>
-  <script src="/assets/simulator-scenarios.js" defer></script>
-  <script src="/assets/simulator.js" defer></script>
-  <script src="/assets/app.js" defer></script>
-  <script src="/assets/landing-motion.js" defer></script>
+  <script src="/assets/boot.js"></script>
+  <script src="/assets/client.js" type="module"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" hidden>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 20 6v5.6c0 4.2-2.9 7.2-8 9.6-5.1-2.4-8-5.4-8-9.6V6l8-3.2Z"/><path d="m8.5 12 2.4 2.4 4.8-5"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5a7.8 7.8 0 0 1-8 7.6H8l-4 2v-5A7.8 7.8 0 0 1 12 4a7.8 7.8 0 0 1 8 7.5Z"/><path d="M8.5 10h7m-7 3h4.5"/></symbol>
-    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7l-5 8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8V3M8 15h8"/></symbol>
-    <symbol id="i-note" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8m-8 4h6"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5m0-8v.1"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
+  <path d="M7 11h10" />
+  <path d="M7 15h6" />
+  <path d="M7 7h8" /></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" /></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" />
+  <path d="M12 5v14" /></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M9 3v18" /></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" /></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" /></symbol>
   </svg>
   <header class="site-header">
     <a class="skip" href="#main" data-i18n="skip">Đến nội dung chính</a>
@@ -52,10 +65,9 @@
   </header>
   <main id="main" tabindex="-1">
     <p id="sync-error" class="alert error wrap" role="status" hidden></p>
-    <section id="home" class="hero" data-landing data-spotlight data-parallax aria-labelledby="hero-heading">
+    <section id="home" class="hero" data-landing aria-labelledby="hero-heading">
       <div class="hero-panel wrap">
         <div class="hero-copy" data-enter>
-          <p class="hero-kicker">CONTEXT-ADAPTIVE COGNITIVE DEFENSE ENGINE</p>
           <h1 id="hero-heading"><span>ScamMind</span>
             <em data-i18n="tagline">Bảo vệ quyết định, không chỉ giao dịch.</em></h1>
           <p class="hero-description" data-i18n="heroBody">Một tin nhắn lạ, một yêu cầu chuyển khoản gấp. Kể cho ScamMind và tìm hiểu điều gì cần xác minh.</p>
@@ -65,13 +77,12 @@
           </div>
         </div>
         <div class="hero-art" data-enter aria-hidden="true">
-          <img src="/assets/media/decision-shield.webp" width="960" height="960" alt="" fetchpriority="high">
+          <div class="hero-shield"></div>
         </div>
       </div>
     </section>
     <section class="product-section problem-section" data-landing aria-labelledby="entry-heading">
       <div class="wrap">
-        <p class="eyebrow" data-vi="Khoảng trống ngữ cảnh" data-en="The context gap"></p>
         <h2 id="entry-heading" tabindex="-1" data-vi="Điều gì dẫn tới một lần chuyển tiền?" data-en="What led to this payment?"></h2>
         <p class="section-lead" data-vi="Giao dịch có thể hợp lệ về kỹ thuật trong khi người chuyển đang chịu áp lực bên ngoài ứng dụng." data-en="A technically valid transfer can still follow manipulation outside the payment app."></p>
         <div class="problem-flow">
@@ -85,7 +96,6 @@
     </section>
     <section class="product-section tinted" data-landing>
       <div class="wrap">
-        <p class="eyebrow" data-vi="Thích ứng với thông tin đang có" data-en="Adapt to available context"></p>
         <h2 data-vi="Hiểu nhiều hơn. Hỏi ít hơn. Bảo vệ tốt hơn." data-en="Understand more. Ask less. Protect better."></h2>
         <div class="context-grid">
           <a href="/sandbox?scenario=cold" class="context-card"><span>Limited Context</span><h3 data-vi="Chỉ có giao dịch" data-en="Only a transaction"></h3><p data-vi="Người nhận mới, chưa biết lý do chuyển tiền." data-en="A new recipient, with no known payment purpose."></p><strong data-vi="Thử Cold-start →" data-en="Try cold-start →"></strong></a>
@@ -95,7 +105,7 @@
       </div>
     </section>
     <section class="product-section" data-landing>
-      <div class="wrap"><p class="eyebrow">Cognitive Defense Loop</p><h2 data-vi="Mỗi thông tin mới giúp làm rõ quyết định" data-en="New context informs the next decision"></h2>
+      <div class="wrap"><h2 data-vi="Mỗi thông tin mới giúp làm rõ quyết định" data-en="New context informs the next decision"></h2>
         <ol class="defense-loop">
           <li><strong data-vi="Phân tích" data-en="Analyse"></strong><span data-vi="Đọc thông tin hiện có." data-en="Read available information."></span></li>
           <li><strong data-vi="Can thiệp nhận thức" data-en="Intervene"></strong><span data-vi="Gợi mở câu hỏi cần xác minh." data-en="Highlight what needs verifying."></span></li>
@@ -111,14 +121,14 @@
       </div></div>
     </section>
     <section class="product-section" data-landing>
-      <div class="wrap"><p class="eyebrow" data-vi="Nền tảng nghiên cứu" data-en="Research foundation"></p><h2 data-vi="Từ nghiên cứu đến trải nghiệm phòng vệ" data-en="From research to a defensive experience"></h2>
+      <div class="wrap"><h2 data-vi="Từ nghiên cứu đến trải nghiệm phòng vệ" data-en="From research to a defensive experience"></h2>
         <p class="section-lead" data-vi="CASE · kiến trúc agent. FraudRecon · cấu trúc dấu hiệu. SCRIPTMIND · crime script. PreScam · diễn tiến. Making Sense of Scams · gợi mở nhận thức. Combating APP Scams · xác minh trước giao dịch." data-en="CASE · agent architecture. FraudRecon · signal structure. SCRIPTMIND · crime scripts. PreScam · progression. Making Sense of Scams · cognitive hints. Combating APP Scams · pre-payment verification."></p>
         <a class="text-link" href="/developers" data-page="developers" data-vi="Xem mức độ thích ứng và giới hạn →" data-en="Explore adaptations and limitations →"></a>
       </div>
     </section>
 
     <section id="simulator" class="simulator-page wrap" hidden aria-labelledby="sim-title">
-      <div class="page-heading"><div><p class="eyebrow">FINTECH INTEGRATION SANDBOX</p><h1 id="sim-title" data-i18n="sandbox"></h1>
+      <div class="page-heading"><div><h1 id="sim-title" data-i18n="sandbox"></h1>
         <p data-vi="Giao dịch mô phỏng · dữ liệu mẫu · không sử dụng tiền thật." data-en="Simulated payments · sample data · no real money."></p></div>
         <div class="page-actions"><button id="sim-settings-open" class="button outline" data-vi="Cấu hình" data-en="Settings"></button><button id="sim-change-scenario" class="button outline" data-vi="Đổi kịch bản" data-en="Change scenario"></button><button id="sim-replay" class="button outline" data-vi="Làm lại" data-en="Replay"></button></div>
       </div>
@@ -161,7 +171,7 @@
     </section>
 
     <section id="developers" class="developers-page wrap" hidden aria-labelledby="developers-title">
-      <div class="page-heading"><div><p class="eyebrow">BUILD WITH SCAMMIND</p><h1 id="developers-title">Context-Adaptive Cognitive Defense</h1><p data-vi="Lớp API bổ sung ngữ cảnh và hỗ trợ can thiệp cho ngân hàng, ví điện tử và fintech." data-en="An API layer for banks, wallets and fintechs to add context and user intervention."></p></div></div>
+      <div class="page-heading"><div><h1 id="developers-title">Context-Adaptive Cognitive Defense</h1><p data-vi="Lớp API bổ sung ngữ cảnh và hỗ trợ can thiệp cho ngân hàng, ví điện tử và fintech." data-en="An API layer for banks, wallets and fintechs to add context and user intervention."></p></div></div>
       <section class="developer-section"><h2 data-vi="Tích hợp vào quyết định của đối tác" data-en="Integrate with partner decisions"></h2>
         <div class="integration-flow"><span>Payment App</span><span>Existing Fraud Detection</span><strong>ScamMind API</strong><span>User Intervention</span><span>Partner Decision</span></div>
         <p data-vi="Đối tác giữ quyền thực hiện giao dịch. ScamMind phân tích hoàn cảnh và đưa khuyến nghị theo bằng chứng người dùng tự nguyện cung cấp." data-en="The partner retains payment control. ScamMind analyses circumstances and gives guidance grounded in voluntarily shared evidence."></p>
@@ -172,7 +182,7 @@
         <p data-vi="Safety Filter và Decision Policy là code. Joint mode dùng một request DeepSeek để sinh phản hồi và dữ liệu phân tích. Text được chuyển qua SSE theo câu đã kiểm tra; kết quả cuối cần qua schema và evidence grounding. Lưu kết quả và usage settlement chạy nền." data-en="Safety Filter and Decision Policy run in code. Joint mode uses one DeepSeek request for response and structured analysis. Checked sentences stream over SSE; final results pass schema and evidence grounding. Final persistence and usage settlement run in the background."></p>
       </section>
       <section class="developer-section"><h2>Research Foundation</h2>
-        <div class="table-scroll"><table><thead><tr><th>Research</th><th data-vi="Vai trò và mức thích ứng" data-en="Contribution and status"></th></tr></thead><tbody>
+        <div class="table-scroll" role="region" aria-label="Research Foundation" tabindex="0"><table><thead><tr><th>Research</th><th data-vi="Vai trò và mức thích ứng" data-en="Contribution and status"></th></tr></thead><tbody>
           <tr><td>CASE</td><td data-vi="Adapted · phỏng vấn và trích xuất có cấu trúc. Product dùng joint inference; offline reproduction package giữ riêng." data-en="Adapted · interview and structured extraction. Product uses joint inference; the offline reproduction package remains separate."></td></tr>
           <tr><td>FraudRecon</td><td data-vi="Adapted · cấu trúc dấu hiệu và liên kết evidence, taxonomy một phần." data-en="Adapted · structured signals and evidence links, partial taxonomy."></td></tr>
           <tr><td>SCRIPTMIND</td><td data-vi="Adapted · giả thuyết crime script bằng prompt. Fine-tuned model deferred." data-en="Adapted · prompt-based crime script hypotheses. Fine-tuned model deferred."></td></tr>

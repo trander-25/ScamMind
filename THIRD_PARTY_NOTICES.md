@@ -1,5 +1,12 @@
 # Nguồn nghiên cứu và giấy phép
 
+Frontend dùng 11 Lucide Static SVG glyphs chọn từ package 1.84.0 (ISC; một số glyph có nguồn
+Feather/MIT). Đã kiểm dist integrity và giữ nguyên notice upstream tại
+apps/web/media/LICENSE-Lucide.txt. Không đưa toàn bộ icon package vào runtime. Be Vietnam Pro
+WOFF2 tự host theo OFL trong media/OFL-Be-Vietnam-Pro.txt; hero/favicons ScamMind giữ provenance
+tại design-reference/momo-techday-2026/ASSET_LICENSES.md. Build/audit tools là devDependencies
+pin/lock trong scripts/frontend, không đưa node_modules vào submission/runtime.
+
 Code sản phẩm được tạo với sự hỗ trợ của AI Coding Agent. Các prompt sản phẩm là EXTENSION,
 được viết riêng theo phương pháp được công bố. Trích dẫn và phạm vi được ghi trong
 `pipelines/scammind/knowledge/research.json` và research integration matrix.

@@ -1,4 +1,6 @@
 {$SCAMMIND_DOMAIN} {
+    @public_ui path /assets/* / /protect /sandbox /developers
+    encode @public_ui zstd gzip
     reverse_proxy 127.0.0.1:8080 {
         transport http {
             response_header_timeout 120s
