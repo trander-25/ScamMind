@@ -1,0 +1,117 @@
+{
+  "taxonomy_id": "prescam-appendix-a-v1",
+  "version": "0.1",
+  "source": "arxiv:2605.12243v1 AppendixA Table3 p.14",
+  "definitions_status": "normalized paraphrases; exact original definitions referenced in PDF",
+  "warning": "PT presence alone does not establish fraud",
+  "techniques": [
+    {
+      "stable_id": "authority",
+      "original_name": "Authority",
+      "vietnamese_name": "Uy quyền",
+      "normalized_description": "Preference for credible authority",
+      "defensive_recognition_indicators": [
+        "Yêu cầu dựa trên vai trò hay danh tính chưa xác minh"
+      ],
+      "original_definition_reference": "AppendixA Table3 p.14",
+      "source_citation": "Sun et al.2026,arxiv:2605.12243v1",
+      "taxonomy_version": "prescam-appendix-a-v1"
+    },
+    {
+      "stable_id": "phantom_riches",
+      "original_name": "Phantom Riches",
+      "vietnamese_name": "Phần thưởng hấp dẫn",
+      "normalized_description": "Desire triggered by apparent rewards",
+      "defensive_recognition_indicators": [
+        "Lợi ích bất thường cần đối chiếu độc lập"
+      ],
+      "original_definition_reference": "AppendixA Table3 p.14",
+      "source_citation": "Sun et al.2026,arxiv:2605.12243v1",
+      "taxonomy_version": "prescam-appendix-a-v1"
+    },
+    {
+      "stable_id": "fear_and_intimidation",
+      "original_name": "Fear and Intimidation",
+      "vietnamese_name": "Sợ hãi và đe dọa",
+      "normalized_description": "Threat-driven interference with deliberation",
+      "defensive_recognition_indicators": [
+        "Đe dọa hoặc hậu quả được dùng để gây áp lực"
+      ],
+      "original_definition_reference": "AppendixA Table3 p.14",
+      "source_citation": "Sun et al.2026,arxiv:2605.12243v1",
+      "taxonomy_version": "prescam-appendix-a-v1"
+    },
+    {
+      "stable_id": "liking",
+      "original_name": "Liking",
+      "vietnamese_name": "Thiện cảm",
+      "normalized_description": "Affinity and perceived similarity",
+      "defensive_recognition_indicators": [
+        "Thiện cảm được dùng thay bằng chứng xác thực"
+      ],
+      "original_definition_reference": "AppendixA Table3 p.14",
+      "source_citation": "Sun et al.2026,arxiv:2605.12243v1",
+      "taxonomy_version": "prescam-appendix-a-v1"
+    },
+    {
+      "stable_id": "urgency_and_scarcity",
+      "original_name": "Urgency and Scarcity",
+      "vietnamese_name": "Khẩn cấp và khan hiếm",
+      "normalized_description": "Pressure from limited time or availability",
+      "defensive_recognition_indicators": [
+        "Giới hạn thời gian hay nguồn cung gây áp lực quyết định"
+      ],
+      "original_definition_reference": "AppendixA Table3 p.14",
+      "source_citation": "Sun et al.2026,arxiv:2605.12243v1",
+      "taxonomy_version": "prescam-appendix-a-v1"
+    },
+    {
+      "stable_id": "pretext_and_trust",
+      "original_name": "Pretext and Trust",
+      "vietnamese_name": "Viện cớ và gây dựng lòng tin",
+      "normalized_description": "Fabricated context used to establish credibility",
+      "defensive_recognition_indicators": [
+        "Bối cảnh hoặc câu chuyện được dùng làm căn cứ tin tưởng"
+      ],
+      "original_definition_reference": "AppendixA Table3 p.14",
+      "source_citation": "Sun et al.2026,arxiv:2605.12243v1",
+      "taxonomy_version": "prescam-appendix-a-v1"
+    },
+    {
+      "stable_id": "evoking_social_norms",
+      "original_name": "Evoking Social Norms",
+      "vietnamese_name": "Khai thác chuẩn mực xã hội",
+      "normalized_description": "Obligation, helpfulness and reciprocal norms",
+      "defensive_recognition_indicators": [
+        "Nghĩa vụ giúp đỡ hoặc đáp lễ được viện dẫn"
+      ],
+      "original_definition_reference": "AppendixA Table3 p.14",
+      "source_citation": "Sun et al.2026,arxiv:2605.12243v1",
+      "taxonomy_version": "prescam-appendix-a-v1"
+    },
+    {
+      "stable_id": "consistency",
+      "original_name": "Consistency",
+      "vietnamese_name": "Tính nhất quán",
+      "normalized_description": "Pressure to remain consistent with prior commitments",
+      "defensive_recognition_indicators": [
+        "Cam kết trước được dùng gây áp lực tiếp tục"
+      ],
+      "original_definition_reference": "AppendixA Table3 p.14",
+      "source_citation": "Sun et al.2026,arxiv:2605.12243v1",
+      "taxonomy_version": "prescam-appendix-a-v1"
+    },
+    {
+      "stable_id": "social_proof",
+      "original_name": "Social Proof",
+      "vietnamese_name": "Bằng chứng xã hội",
+      "normalized_description": "Reliance on apparent behavior of others",
+      "defensive_recognition_indicators": [
+        "Lời chứng thực hoặc hành vi số đông chưa kiểm chứng"
+      ],
+      "original_definition_reference": "AppendixA Table3 p.14",
+      "source_citation": "Sun et al.2026,arxiv:2605.12243v1",
+      "taxonomy_version": "prescam-appendix-a-v1"
+    }
+  ]
+}

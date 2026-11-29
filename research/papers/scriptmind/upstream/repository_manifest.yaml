@@ -1,0 +1,30 @@
+repository: https://github.com/Heedou/ScriptMind
+default_branch: main
+commit: 9c8e860e7f447a1b521700c03204153222ba689b
+commit_date: '2025-11-12T12:56:38+09:00'
+download_date: '2026-11-28'
+workspace_snapshot: artifacts/upstream/scriptmind
+license_status: NO_LICENSE_FOUND
+original_code_reused: false
+files:
+- path: Evaluate_ProprietaryLLMs.py
+  sha256: 812cab4585d9d8f513e37f9ed9f5e0a6e4795509101a0ff89c39625bda009599
+  bytes: 9515
+- path: README.md
+  sha256: df224c859940262d25aac1dba0d9904277ec801954f33a5b3e6811de45ac0980
+  bytes: 9594
+- path: llm_auto_eval.py
+  sha256: 74cf2cc59e71469e357d041cff29144460671e0e414cab3d8d0760e31c5aa7a0
+  bytes: 5674
+- path: refine_llm_outputs.py
+  sha256: 6d1c01994cd321ed322d8aee0953a6505e3a670ac589ac074b410d0da137e019
+  bytes: 6187
+- path: scriptmind/dataset.py
+  sha256: dcd8ff3268f4d3d0378b1c84c1f0e9466b689918d5d06264e96131c5b352ddff
+  bytes: 1588
+- path: scriptmind/trainer.py
+  sha256: e84741eb4aaaadbf3c7f98c993dd07d3a0b4311be18f064027baa6486bedff92
+  bytes: 3686
+- path: train_scriptmind.py
+  sha256: 180c8b37b30c835fa76e59c1a33c7283a8ec3967e655de2a4fbecb04b3322a8c
+  bytes: 2140

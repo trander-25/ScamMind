@@ -1,0 +1,55 @@
+# Hướng dẫn trải nghiệm ScamMind
+
+Mở app native bằng `./scripts/start_product.ps1`, sau đó vào [ScamMind](http://127.0.0.1:8080). Các giao dịch trong điện thoại là thao tác mô phỏng. Khi nhấn kiểm tra hoặc gửi câu trả lời, ứng dụng gọi API và DeepSeek theo cấu hình máy chủ.
+
+## Bốn tab
+
+| Tab | Vai trò |
+| --- | --- |
+| Trang chủ | Giải thích bài toán, ba mức ngữ cảnh, Cognitive Defense Loop và nền tảng nghiên cứu. |
+| Trợ lý AI | Kể tình huống, số tiền hoặc dán hội thoại trong một ô chat, xem đánh giá và lịch sử. Ghi lại sự việc nằm trong sidebar. |
+| Mô phỏng giao dịch | Chọn vai, thao tác trong ví demo, trả lời ScamMind và xem Intelligence Monitor. |
+| Developers | Kiến trúc thực tế, mức thích ứng của các paper, authentication, session workflow và liên kết Swagger/OpenAPI. |
+
+## Bắt đầu với Cold-start
+
+1. Mở **Mô phỏng giao dịch** và chọn **Kẻ lừa đảo chưa được biết đến**. Đọc vai diễn ở cột kịch bản.
+2. Trong điện thoại chọn **Chuyển tiền**, người nhận mẫu, rồi **Tiếp tục**. Ban đầu để trống nội dung chuyển tiền để hệ thống chỉ biết dữ liệu thanh toán.
+3. Chọn **Xác nhận & kiểm tra**. Lượt này chỉ gửi giao dịch và yêu cầu kiểm tra chung. Câu chuyện tuyển dụng chưa được gửi.
+4. Đọc câu hỏi thực từ API. Nếu có câu hỏi phù hợp, dùng gợi ý nhập vai bên ngoài điện thoại để điền câu trả lời, rồi nhấn **Gửi câu trả lời**. Bạn có thể tự thay nội dung.
+5. Chọn chia sẻ hội thoại. **Điền bằng chứng mẫu** chỉ điền ô nhập. **Chia sẻ & phân tích lại** mới gửi đoạn đó lên máy chủ.
+6. Mở **ScamMind Intelligence Monitor** để xem bối cảnh thực tế, khuyến nghị, evidence và timeline sau từng lượt.
+7. Chọn **Xem khuyến nghị & quyết định**, rồi tạm hoãn, hủy hoặc tiếp tục mô phỏng theo lựa chọn mà policy ví demo cho phép.
+
+Kết quả, câu hỏi và số lượt có thể khác nhau theo model. Context evolution hiển thị các thay đổi state thực nhận được. Bối cảnh đầu vào dự kiến trên thẻ chỉ mô tả fixture.
+
+## Các kịch bản khác
+
+- **Partial Context** có một đoạn tin nhắn ngắn. Cho phép sử dụng đoạn đó ở màn xác nhận để thử cách hệ thống hỏi phần còn thiếu.
+- **Full Context** có đầy đủ hoàn cảnh mẫu. Đọc trước và chọn cho phép sử dụng hội thoại. Monitor hiển thị bằng chứng và giải thích khi máy chủ cấp quyền.
+- **Giao dịch bất thường** dùng trigger risk-triggered và mandatory warning của ví demo. Quy tắc mô phỏng giữ tạm hoãn khi action là PAUSE_AND_VERIFY.
+- **Giao dịch hợp lệ** chứa thông tin hàng đã nhận và đối chiếu hóa đơn. Theo dõi cách hệ thống xem xét giải thích hợp lý.
+- **Người dùng không muốn chia sẻ** có nút từ chối và kết thúc. Backend xử lý decline để tôn trọng lựa chọn.
+- **Tùy chỉnh** mở Cấu hình để đổi trigger, new recipient, receiver status, anomaly, warning và hội thoại. Nhập số tiền và nội dung trong điện thoại.
+
+**Làm lại** hoặc đổi thẻ bắt đầu một lượt mô phỏng mới. Phiên cũ vẫn nằm trong lịch sử. Đổi tab và refresh chỉ đọc lại state, còn yêu cầu phân tích phát sinh từ thao tác gửi có chủ đích. Phiên có lượt đang xử lý tự kiểm tra trạng thái khi mở lại; sau lỗi mạng có thể chọn **Kiểm tra lượt trước**.
+
+Trợ lý AI hiển thị tin nhắn, mục lịch sử tạm và trạng thái xử lý ngay khi gửi. Máy chủ chạy task
+AI sau các kiểm tra quyền/ngân sách và lưu kết quả cuối ở nền. Không cần nhập giao dịch ở form
+riêng. Nếu chưa đồng bộ được database, UI hiện thông báo để người dùng giữ nội dung.
+
+## Truy cập và giới hạn
+
+Khách truy cập có thể thử Sandbox ngay. Trợ lý AI và Sandbox dùng chung giới hạn theo hồ sơ trình duyệt, IP và ngân sách AI toàn máy chủ. Mỗi phiên có owner token riêng. Khi vượt giới hạn, giao diện thông báo và hiển thị thời gian chờ nếu API cung cấp.
+
+Hồ sơ trình duyệt giữ quyền mở lại phiên trong localStorage. Transcript và evidence ở máy chủ. Người dùng chung hồ sơ trình duyệt có thể mở lịch sử. Chọn **Xóa phiên** để xóa trên máy chủ. Retention mặc định 7 ngày.
+
+OCR ảnh đang deferred. Bằng chứng nhận dạng text được hỗ trợ. Độ trễ model cần thời gian trả lời thực. AI có thể mắc lỗi, đánh giá cần được xem cùng bằng chứng và hướng dẫn xác minh. Hiệu quả nghiên cứu và mức giảm tổn thất cần đánh giá riêng.
+
+## Profile tương tác mới
+
+Một request DeepSeek sinh phản hồi và structured intelligence. UI nhận từng câu đã kiểm tra qua
+SSE, rồi cập nhật assessment khi result cuối hợp lệ. Bằng chứng text tối đa 64.000 ký tự/field,
+application prompt cap 256KiB và body cap 512KiB. Memory rate limits 60 mutations/phút theo
+visitor/session và 600/IP/phút dùng chung hai bề mặt. Money/concurrency vẫn ở SQL. Xem
+[review live nhỏ](validation/LATENCY_AND_CONTEXT_REVIEW.md); chưa có public scale hoặc quality SLO.

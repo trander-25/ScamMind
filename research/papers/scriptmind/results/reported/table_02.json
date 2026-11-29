@@ -1,0 +1,184 @@
+{
+  "result_status": "REPORTED_BY_AUTHORS",
+  "locally_reproduced": false,
+  "source": "EACL 2026 paper Table 2, printed p.16 / PDF p.6",
+  "transcription": "Numeric/categorical table transcribed with HTML assistance, visually checked against provided final PDF. Text retained as strings, including inequality/rounding notation.",
+  "rows": [
+    [
+      "Model",
+      "Method",
+      "Scam Detection",
+      "Next Utterance",
+      "Intent Inference"
+    ],
+    [
+      "ACC",
+      "F1",
+      "FP/FN",
+      "LLM-as-a-Judge",
+      "LLM-as-a-Judge"
+    ],
+    [
+      "Llama-3.2-1B-Instruct",
+      "ZS",
+      "0.55",
+      "0.56",
+      "0.24/0.21",
+      "0.04",
+      "0.17"
+    ],
+    [
+      "",
+      "ScriptMind -FT",
+      "0.91",
+      "0.92",
+      "0.06/0.02",
+      "0.39",
+      "0.57"
+    ],
+    [
+      "EXAONE-3.5-2.4B-Instruct",
+      "ZS",
+      "0.58",
+      "0.65",
+      "0.31/0.11",
+      "0.30",
+      "0.51"
+    ],
+    [
+      "",
+      "ScriptMind -FT",
+      "0.94",
+      "0.94",
+      "0.06/ 0.01",
+      "0.53",
+      "0.73"
+    ],
+    [
+      "Midm-2.0-Mini-Instruct",
+      "ZS",
+      "0.48",
+      "0.44",
+      "0.23/0.29",
+      "0.11",
+      "0.29"
+    ],
+    [
+      "",
+      "ScriptMind -FT",
+      "0.74",
+      "0.67",
+      "0.03/0.23",
+      "0.33",
+      "0.53"
+    ],
+    [
+      "Llama-3.1-8B-Instruct",
+      "ZS",
+      "0.50",
+      "0.67",
+      "0.50/ 0.00",
+      "0.19",
+      "0.54"
+    ],
+    [
+      "",
+      "ScriptMind -FT",
+      "0.80",
+      "0.76",
+      "0.01/0.19",
+      "0.41",
+      "0.54"
+    ],
+    [
+      "SOLAR-10.7B-Instruct",
+      "ZS",
+      "0.64",
+      "0.72",
+      "0.33/0.03",
+      "0.16",
+      "0.44"
+    ],
+    [
+      "",
+      "ScriptMind -FT",
+      "0.85",
+      "0.82",
+      "0.00 /0.15",
+      "0.44",
+      "0.50"
+    ],
+    [
+      "EEVE-Korean-Instruct-10.8B",
+      "ZS",
+      "0.71",
+      "0.74",
+      "0.21/0.09",
+      "0.42",
+      "0.52"
+    ],
+    [
+      "",
+      "ScriptMind -FT",
+      "0.98",
+      "0.98",
+      "0.01 / 0.01",
+      "0.68",
+      "0.80"
+    ],
+    [
+      "EXAONE-3.0-7.8B-Instruct",
+      "ZS",
+      "0.64",
+      "0.72",
+      "0.32/0.04",
+      "0.26",
+      "0.63"
+    ],
+    [
+      "Midm-2.0-Base-Instruct",
+      "ZS",
+      "0.55",
+      "0.6",
+      "0.28/0.17",
+      "0.22",
+      "0.57"
+    ],
+    [
+      "",
+      "ScriptMind -FT",
+      "0.73",
+      "0.64",
+      "0.00 /0.26",
+      "0.33",
+      "0.5"
+    ],
+    [
+      "chatgpt-4o-latest",
+      "ZS",
+      "0.90",
+      "0.91",
+      "0.1/ 0.00",
+      "0.45",
+      "0.78"
+    ],
+    [
+      "gemini-2.0-flash",
+      "ZS",
+      "0.70",
+      "0.77",
+      "0.29/ 0.00",
+      "0.39",
+      "0.77"
+    ],
+    [
+      "claude-3-5-haiku",
+      "ZS",
+      "0.67",
+      "0.75",
+      "0.33/ 0.00",
+      "0.31",
+      "0.73"
+    ]
+  ]
+}

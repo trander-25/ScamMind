@@ -1,0 +1,46 @@
+{
+  "downloads": [
+    {
+      "resource_id": "prescam_demo",
+      "source_url": "https://raw.githubusercontent.com/KiteFlyKid/PreScam/8fcb4a870255de568f10e8b81a5f5bd132db525d/data/demo.json",
+      "local_path": "data/raw/prescam/prescam/demo.json",
+      "sha256": "5086bda69b3e88772281d0797cc3b9412812af43bfafede11ee6aecfec4534ce",
+      "max_bytes": 1048576
+    },
+    {
+      "resource_id": "prescam_taxonomy",
+      "source_url": "https://raw.githubusercontent.com/KiteFlyKid/PreScam/8fcb4a870255de568f10e8b81a5f5bd132db525d/data/pt_definitions.json",
+      "local_path": "data/raw/prescam/prescam/pt_definitions.json",
+      "sha256": "a6594506e09f8aae36fd21d80ad443f285f22d32829eb6c24707062470d6b2f9",
+      "max_bytes": 1048576
+    },
+    {
+      "resource_id": "psyscam_d2",
+      "source_url": "https://raw.githubusercontent.com/KiteFlyKid/PsyScam/0e9f00409adf827749b32da68c7a1523a372d90a/data/D2.csv",
+      "local_path": "data/raw/prescam/psyscam/D2.csv",
+      "sha256": "9253522e07c52ca8ae771cb64c6dd828d02d86dfbf65bc4f7f04b81c927159ac",
+      "max_bytes": 2241612
+    },
+    {
+      "resource_id": "psyscam_taxonomy",
+      "source_url": "https://raw.githubusercontent.com/KiteFlyKid/PsyScam/0e9f00409adf827749b32da68c7a1523a372d90a/data/PTs.csv",
+      "local_path": "data/raw/prescam/psyscam/PTs.csv",
+      "sha256": "bccfb64ca0fe0f36756f00454dc92c9ea59e82b4e32ed839aa11a4f63a138679",
+      "max_bytes": 1048576
+    },
+    {
+      "resource_id": "conference_supplement",
+      "source_url": "https://proceedings.colm.cc/paper_files/paper/2026/file/ad15848baa3932c0d2deabf0e11d1dcd-Supplemental-Conference.zip",
+      "local_path": "artifacts/prescam_source_review/supplement.zip",
+      "sha256": "eb885b44ce6859e8e042bb073dc0b76e9bfb930b9029ca78212f37c2b08d65e3",
+      "max_bytes": 25793458
+    },
+    {
+      "resource_id": "vietnamese_sms_related",
+      "source_url": "https://raw.githubusercontent.com/trannguyenthaituan251209/vietnamese_sms_dataset/464a028878023598e16f2f344ee36f7d5d74257f/full_dataset.csv",
+      "local_path": "data/raw/prescam/vietnamese_sms/full_dataset.csv",
+      "sha256": "710cd7b56ef1b4aa82e72c1be0f46a5c89a5fdce8382b30874b3cea494d16e3e",
+      "max_bytes": 5000000
+    }
+  ]
+}

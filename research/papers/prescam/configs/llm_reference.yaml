@@ -1,0 +1,21 @@
+source_version: arxiv-v1-and-pinned-code-separated
+paper_roles:
+  extraction: GPT-4o-mini
+  structuralization: MiniMax-2.5
+  reflection: "MiniMax-2.5 per Appendix F two-stage pipeline"
+  boundary_annotation: GPT-4o-mini
+  boundary_classifier: RoBERTa
+  action_judge: GPT-4o-mini
+  task1_baselines: [GPT-4o-mini, DeepSeek-V3.2, Qwen3-235B-A22, Grok-4.1-Fast]
+  task2_baselines: [GPT-5-Chat, GPT-4o-mini, Claude-Sonnet-4.5, DeepSeek-V3.2, Llama-3.3-70B]
+  task1_temperature: 0
+code_task1:
+  provider: OpenRouter
+  model_ids: [openai/gpt-4o-mini, deepseek/deepseek-v3.2, qwen/qwen3-235b-a22b-2507, x-ai/grok-4.1-fast]
+  temperature: 0
+  max_tokens: 100
+current_runtime: fake_only_no_model_substitution
+model_availability: NOT_TESTED_NO_REAL_API_CALLS
+notes:
+  - "Main text says DeepSeek-V3 while Table 1/code say V3.2; keep source discrepancy."
+  - "Task 2 generation prompts referenced only, excluded from runtime."

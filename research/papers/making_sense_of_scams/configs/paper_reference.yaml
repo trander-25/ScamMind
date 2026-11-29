@@ -1,0 +1,16 @@
+# Metadata, không runnable original configuration.
+source: arxiv:2604.23973v1
+lexical: lowercase_unique_content_word_set_jaccard
+syntactic: dependency_relation_label_set_jaccard
+semantic: l2_normalized_sentence_embedding_cosine
+situation: separate_speaker_zero_initialized_ema_cosine
+alpha: null
+encoder: null
+dependency_parser: null
+stopword_list: null
+tokenizer: null
+original_hint_thresholds: null
+recent_display_rounds: 5
+experiment_1_rounds: 40
+experiment_2_rounds: 20
+missing_parameters_provenance: UNDISCLOSED

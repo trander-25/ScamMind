@@ -1,0 +1,7 @@
+# Future isolated training/text-metric workflow; NOT installed by default, compatibility unverified.
+torch>=2.5,<3
+transformers>=4.51,<5
+sentence-transformers>=3,<6
+bert-score>=0.3,<1
+rouge-score>=0.1,<1
+datasets>=3,<5

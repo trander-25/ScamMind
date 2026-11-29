@@ -1,0 +1,8 @@
+mode: offline_mock
+model: {provider_id: fake, model_id: scriptmind-structural-fixture}
+prompt_version: 0.1.0
+csit_prompt: ../prompts/csit.md
+judge_prompt: ../prompts/judge.md
+fixture: ../data/fixtures/neutral.json
+judge_scores: [0.5, 0.75]
+result_origin: MOCK_RESULT

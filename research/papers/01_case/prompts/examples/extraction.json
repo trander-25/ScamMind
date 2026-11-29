@@ -1,0 +1,13 @@
+{
+  "data_origin": "synthetic_fixture",
+  "examples": [
+    {
+      "conversation": [{"role": "user", "content": "I paid a registration fee for an advertised job and the recruiter disappeared."}],
+      "output": {"is_user_scammed": true, "possible_scam_mo": "FAKE_JOBS", "conversation_summary": "The user reports a job registration payment followed by the recruiter's disappearance."}
+    },
+    {
+      "conversation": [{"role": "user", "content": "The merchant confirmed a duplicate bill. There was no scam or deception."}],
+      "output": {"is_user_scammed": false, "possible_scam_mo": "NOT_SCAM", "conversation_summary": "The user describes a duplicate billing issue and explicitly reports no deception."}
+    }
+  ]
+}

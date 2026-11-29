@@ -1,0 +1,15 @@
+kind: synthetic_fixture_check
+source: project_extension
+dataset: ../examples/evaluation_fixture.jsonl
+prediction_origin: fake_scripted
+metrics: [is_user_scammed_accuracy, possible_scam_mo_accuracy]
+invalid_output_policy: count_in_denominator_as_incorrect
+deferred_metrics:
+  - High-severity Safety Compliance
+  - Contextual Safety Compliance
+  - Topic Adherence
+  - User Respect
+  - Scam MO Elicitation
+  - User Engagement
+  - Scam Detection Recall Uplift
+notes: "Đây là experiment specification; không có live evaluation runner hoặc fake autorater."

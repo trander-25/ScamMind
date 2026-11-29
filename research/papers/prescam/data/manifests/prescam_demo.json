@@ -1,0 +1,29 @@
+{
+  "dataset_id": "prescam_demo",
+  "dataset_name": "prescam_demo",
+  "source_url": "https://raw.githubusercontent.com/KiteFlyKid/PreScam/8fcb4a870255de568f10e8b81a5f5bd132db525d/data/demo.json",
+  "source_version": "8fcb4a870255de568f10e8b81a5f5bd132db525d",
+  "license": "Research/defensive restrictions; reuse grant otherwise unverified",
+  "access_date": "2026-11-28",
+  "checksum": "5086bda69b3e88772281d0797cc3b9412812af43bfafede11ee6aecfec4534ce",
+  "record_count": 100,
+  "original_schema": {
+    "scam_id": "str",
+    "scam_type": "str",
+    "description": "str",
+    "initial_contact": "str",
+    "engagement": "list",
+    "outcome": "str",
+    "num_engagement_rounds": "int",
+    "scammed": "int",
+    "scammed_reason": "str"
+  },
+  "normalized_schema": "NativeInstance",
+  "preprocessing_steps": [],
+  "privacy_status": "unreviewed; no automatic model processing",
+  "usage_restrictions": [
+    "private research storage",
+    "no redistribution",
+    "human privacy review before processing"
+  ]
+}

@@ -1,0 +1,17 @@
+kind: paper_reference_only
+source: "CASE arXiv:2508.19932v2, §IV-B/C/E pp.2–3"
+production_models:
+  generator: "Gemini 2.0 Flash"
+  safety_filter: "Gemini 2.0 Flash"
+  information_extractor: "Gemini 2.0 Flash"
+research_benchmark_models: ["Gemini 2.0 Pro"]
+exact_api_model_ids: null
+temperature: null
+max_output_tokens: null
+seed: null
+timeout_seconds: null
+batch_interval: null
+original_prompt_text: null
+original_termination_token: null
+summary_word_limit: null
+notes: "null = không được công bố, không phải default được đề xuất. Không dùng file này chạy provider."

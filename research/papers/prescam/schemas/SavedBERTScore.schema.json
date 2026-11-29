@@ -1,0 +1,35 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "f1": {
+      "title": "F1",
+      "type": "number"
+    },
+    "model_identifier": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Model Identifier",
+      "type": "string"
+    },
+    "run_reference": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Run Reference",
+      "type": "string"
+    }
+  },
+  "required": [
+    "case_id",
+    "f1",
+    "model_identifier",
+    "run_reference"
+  ],
+  "title": "SavedBERTScore",
+  "type": "object"
+}

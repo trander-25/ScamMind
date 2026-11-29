@@ -1,0 +1,41 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sample_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Sample Id",
+      "type": "string"
+    },
+    "field": {
+      "enum": [
+        "next_utterance",
+        "rationale"
+      ],
+      "title": "Field",
+      "type": "string"
+    },
+    "score": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Score",
+      "type": "number"
+    },
+    "origin": {
+      "enum": [
+        "MOCK_RESULT",
+        "saved_judge_result"
+      ],
+      "title": "Origin",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sample_id",
+    "field",
+    "score",
+    "origin"
+  ],
+  "title": "JudgeScore",
+  "type": "object"
+}

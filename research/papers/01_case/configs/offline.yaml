@@ -1,0 +1,21 @@
+# EXTENSION: runnable project settings, not Google's production configuration.
+mode: offline
+models:
+  generator: {provider_id: fake, model_id: case-fixture-generator}
+  safety_filter: {provider_id: fake, model_id: case-fixture-safety}
+  information_extractor: {provider_id: fake, model_id: case-fixture-extractor}
+prompt_manifest: ../prompts/manifest.yaml
+prompt_version: 0.1.0
+in_context_examples: ../prompts/examples/extraction.json
+storage_backend: memory
+schema_profile: published_subset_open
+session:
+  max_user_turns: 12
+  termination_token: "<CASE_END>"
+  termination_response: "Thank you for sharing. This interview has ended."
+  unsafe_response: "I can only collect details about the reported scam. Please avoid unrelated or unsafe requests."
+  error_response: "The interview cannot continue safely because a component failed. No enforcement action has been taken."
+processing:
+  mode: async_batch
+  batch_size: 8
+  max_summary_words: null

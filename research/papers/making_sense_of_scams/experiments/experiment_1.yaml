@@ -1,0 +1,12 @@
+experiment: experiment_1
+source: arxiv:2604.23973v1
+window_rounds: 40
+financial_boundary: manual_verified_first_financial_request
+paper_cohort_size: 47
+paper_cohort_ids: null
+trajectory_ci: student_t_95_across_conversations
+per_case_temporal_statistic: spearman_average_ties
+group_test: two_sided_wilcoxon_median_rho_zero
+implementation_choices_provenance: EXTENSION
+required_before_execution: [reviewed_native_speaker_mapping, verified_annotations, encoder_revision, parser_revision, alpha, stopword_resource]
+execution_status: not_run_on_original_data

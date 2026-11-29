@@ -1,0 +1,58 @@
+{
+  "$defs": {
+    "VerificationIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Code",
+          "type": "string"
+        },
+        "round_position": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Round Position"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "VerificationIssue",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "valid": {
+      "title": "Valid",
+      "type": "boolean"
+    },
+    "issues": {
+      "items": {
+        "$ref": "#/$defs/VerificationIssue"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "semantic_correctness": {
+      "const": "not_verified",
+      "default": "not_verified",
+      "title": "Semantic Correctness",
+      "type": "string"
+    }
+  },
+  "required": [
+    "valid",
+    "issues"
+  ],
+  "title": "VerificationReport",
+  "type": "object"
+}

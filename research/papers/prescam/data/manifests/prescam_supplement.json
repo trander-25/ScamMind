@@ -1,0 +1,32 @@
+{
+  "dataset_id": "prescam_conference_supplement",
+  "dataset_name": "Official COLM supplemental artifact (cohort mismatch)",
+  "source_url": "https://proceedings.colm.cc/paper_files/paper/2026/file/ad15848baa3932c0d2deabf0e11d1dcd-Supplemental-Conference.zip",
+  "source_version": "COLM-2026-supplement",
+  "license": "Author intended research/defensive use; source third-party terms apply; redistribution not granted",
+  "access_date": "2026-11-28",
+  "checksum": "d6ae9cb177feb38a19bd25f568fe20b579141423ba6b05f687537cd8ff6d96ef",
+  "record_count": 12237,
+  "original_schema": {
+    "description": "native field; per-record validation deferred",
+    "engagement": "native field; per-record validation deferred",
+    "initial_contact": "native field; per-record validation deferred",
+    "num_engagement_rounds": "native field; per-record validation deferred",
+    "outcome": "native field; per-record validation deferred",
+    "scam_id": "native field; per-record validation deferred",
+    "scam_type": "native field; per-record validation deferred",
+    "scammed": "native field; per-record validation deferred",
+    "scammed_reason": "native field; per-record validation deferred"
+  },
+  "normalized_schema": "NativeInstance; full conformance NOT_VERIFIED",
+  "preprocessing_steps": [
+    "archive single-entry extraction; metadata inventory only"
+  ],
+  "privacy_status": "unreviewed real victim narratives; no model processing",
+  "usage_restrictions": [
+    "no redistribution",
+    "no re-identification",
+    "rights/privacy review before processing",
+    "not assumed identical to 11,573 paper cohort"
+  ]
+}

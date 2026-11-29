@@ -1,0 +1,50 @@
+# ScamMind product status
+
+Frontend có bốn route, landing giải thích sản phẩm, Trợ lý AI cùng assessment panel, Phone Simulator với bảy fixture đầu vào, Intelligence Monitor và Developers portal. [Demo guide](DEMO_GUIDE.md) · [Frontend](architecture/FRONTEND.md) · [Kiểm tra](validation/JUDGE_EXPERIENCE_REVIEW.md)
+
+Sandbox mở công khai, dùng chung rate limits và ngân sách AI với Trợ lý AI. Đã bỏ bước nhập
+mã truy cập cùng hướng dẫn phím tắt ở composer.
+
+Interactive processing đã implement theo [ADR-0012](decisions/0012-interactive-background-persistence.md).
+Một ô chat thay vùng nhập thông tin tùy chọn. Tin nhắn và lịch sử tạm xuất hiện ngay; phiên và
+turn dùng 202 với tracked task, kết quả AI hiển thị trước final save, pending request được theo
+dõi lại sau reload. Owner token, replay, retention và SQL quota giữ nguyên. Cache/task yêu cầu
+một worker; forced kill có thể mất dữ liệu chưa commit, chưa có durable queue. SQL create,
+claim/checkpoint/budget vẫn phải hoàn tất trước inference.
+
+Validation cho thay đổi interactive gồm 27 targeted tests pass, 4 interactive tests recheck pass,
+Ruff/format/mypy pass, browser fixtures ở bốn viewport và smoke PostgreSQL xác nhận final save.
+Lần interactive trước không phát sinh live inference. [Bằng chứng](validation/JUDGE_EXPERIENCE_REVIEW.md)
+
+Cập nhật mới nhất theo [ADR-0013](decisions/0013-joint-streaming-long-context.md) dùng joint mode
+một inference, SSE text, audited output adapter, input tối đa 64.000 ký tự/field, byte cap 256KiB,
+body 512KiB và memory rate limits 60/visitor/session, 600/IP/phút. Usage settlement/final save
+chạy nền; money/concurrency guards vẫn SQL. Redactor email đã giới hạn regex cho chuỗi dài.
+35 targeted tests pass. Năm tình huống synthetic benchmark-informed đã kiểm tra bằng API thật,
+gồm context 9.509 ký tự, benign, injection và giả danh điều tra. Có ghi fail/fix/recheck, không
+claim benchmark accuracy. Browser thực đo text đầu 6,682s, hoàn tất 12,249s. Tổng 12 calls mới
+đã dùng trong đợt mở rộng; không tự chạy thêm live validation.
+[Kết quả và giới hạn](validation/LATENCY_AND_CONTEXT_REVIEW.md)
+
+Ngày 2026-11-29. Product runtime đã harden và kiểm tra native. Public production release còn hosting/TLS/backup/latency verification. Xem validation/PRODUCTION_READINESS_REVIEW.md.
+
+Đã có API-first monolith, hai trách nhiệm Intelligence/Defense (joint inference mặc định), shared provider adapter, evidence grounding,
+deterministic policy, context modes, session snapshot persistence, ownership, revisions, replay
+protection, deletion, durable usage reservation/counters, same-origin Personal/Sandbox UI,
+OpenAPI và native service/proxy templates. Database thực tế đã provision với runtime credentials riêng.
+
+Đã thực sự chạy targeted offline tests, Ruff, mypy, PostgreSQL provisioning/read/persistence smoke,
+và 28 inference attempts ở đợt hardening ban đầu. Key đầu có 4 auth failures; 24 provider calls hoàn tất với key mới.
+Live HTTP recheck xác minh legitimate FULL_CONTEXT/terminal và injection PAUSE_AND_VERIFY.
+Chi tiết kết quả, rejection ban đầu và accounting tại validation/PRODUCTION_READINESS_REVIEW.md.
+
+Còn thiếu screenshot OCR/vision, toàn bộ taxonomy normalization, independent verification source,
+evidence conflict normalization mạnh hơn và hosting/TLS/backup verification. SQL global concurrency lease,
+visitor/IP limits, physical purge, interrupted request recovery, frontend reload và browser lifecycle
+đã implement với targeted checks. Response cũ 22–28 giây; streaming profile mới được ghi riêng
+trong review mới nhất, vẫn cần đo lại trên deployment host.
+Current frontend là native web, chưa có Next.js/TypeScript build. Không có trained progression model,
+alignment score hoặc calibrated risk probability. Research reproduction packages giữ trạng thái riêng.
+
+Tài liệu liên quan nằm tại architecture/SYSTEM_ARCHITECTURE, API_CONTRACT, DATABASE_SCHEMA,
+DEEPSEEK_CONFIGURATION, SECURITY_MODEL, LOCAL_SETUP và validation/SMOKE_TEST_RESULTS.

@@ -1,0 +1,44 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "conversation_id": {
+      "minLength": 1,
+      "title": "Conversation Id",
+      "type": "string"
+    },
+    "round_index": {
+      "minimum": 0,
+      "title": "Round Index",
+      "type": "integer"
+    },
+    "alpha": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Alpha",
+      "type": "number"
+    },
+    "a": {
+      "items": {
+        "type": "number"
+      },
+      "title": "A",
+      "type": "array"
+    },
+    "b": {
+      "items": {
+        "type": "number"
+      },
+      "title": "B",
+      "type": "array"
+    }
+  },
+  "required": [
+    "conversation_id",
+    "round_index",
+    "alpha",
+    "a",
+    "b"
+  ],
+  "title": "DiscourseState",
+  "type": "object"
+}

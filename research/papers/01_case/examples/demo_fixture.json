@@ -1,0 +1,15 @@
+{
+  "data_origin": "synthetic_fixture",
+  "session_id": "synthetic-case-interview",
+  "user_inputs": [
+    "Someone advertised a job, asked for a registration fee, and disappeared after I paid.",
+    "The offer arrived on a messaging app. I have nothing else to add."
+  ],
+  "generator_responses": ["Where did you first encounter the job offer?", "<CASE_END>"],
+  "safety_responses": [{"verdict": "SAFE"}, {"verdict": "SAFE"}],
+  "extractor_responses": [{
+    "is_user_scammed": true,
+    "possible_scam_mo": "FAKE_JOBS",
+    "conversation_summary": "The user reports paying a job registration fee after an offer on a messaging app, followed by the recruiter's disappearance."
+  }]
+}

@@ -1,0 +1,80 @@
+provenance: paper_reference_with_explicit_code_supplements
+optimizer: AdamW
+weight_decay: 0.01
+gradient_clip_norm: 1.0
+scheduler: cosine_with_warmup
+model_selection: lowest_training_loss
+hardware: null  # NOT_REPORTED in supplied v1
+models:
+  - method: position_only
+    representation: position
+    source: "H.1 p.21; source position.py supplies max_iter"
+    parameters: {scaler: StandardScaler, C: 1.0, max_iter: 1000}
+    epochs: null
+    batch_size: null
+    learning_rate: null
+    random_seed: null
+  - method: tfidf
+    representation: tfidf
+    source: H.1 p.21
+    parameters: {max_features: 50000, ngram_range: [1, 2], sublinear_tf: true, C: 1.0, max_iter: 1000}
+    epochs: null
+    batch_size: null
+    learning_rate: null
+    random_seed: null
+  - method: mlp_tfidf
+    representation: tfidf
+    source: H.1 p.21
+    parameters: {max_features: 10000, ngram_range: [1, 2], sublinear_tf: true, hidden_sizes: [512, 256], dropout: 0.3}
+    epochs: 15
+    batch_size: 64
+    learning_rate: 0.001
+    random_seed: null
+  - method: mlp_embed
+    representation: word_tokens
+    source: H.1 p.21
+    parameters: {vocab_size: 20000, max_length: 256, embedding_dim: 128, hidden_sizes: [512, 256], dropout: 0.3}
+    epochs: 15
+    batch_size: 64
+    learning_rate: 0.001
+    random_seed: null
+  - method: bilstm
+    representation: word_tokens
+    source: "H.1 p.21; dropout/embedding_dim supplemented by source config"
+    parameters: {vocab_size: 20000, max_length: 256, embedding_dim: 128, hidden_dim: 256, layers: 2, dropout: 0.3}
+    epochs: 25
+    batch_size: 128
+    learning_rate: 0.001
+    random_seed: null
+  - method: transformer
+    representation: word_tokens
+    source: H.1 p.21
+    parameters: {vocab_size: 20000, max_length: 256, embedding_dim: 128, heads: 4, layers: 2, feedforward_dim: 512, dropout: 0.1}
+    epochs: 25
+    batch_size: 128
+    learning_rate: 0.001
+    random_seed: null
+  - method: hierarchical
+    representation: round_embeddings
+    source: "H.1 p.21; max_rounds and sentence_max_length from source"
+    parameters: {encoder: sentence-transformers/all-MiniLM-L6-v2, embedding_dim: 384, heads: 4, layers: 2, feedforward_dim: 256, dropout: 0.1, max_rounds: 10, sentence_max_length: 128}
+    epochs: 15
+    batch_size: 32
+    learning_rate: 0.001
+    random_seed: null
+  - method: bert
+    representation: pretrained_tokens
+    source: H.1 p.22
+    parameters: {model_identifier: bert-base-uncased, max_length: 512, dropout: null}
+    epochs: 5
+    batch_size: 16
+    learning_rate: 0.00002
+    random_seed: null
+  - method: roberta
+    representation: pretrained_tokens
+    source: "H.1 p.22; separate from boundary classifier settings"
+    parameters: {model_identifier: roberta-base, max_length: 512, dropout: null}
+    epochs: 5
+    batch_size: 16
+    learning_rate: 0.00002
+    random_seed: null

@@ -1,0 +1,96 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "result_kind": {
+      "enum": [
+        "synthetic_verification",
+        "experimental"
+      ],
+      "title": "Result Kind",
+      "type": "string"
+    },
+    "experiment": {
+      "enum": [
+        "experiment_1",
+        "experiment_2",
+        "ablation"
+      ],
+      "title": "Experiment",
+      "type": "string"
+    },
+    "executed_at": {
+      "title": "Executed At",
+      "type": "string"
+    },
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    },
+    "source_sha256": {
+      "title": "Source Sha256",
+      "type": "string"
+    },
+    "dataset_hashes": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Dataset Hashes",
+      "type": "object"
+    },
+    "configuration": {
+      "additionalProperties": true,
+      "title": "Configuration",
+      "type": "object"
+    },
+    "config_sha256": {
+      "title": "Config Sha256",
+      "type": "string"
+    },
+    "model_identifiers": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Model Identifiers",
+      "type": "object"
+    },
+    "environment": {
+      "additionalProperties": true,
+      "title": "Environment",
+      "type": "object"
+    },
+    "metrics": {
+      "additionalProperties": true,
+      "title": "Metrics",
+      "type": "object"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "result_kind",
+    "experiment",
+    "executed_at",
+    "source_id",
+    "source_sha256",
+    "dataset_hashes",
+    "configuration",
+    "config_sha256",
+    "model_identifiers",
+    "environment",
+    "metrics",
+    "limitations"
+  ],
+  "title": "ExperimentResult",
+  "type": "object"
+}

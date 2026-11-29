@@ -1,0 +1,184 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "provenance": {
+      "const": "ORIGINAL_PAPER",
+      "title": "Provenance",
+      "type": "string"
+    },
+    "method": {
+      "const": "QLoRA",
+      "title": "Method",
+      "type": "string"
+    },
+    "optimizer": {
+      "const": "paged_adamw",
+      "title": "Optimizer",
+      "type": "string"
+    },
+    "learning_rate": {
+      "exclusiveMinimum": 0,
+      "title": "Learning Rate",
+      "type": "number"
+    },
+    "epochs": {
+      "exclusiveMinimum": 0,
+      "title": "Epochs",
+      "type": "integer"
+    },
+    "reported_hardware": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Reported Hardware",
+      "type": "string"
+    },
+    "reported_hours": {
+      "exclusiveMinimum": 0,
+      "title": "Reported Hours",
+      "type": "number"
+    },
+    "target_layer_families": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "title": "Target Layer Families",
+      "type": "array"
+    },
+    "model_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Model Id"
+    },
+    "lora_rank": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lora Rank"
+    },
+    "lora_alpha": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lora Alpha"
+    },
+    "lora_dropout": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lora Dropout"
+    },
+    "batch_size": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Batch Size"
+    },
+    "gradient_accumulation_steps": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Gradient Accumulation Steps"
+    },
+    "max_sequence_length": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Sequence Length"
+    },
+    "random_seed": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Random Seed"
+    },
+    "exact_target_modules": {
+      "anyOf": [
+        {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Exact Target Modules"
+    }
+  },
+  "required": [
+    "provenance",
+    "method",
+    "optimizer",
+    "learning_rate",
+    "epochs",
+    "reported_hardware",
+    "reported_hours",
+    "target_layer_families",
+    "model_id"
+  ],
+  "title": "TrainingConfiguration",
+  "type": "object"
+}

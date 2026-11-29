@@ -1,0 +1,29 @@
+{
+  "dataset_id": "prescam_taxonomy",
+  "dataset_name": "prescam_taxonomy",
+  "source_url": "https://raw.githubusercontent.com/KiteFlyKid/PreScam/8fcb4a870255de568f10e8b81a5f5bd132db525d/data/pt_definitions.json",
+  "source_version": "8fcb4a870255de568f10e8b81a5f5bd132db525d",
+  "license": "Research/defensive restrictions; reuse grant otherwise unverified",
+  "access_date": "2026-11-28",
+  "checksum": "a6594506e09f8aae36fd21d80ad443f285f22d32829eb6c24707062470d6b2f9",
+  "record_count": 9,
+  "original_schema": {
+    "Authority": "str",
+    "Phantom Riches": "str",
+    "Fear and Intimidation": "str",
+    "Liking": "str",
+    "Urgency and Scarcity": "str",
+    "Pretext and Trust": "str",
+    "Evoking Social Norms": "str",
+    "Consistency": "str",
+    "Social Proof": "str"
+  },
+  "normalized_schema": "taxonomy reference only",
+  "preprocessing_steps": [],
+  "privacy_status": "unreviewed; no automatic model processing",
+  "usage_restrictions": [
+    "private research storage",
+    "no redistribution",
+    "human privacy review before processing"
+  ]
+}

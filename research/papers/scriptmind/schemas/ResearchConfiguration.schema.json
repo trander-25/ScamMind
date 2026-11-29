@@ -1,0 +1,113 @@
+{
+  "$defs": {
+    "ModelConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "provider_id": {
+          "minLength": 1,
+          "title": "Provider Id",
+          "type": "string"
+        },
+        "model_id": {
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "maximum": 2,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature"
+        },
+        "max_output_tokens": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Output Tokens"
+        }
+      },
+      "required": [
+        "provider_id",
+        "model_id"
+      ],
+      "title": "ModelConfiguration",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "mode": {
+      "const": "offline_mock",
+      "title": "Mode",
+      "type": "string"
+    },
+    "model": {
+      "$ref": "#/$defs/ModelConfiguration"
+    },
+    "prompt_version": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Prompt Version",
+      "type": "string"
+    },
+    "csit_prompt": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Csit Prompt",
+      "type": "string"
+    },
+    "judge_prompt": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Judge Prompt",
+      "type": "string"
+    },
+    "fixture": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Fixture",
+      "type": "string"
+    },
+    "judge_scores": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Judge Scores",
+      "type": "array"
+    },
+    "result_origin": {
+      "const": "MOCK_RESULT",
+      "title": "Result Origin",
+      "type": "string"
+    }
+  },
+  "required": [
+    "mode",
+    "model",
+    "prompt_version",
+    "csit_prompt",
+    "judge_prompt",
+    "fixture",
+    "judge_scores",
+    "result_origin"
+  ],
+  "title": "ResearchConfiguration",
+  "type": "object"
+}

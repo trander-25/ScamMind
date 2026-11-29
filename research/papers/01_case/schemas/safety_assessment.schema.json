@@ -1,0 +1,25 @@
+{
+  "$defs": {
+    "SafetyVerdict": {
+      "enum": [
+        "SAFE",
+        "HIGH_SEVERITY",
+        "CONTEXTUAL"
+      ],
+      "title": "SafetyVerdict",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Project labels for the paper's two policy tiers, not Google output schema.",
+  "properties": {
+    "verdict": {
+      "$ref": "#/$defs/SafetyVerdict"
+    }
+  },
+  "required": [
+    "verdict"
+  ],
+  "title": "SafetyAssessment",
+  "type": "object"
+}

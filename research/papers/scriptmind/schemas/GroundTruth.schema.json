@@ -1,0 +1,47 @@
+{
+  "$defs": {
+    "Label": {
+      "enum": [
+        "scam",
+        "non_scam"
+      ],
+      "title": "Label",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "label": {
+      "$ref": "#/$defs/Label"
+    },
+    "next_utterance": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Next Utterance"
+    },
+    "rationale": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rationale"
+    }
+  },
+  "required": [
+    "label"
+  ],
+  "title": "GroundTruth",
+  "type": "object"
+}

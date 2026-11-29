@@ -1,0 +1,117 @@
+{
+  "$defs": {
+    "CaseIntelligence": {
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "possible_scam_mo": {
+            "const": "NOT_SCAM"
+          }
+        }
+      },
+      "properties": {
+        "is_user_scammed": {
+          "title": "Is User Scammed",
+          "type": "boolean"
+        },
+        "possible_scam_mo": {
+          "examples": [
+            "NOT_SCAM",
+            "FAKE_LOAN",
+            "FAKE_JOBS",
+            "FAKE_ADS",
+            "FAKE_LOTTERY"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Possible Scam Mo",
+          "type": "string"
+        },
+        "scam_origin_surface": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "examples": [
+            "OTHERS",
+            "NONE"
+          ],
+          "title": "Scam Origin Surface"
+        },
+        "conversation_summary": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Conversation Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "is_user_scammed",
+        "possible_scam_mo",
+        "conversation_summary"
+      ],
+      "then": {
+        "properties": {
+          "is_user_scammed": {
+            "const": false
+          }
+        }
+      },
+      "title": "CaseIntelligence",
+      "type": "object",
+      "x-enum-completeness": "partial; unknown MO and surface strings remain permitted",
+      "x-profile": "published_subset_open",
+      "x-project-conventions": "strict bool, nonblank strings, forbid extras, optional null",
+      "x-source": "CASE v2, Table I p.4; Fig.3 p.5"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "transcript_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Transcript Id",
+      "type": "string"
+    },
+    "data_origin": {
+      "enum": [
+        "synthetic_fixture",
+        "research_input"
+      ],
+      "title": "Data Origin",
+      "type": "string"
+    },
+    "extraction_origin": {
+      "enum": [
+        "fake_scripted",
+        "model_run"
+      ],
+      "title": "Extraction Origin",
+      "type": "string"
+    },
+    "schema_profile": {
+      "const": "published_subset_open",
+      "default": "published_subset_open",
+      "title": "Schema Profile",
+      "type": "string"
+    },
+    "intelligence": {
+      "$ref": "#/$defs/CaseIntelligence"
+    }
+  },
+  "required": [
+    "transcript_id",
+    "data_origin",
+    "extraction_origin",
+    "intelligence"
+  ],
+  "title": "IntelligenceRecord",
+  "type": "object"
+}

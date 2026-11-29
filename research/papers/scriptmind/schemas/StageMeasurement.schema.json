@@ -1,0 +1,51 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "participant_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Participant Id",
+      "type": "string"
+    },
+    "stage": {
+      "maximum": 5,
+      "minimum": 1,
+      "title": "Stage",
+      "type": "integer"
+    },
+    "suspicion": {
+      "maximum": 7,
+      "minimum": 1,
+      "title": "Suspicion",
+      "type": "integer"
+    },
+    "anxiety": {
+      "maximum": 7,
+      "minimum": 1,
+      "title": "Anxiety",
+      "type": "integer"
+    },
+    "relevance": {
+      "maximum": 7,
+      "minimum": 1,
+      "title": "Relevance",
+      "type": "integer"
+    },
+    "importance": {
+      "maximum": 7,
+      "minimum": 1,
+      "title": "Importance",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "participant_id",
+    "stage",
+    "suspicion",
+    "anxiety",
+    "relevance",
+    "importance"
+  ],
+  "title": "StageMeasurement",
+  "type": "object"
+}

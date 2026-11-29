@@ -1,0 +1,32 @@
+{
+  "paper_id": "prescam",
+  "title": "PreScam: A Benchmark for Predicting Scam Progression from Early Conversations",
+  "authors": [
+    "Weixiang Sun",
+    "Shang Ma",
+    "Yiyang Li",
+    "Tianyi Ma",
+    "Zehong Wang",
+    "Colby Nelson",
+    "Xusheng Xiao",
+    "Yanfang Ye"
+  ],
+  "year": 2026,
+  "publication_status": "COLM2026 conference paper; supplied reproduction source remains arxiv-v1",
+  "source_url": "https://arxiv.org/abs/2605.12243v1",
+  "source_version": "arxiv-v1",
+  "source_pages": 25,
+  "source_sha256": "c78ede4911e033fcb04b98b29e775c011a51fac7f6a3fb64bdf06153d01883d3",
+  "conference_pdf_sha256": "ba42a9ae48ae425c4ee05243da095cefae077f2fb264dd7d8f9ab987adf89b34",
+  "official_repository": "https://github.com/KiteFlyKid/PreScam",
+  "official_commit": "8fcb4a870255de568f10e8b81a5f5bd132db525d",
+  "review_date": "2026-11-28",
+  "implementation_scope": "independent_offline_defensive_reimplementation",
+  "status": "implementing",
+  "experimental_reproduction": "not_run",
+  "evaluation_status": "mock_and_unit_verification_only",
+  "original_code_vendored": false,
+  "resource_discrepancy": "Public COLM supplement12237 != paper11573; exact curated cohort and original split/labels/checkpoints unverified",
+  "proposed_product_integration": "documentation_only",
+  "implementation_status": "PARTIALLY_IMPLEMENTED"
+}

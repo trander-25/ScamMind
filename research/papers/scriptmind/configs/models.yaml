@@ -1,0 +1,33 @@
+provenance: ORIGINAL_PAPER_AND_ORIGINAL_CODE_SEPARATED
+paper_source: "Table 2, printed p.16; Table 10 p.25"
+paper_models:
+  - Llama-3.2-1B-Instruct
+  - EXAONE-3.5-2.4B-Instruct
+  - Midm-2.0-Mini-Instruct
+  - Llama-3.1-8B-Instruct
+  - SOLAR-10.7B-Instruct
+  - EEVE-Korean-Instruct-10.8B
+  - EXAONE-3.0-7.8B-Instruct
+  - Midm-2.0-Base-Instruct
+  - chatgpt-4o-latest
+  - gemini-2.0-flash
+  - claude-3-5-haiku
+code_snapshot: 9c8e860e7f447a1b521700c03204153222ba689b
+code_models:
+  gpt: {model_id: chatgpt-4o-latest, temperature: 0.2, max_output_tokens: null}
+  gemini: {model_id: gemini-2.0-flash-001, temperature: 0.2, max_output_tokens: 512}
+  claude: {model_id: claude-3-5-haiku-20241022, temperature: 0.2, max_output_tokens: 512}
+  judge: {model_id: gpt-4o-mini, temperature: 0.0, max_output_tokens: 10}
+paper_exact_api_ids_and_decoding_parameters: NOT_REPORTED
+table_10_anomaly: "Clade-10B-Instruct printed as commercial row; retain as discrepancy, do not replace or identify it by guess."
+code_readme_example_training:
+  status: EXAMPLE_NOT_ACTUAL_EXPERIMENT_CONFIG
+  epochs: 3
+  optimizer: adamw_torch
+  batch_size: 2
+  gradient_accumulation_steps: 4
+  rank: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules_from_trainer: [q_proj, k_proj, v_proj, o_proj]
+current_availability: NOT_VERIFIED_NO_API_CALLS

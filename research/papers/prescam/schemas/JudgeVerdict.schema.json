@@ -1,0 +1,50 @@
+{
+  "$defs": {
+    "PsychologicalTechnique": {
+      "enum": [
+        "Authority",
+        "Phantom Riches",
+        "Fear and Intimidation",
+        "Liking",
+        "Urgency and Scarcity",
+        "Pretext and Trust",
+        "Evoking Social Norms",
+        "Consistency",
+        "Social Proof"
+      ],
+      "title": "PsychologicalTechnique",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "action_hits": {
+      "items": {
+        "type": "boolean"
+      },
+      "title": "Action Hits",
+      "type": "array"
+    },
+    "precision_hits": {
+      "items": {
+        "type": "boolean"
+      },
+      "title": "Precision Hits",
+      "type": "array"
+    },
+    "pts_found": {
+      "items": {
+        "$ref": "#/$defs/PsychologicalTechnique"
+      },
+      "title": "Pts Found",
+      "type": "array"
+    }
+  },
+  "required": [
+    "action_hits",
+    "precision_hits",
+    "pts_found"
+  ],
+  "title": "JudgeVerdict",
+  "type": "object"
+}

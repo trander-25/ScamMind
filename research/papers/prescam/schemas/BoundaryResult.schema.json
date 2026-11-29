@@ -1,0 +1,52 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "enum": [
+        "selected",
+        "insufficient_evidence",
+        "insufficient_context"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "round_index": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Round Index"
+    },
+    "context_confidence": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Context Confidence"
+    },
+    "threshold": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Threshold",
+      "type": "number"
+    }
+  },
+  "required": [
+    "status",
+    "round_index",
+    "context_confidence",
+    "threshold"
+  ],
+  "title": "BoundaryResult",
+  "type": "object"
+}

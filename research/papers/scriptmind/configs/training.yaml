@@ -1,0 +1,17 @@
+provenance: ORIGINAL_PAPER
+method: QLoRA
+optimizer: paged_adamw
+learning_rate: 0.0001
+epochs: 5
+reported_hardware: "2 x NVIDIA A100 80 GB"
+reported_hours: 30
+target_layer_families: [attention, feed_forward]
+model_id: null
+lora_rank: null
+lora_alpha: null
+lora_dropout: null
+batch_size: null
+gradient_accumulation_steps: null
+max_sequence_length: null
+random_seed: null
+exact_target_modules: null

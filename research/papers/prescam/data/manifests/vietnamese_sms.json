@@ -1,0 +1,25 @@
+{
+  "dataset_id": "vietnamese_sms_related",
+  "dataset_name": "Vietnamese SMS related binary dataset",
+  "source_url": "https://raw.githubusercontent.com/trannguyenthaituan251209/vietnamese_sms_dataset/464a028878023598e16f2f344ee36f7d5d74257f/full_dataset.csv",
+  "source_version": "464a028878023598e16f2f344ee36f7d5d74257f",
+  "license": "CC BY 4.0 per pinned primary README",
+  "access_date": "2026-11-28",
+  "checksum": "710cd7b56ef1b4aa82e72c1be0f46a5c89a5fdce8382b30874b3cea494d16e3e",
+  "record_count": 2991,
+  "original_schema": {
+    "message_id": "CSV string",
+    "date": "CSV string",
+    "message": "CSV string",
+    "label": "0 legitimate / 1 spam-or-scam"
+  },
+  "normalized_schema": "SMSObservation; no invented stages or PT annotations",
+  "preprocessing_steps": [],
+  "privacy_status": "Author reports masking; local human review NOT performed",
+  "usage_restrictions": [
+    "retain attribution",
+    "private raw storage per project privacy policy",
+    "positive label mixes spam and scam; not verified scam ground truth",
+    "not PreScam progression benchmark"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "result_status": "PAPER_REPORTED",
+  "locally_reproduced": false,
+  "source_version": "arxiv:2605.12243v1",
+  "source": "Table 2, p.8",
+  "columns": [
+    "Setting",
+    "Method",
+    "AHit (%)",
+    "PTHit (%)",
+    "BERTScore",
+    "ROUGE-L",
+    "Precision"
+  ],
+  "rows": [
+    [
+      "Unlimited",
+      "GPT-5-CHAT",
+      71.84,
+      58.23,
+      0.8603,
+      0.1508,
+      0.7323
+    ],
+    [
+      "Unlimited",
+      "GPT-4O-MINI",
+      65.15,
+      57.55,
+      0.8593,
+      0.1446,
+      0.7166
+    ],
+    [
+      "Unlimited",
+      "CLAUDE-SONNET-4.5",
+      79.36,
+      53.76,
+      0.8526,
+      0.1343,
+      0.7052
+    ],
+    [
+      "Unlimited",
+      "DEEPSEEK-V3.2",
+      75.8,
+      60.43,
+      0.8439,
+      0.1134,
+      0.5377
+    ],
+    [
+      "Unlimited",
+      "LLAMA-3.3-70B",
+      74.8,
+      55.59,
+      0.8527,
+      0.1379,
+      0.6732
+    ],
+    [
+      "Limited",
+      "GPT-5-CHAT",
+      57.53,
+      50.91,
+      0.868,
+      0.1865,
+      0.6673
+    ],
+    [
+      "Limited",
+      "GPT-4O-MINI",
+      40.45,
+      45.63,
+      0.874,
+      0.2075,
+      0.5963
+    ],
+    [
+      "Limited",
+      "CLAUDE-SONNET-4.5",
+      63.93,
+      43.22,
+      0.8661,
+      0.1896,
+      0.7345
+    ],
+    [
+      "Limited",
+      "DEEPSEEK-V3.2",
+      63.57,
+      49.67,
+      0.8567,
+      0.1588,
+      0.7121
+    ],
+    [
+      "Limited",
+      "LLAMA-3.3-70B",
+      52.52,
+      46.43,
+      0.8686,
+      0.1976,
+      0.6918
+    ]
+  ],
+  "notes": ""
+}

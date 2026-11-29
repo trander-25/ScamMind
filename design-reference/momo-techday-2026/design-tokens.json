@@ -1,0 +1,34 @@
+{
+  "source": "https://techday.momo.vn/index.html",
+  "observedOn": "2026-11-29",
+  "extracted": {
+    "origin": "Public CSS and rendered Chromium computed styles",
+    "color": {"brand": "#a50064", "primary": "#d42a87", "primaryHover": "#cb0b6f", "ink": "#1c171a", "tint": "#fee5f6", "border": "#e7e4e6", "heroBase": "#430425"},
+    "font": {"display": "Momo Trust Display", "body": "Momo Trust Sans", "displayWeight": 400, "bodyLineHeight": 1.6, "headingLineHeight": 1.15, "heroComputedPx": {"1440": 89.28, "820": 80, "390": 50.7}, "heroComputedLineHeightRatio": 1.02, "heroTrackingEm": -0.025},
+    "layout": {"containerPx": 1360, "gutterTotal": "clamp(32px, 4vw, 64px)", "headerHeightAt1440Px": 63, "cardRadiusPx": 16, "mainBreakpointPx": 860},
+    "button": {"registrationRadiusPx": 10, "ctaPadding": "12px 32px", "hoverTranslatePx": -2, "hoverShadow": "0 10px 24px rgba(28,23,26,.22)"},
+    "motion": {"easeOut": "cubic-bezier(.16,1,.3,1)", "heroImageMs": 1600, "heroImageDelayMs": 350, "hoverTransformMs": 200, "marqueeMs": 38000, "reducedMotion": true}
+  },
+  "estimated": {
+    "origin": "Qualitative inspection of the rendered page, not CSS literals",
+    "heroLightDistribution": "plum left, magenta and warm pink right, cool highlights",
+    "sectionRhythm": "alternating dense dark key visual and lighter structured chapters",
+    "mainIllustrationDepth": "layered glass with highlight and reflected light"
+  },
+  "initialDesign": {
+    "origin": "First ScamMind TechDay design",
+    "color": {"night": "#170d1b", "nightDeep": "#120916", "brand": "#aa185d", "brandHover": "#8e124b", "glow": "#fa74b5", "lightPink": "#ffc5e0", "ink": "#271728", "muted": "#5c4e61", "surface": "#ffffff", "paper": "#fcf8fb", "wash": "#f7eaf3", "line": "#e8dce6", "focus": "#d12c7a", "success": "#106545", "warning": "#855000", "danger": "#a32a45"},
+    "gradient": {"headline": "linear-gradient(96deg, #ffe8f4 3%, #ff83bd 72%, #ff9b9b)", "heroGlow": "radial-gradient(ellipse at 72% 48%, #4a1638 0%, #231022 40%, transparent 68%)"},
+    "font": {"family": "Be Vietnam Pro", "weights": [400, 700, 800], "bodyPx": 16, "bodyLineHeight": 1.55, "heroLineHeight": 1.12, "heroTrackingEm": -0.07, "heroSize": "clamp(2.85rem, 5.75vw, 6.5rem)"},
+    "layout": {"containerRem": 88, "gutter": "clamp(1rem,4.5vw,4.75rem)", "panelGapRem": 1, "breakpointsRem": [70, 53, 42], "radiusRem": {"control": 0.625, "panel": 1, "card": 1.5}, "shadow": "0 16px 48px #2b14200b"},
+    "motion": {"ease": "cubic-bezier(.22,.61,.36,1)", "enterMs": 680, "artDelayMs": 100, "hoverMs": 160, "loadingCycleMs": 800, "reducedMotionMs": 0.001}
+  },
+  "created": {
+    "origin": "Judge experience, style.css, landing.css, workspace.css and judge.css are runtime sources",
+    "color": {"brand": "#a50064", "brandDark": "#720944", "ink": "#281526", "muted": "#65515e", "paper": "#fff9fc", "night": "#311029", "pinkLight": "#fff0f8", "line": "#eddae7"},
+    "surfaces": {"hero": ["#39102b", "#751447", "#a52c72"], "context": "#faeff6", "experiences": "#f5f2f8"},
+    "font": {"family": "Be Vietnam Pro", "weights": [400, 700, 800], "heroSize": "clamp(2.8rem, 4.4vw, 4.4rem)", "mobileHeroSizeRem": 2.7, "heroLineHeight": 1.09, "heroTrackingEm": -0.055},
+    "layout": {"containerRem": 80, "gutter": "clamp(1rem, 3vw, 3rem)", "breakpointsRem": [68, 55, 42], "headerHeightRem": 4.15, "mobileHeaderHeightRem": 6.2, "phoneWidthRem": 26, "phoneBorderPx": 8, "phoneRadiusRem": 2.6},
+    "motion": {"ease": "cubic-bezier(.2,.7,.22,1)", "enterEase": "cubic-bezier(.16,1,.3,1)", "heroEnterMs": 820, "artEnterMs": 900, "artPointerMaxPx": 8, "contextCardLiftPx": 3, "contextCardHoverMs": 200, "reducedMotionMs": 0.001}
+  }
+}

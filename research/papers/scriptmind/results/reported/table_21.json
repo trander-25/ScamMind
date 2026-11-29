@@ -1,0 +1,38 @@
+{
+  "result_status": "REPORTED_BY_AUTHORS",
+  "locally_reproduced": false,
+  "source": "EACL 2026 paper Table 21, printed p.37 / PDF p.27",
+  "transcription": "Numeric/categorical table transcribed with HTML assistance, visually checked against provided final PDF. Text retained as strings, including inequality/rounding notation.",
+  "rows": [
+    [
+      "Group",
+      "N",
+      "M",
+      "SD",
+      "t(58)",
+      "P",
+      "95% CI",
+      "Cohen’s d d"
+    ],
+    [
+      "Single Warning",
+      "30",
+      "5.13",
+      "1.56",
+      "0.96",
+      ".339",
+      "[–0.42,1.22]",
+      "0.25"
+    ],
+    [
+      "No Warning",
+      "30",
+      "4.73",
+      "1.66",
+      "",
+      "",
+      "",
+      ""
+    ]
+  ]
+}

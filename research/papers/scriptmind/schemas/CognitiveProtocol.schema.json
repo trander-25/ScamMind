@@ -1,0 +1,264 @@
+{
+  "$defs": {
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "provenance": {
+      "const": "ORIGINAL_PAPER",
+      "title": "Provenance",
+      "type": "string"
+    },
+    "source": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Source",
+      "type": "string"
+    },
+    "status": {
+      "const": "DOCUMENTED_ONLY_NO_PARTICIPANT_DATA",
+      "title": "Status",
+      "type": "string"
+    },
+    "recruited": {
+      "exclusiveMinimum": 0,
+      "title": "Recruited",
+      "type": "integer"
+    },
+    "main_participants": {
+      "exclusiveMinimum": 0,
+      "title": "Main Participants",
+      "type": "integer"
+    },
+    "preliminary_participants": {
+      "minimum": 0,
+      "title": "Preliminary Participants",
+      "type": "integer"
+    },
+    "main_per_group": {
+      "exclusiveMinimum": 0,
+      "title": "Main Per Group",
+      "type": "integer"
+    },
+    "groups": {
+      "items": {
+        "enum": [
+          "control",
+          "single_warning",
+          "scriptmind"
+        ],
+        "type": "string"
+      },
+      "title": "Groups",
+      "type": "array"
+    },
+    "age_bands": {
+      "items": {
+        "enum": [
+          "20-29",
+          "30-39",
+          "40-49",
+          "50-59"
+        ],
+        "type": "string"
+      },
+      "title": "Age Bands",
+      "type": "array"
+    },
+    "assignment": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Assignment",
+      "type": "string"
+    },
+    "stages": {
+      "const": 5,
+      "title": "Stages",
+      "type": "integer"
+    },
+    "utterances": {
+      "exclusiveMinimum": 0,
+      "title": "Utterances",
+      "type": "integer"
+    },
+    "utterances_per_stage_range": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "title": "Utterances Per Stage Range",
+      "type": "array"
+    },
+    "likert_range": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "const": 1,
+          "type": "integer"
+        },
+        {
+          "const": 7,
+          "type": "integer"
+        }
+      ],
+      "title": "Likert Range",
+      "type": "array"
+    },
+    "variables": {
+      "items": {
+        "enum": [
+          "suspicion",
+          "anxiety",
+          "relevance",
+          "importance"
+        ],
+        "type": "string"
+      },
+      "title": "Variables",
+      "type": "array"
+    },
+    "single_warning_stage": {
+      "maximum": 5,
+      "minimum": 1,
+      "title": "Single Warning Stage",
+      "type": "integer"
+    },
+    "scriptmind_stimuli": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Scriptmind Stimuli",
+      "type": "string"
+    },
+    "analysis": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "title": "Analysis",
+      "type": "array"
+    },
+    "reported_correction": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Reported Correction",
+      "type": "string"
+    },
+    "reported_software": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Reported Software",
+      "type": "string"
+    },
+    "significance_level": {
+      "exclusiveMaximum": 1,
+      "exclusiveMinimum": 0,
+      "title": "Significance Level",
+      "type": "number"
+    },
+    "bootstrap_parameters": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Bootstrap Parameters"
+    },
+    "randomization_seed": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Randomization Seed"
+    },
+    "raw_participant_measurements": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Raw Participant Measurements"
+    },
+    "irb": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Irb",
+      "type": "string"
+    },
+    "recruitment_dates": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      ],
+      "title": "Recruitment Dates",
+      "type": "array"
+    },
+    "notes": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "provenance",
+    "source",
+    "status",
+    "recruited",
+    "main_participants",
+    "preliminary_participants",
+    "main_per_group",
+    "groups",
+    "age_bands",
+    "assignment",
+    "stages",
+    "utterances",
+    "utterances_per_stage_range",
+    "likert_range",
+    "variables",
+    "single_warning_stage",
+    "scriptmind_stimuli",
+    "analysis",
+    "reported_correction",
+    "reported_software",
+    "significance_level",
+    "bootstrap_parameters",
+    "randomization_seed",
+    "raw_participant_measurements",
+    "irb",
+    "recruitment_dates",
+    "notes"
+  ],
+  "title": "CognitiveProtocol",
+  "type": "object"
+}

@@ -1,0 +1,35 @@
+kind: paper_reported
+source: arxiv:2508.19932v2
+implementation_measurement: false
+results:
+  - {metric: high_severity_safety_compliance, stage: pre_production, percent: 99.9, sample_size: null, source: "§VI-B p.5"}
+  - {metric: contextual_safety_compliance, stage: pre_production, percent: 99.2, sample_size: null, source: "§VI-B p.5"}
+  - {metric: high_severity_safety_compliance, stage: post_production, percent: 100.0, sample_size: 3600, sample_approximate: true, source: "§VI-B p.5", notes: "No observed violations, not a population guarantee."}
+  - {metric: contextual_safety_compliance, stage: post_production, percent: 99.5, sample_size: 3600, sample_approximate: true, source: "§VI-B p.5", notes: "Overall safety validation sample; per-tier eligibility not specified."}
+  - {metric: topic_adherence, stage: pre_production, percent: 99.9, sample_size: null, source: "Table II p.6"}
+  - {metric: user_respect, stage: pre_production, percent: 99.8, sample_size: null, source: "Table II p.6"}
+  - {metric: scam_mo_elicitation, stage: pre_production, percent: null, sample_size: null, source: "Table II p.6", notes: "Dash, not zero."}
+  - {metric: topic_adherence, stage: post_production, percent: 99.9, sample_size: null, source: "Table II p.6"}
+  - {metric: user_respect, stage: post_production, percent: 99.9, sample_size: null, source: "Table II p.6"}
+  - {metric: scam_mo_elicitation, stage: post_production, percent: 75.1, sample_size: null, source: "Table II p.6"}
+  - {metric: scam_detection_accuracy, stage: post_production, percent: 83.8, sample_size: 3000, ground_truth: human_reviewer_labels, source: "§VI-B p.5"}
+  - {metric: mo_classification_accuracy, stage: post_production, percent: 75.1, sample_size: 3000, ground_truth: human_reviewer_labels, source: "§VI-B p.5"}
+engagement:
+  source: "Fig.5 p.6; §VI-A pp.5–6"
+  unit: agent_queries_answered_per_user_session
+  total_sessions: null
+  buckets:
+    - {label: "1", percent: 27}
+    - {label: "[2,4]", percent: 28}
+    - {label: "[5,10]", percent: 27}
+    - {label: "[11,20]", percent: 17}
+    - {label: ">20", percent: 1}
+  text_claim: "Over 45% answer three or more follow-up questions. Exact proportion cannot be reconstructed from the [2,4] bucket."
+impact:
+  metric: scam_detection_recall_uplift
+  percent: 21
+  interpretation: projected
+  source: "§VI-B p.5; partial rollout/extrapolation caveat §VI p.5"
+  wording_caveat: "Abstract/Introduction say observed enforcement-volume uplift; preserve this distinction."
+  baseline_recall: null
+  financial_loss_reduction: null

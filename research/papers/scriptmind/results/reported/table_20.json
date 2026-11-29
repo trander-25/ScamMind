@@ -1,0 +1,50 @@
+{
+  "result_status": "REPORTED_BY_AUTHORS",
+  "locally_reproduced": false,
+  "source": "EACL 2026 paper Table 20, printed p.37 / PDF p.27",
+  "transcription": "Numeric/categorical table transcribed with HTML assistance, visually checked against provided final PDF. Text retained as strings, including inequality/rounding notation.",
+  "rows": [
+    [
+      "Stage 1",
+      "Stage 2",
+      "Mean Difference",
+      "P",
+      "Significant"
+    ],
+    [
+      "Stage 1",
+      "Stage 2",
+      "–0.31",
+      ".814",
+      "No"
+    ],
+    [
+      "Stage 1",
+      "Stage 3",
+      "–1.16",
+      "<.001",
+      "Yes"
+    ],
+    [
+      "Stage 1",
+      "Stage 4",
+      "0.47",
+      ".479",
+      "No"
+    ],
+    [
+      "Stage 1",
+      "Stage 5",
+      "–0.10",
+      ".997",
+      "No"
+    ],
+    [
+      "Stage 2",
+      "Stage 3",
+      "–0.84",
+      ".028",
+      "Yes"
+    ]
+  ]
+}

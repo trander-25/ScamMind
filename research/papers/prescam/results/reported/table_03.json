@@ -1,0 +1,49 @@
+{
+  "result_status": "PAPER_REPORTED",
+  "locally_reproduced": false,
+  "source_version": "arxiv:2605.12243v1",
+  "source": "Table 3, p.14",
+  "columns": [
+    "Principle",
+    "Description (paraphrase)"
+  ],
+  "rows": [
+    [
+      "Authority",
+      "Preference for credible authority"
+    ],
+    [
+      "Phantom Riches",
+      "Desire triggered by apparent rewards"
+    ],
+    [
+      "Fear and Intimidation",
+      "Threat-driven interference with deliberation"
+    ],
+    [
+      "Liking",
+      "Affinity and perceived similarity"
+    ],
+    [
+      "Urgency and Scarcity",
+      "Pressure from limited time or availability"
+    ],
+    [
+      "Pretext and Trust",
+      "Fabricated context used to establish credibility"
+    ],
+    [
+      "Evoking Social Norms",
+      "Obligation, helpfulness and reciprocal norms"
+    ],
+    [
+      "Consistency",
+      "Pressure to remain consistent with prior commitments"
+    ],
+    [
+      "Social Proof",
+      "Reliance on apparent behavior of others"
+    ]
+  ],
+  "notes": "Descriptions paraphrased; original definitions remain in PDF, not altered labels."
+}

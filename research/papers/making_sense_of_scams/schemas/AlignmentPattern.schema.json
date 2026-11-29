@@ -1,0 +1,45 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "pattern_id": {
+      "const": "stable_surface_declining_meaning",
+      "title": "Pattern Id",
+      "type": "string"
+    },
+    "start_round": {
+      "title": "Start Round",
+      "type": "integer"
+    },
+    "end_round": {
+      "title": "End Round",
+      "type": "integer"
+    },
+    "evidence_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "provenance": {
+      "const": "EXTENSION",
+      "default": "EXTENSION",
+      "title": "Provenance",
+      "type": "string"
+    },
+    "limitation": {
+      "default": "Descriptive heuristic; unvalidated as a scam detector.",
+      "title": "Limitation",
+      "type": "string"
+    }
+  },
+  "required": [
+    "pattern_id",
+    "start_round",
+    "end_round",
+    "evidence_ids"
+  ],
+  "title": "AlignmentPattern",
+  "type": "object"
+}

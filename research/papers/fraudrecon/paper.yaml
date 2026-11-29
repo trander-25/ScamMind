@@ -1,0 +1,11 @@
+paper_id: fraudrecon
+source_url: https://github.com/Henryhe09/FraudRecon
+source_commit: 2a7ce10509784661fa1f48a73c4761a7b77192b0
+accessed_on: "2026-11-29"
+doi_reference: "10.1145/3767308.3835796"
+status: design_review
+license: unspecified_in_repository
+upstream_redistribution: excluded
+benchmark_execution: not_run
+dataset_download: not_run
+product_adaptation: independent_implementation_unvalidated

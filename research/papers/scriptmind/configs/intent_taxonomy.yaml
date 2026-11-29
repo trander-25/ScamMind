@@ -1,0 +1,138 @@
+provenance: ORIGINAL_PAPER
+source: Appendix E.5 printed pp.29-31
+taxonomy_version: appendix_e5
+notes: Detection annotations only; Table 6/9 numbering discrepancies must not be silently
+  merged. No example utterances retained.
+intents:
+- intent_id: 1-(1)
+  scenario_id: 1
+  published_description: Confirming recipient identity
+- intent_id: 1-(2)
+  scenario_id: 1
+  published_description: Stating impersonated identity
+- intent_id: 1-(3)
+  scenario_id: 1
+  published_description: Stating call purpose
+- intent_id: 2-(1)
+  scenario_id: 2
+  published_description: Asking if victim knows fictional suspect
+- intent_id: 2-(2)
+  scenario_id: 2
+  published_description: Asking about suspect’s address, age, etc.
+- intent_id: 2-(3)
+  scenario_id: 2
+  published_description: Describing case and investigation involving fictional suspect
+- intent_id: 2-(4)
+  scenario_id: 2
+  published_description: Forming suspicion about account used in crime
+- intent_id: 2-(5)
+  scenario_id: 2
+  published_description: Disclosing bankbook purchase through testimony
+- intent_id: 2-(6)
+  scenario_id: 2
+  published_description: Asking if victim knows the account
+- intent_id: 2-(7)
+  scenario_id: 2
+  published_description: Confirming if victim opened the ghost account
+- intent_id: 3-(1)
+  scenario_id: 3
+  published_description: Statement about victim’s involvement in the case
+- intent_id: 3-(2)
+  scenario_id: 3
+  published_description: Objectively stating victim’s link to case
+- intent_id: 3-(3)
+  scenario_id: 3
+  published_description: Confirming identity theft
+- intent_id: 3-(4)
+  scenario_id: 3
+  published_description: Confirming whether it was theft or actual sale
+- intent_id: 3-(5)
+  scenario_id: 3
+  published_description: Asking if victim sold or transferred account
+- intent_id: 3-(6)
+  scenario_id: 3
+  published_description: Stating need for proof of victimization
+- intent_id: 3-(7)
+  scenario_id: 3
+  published_description: Warning that sale/transfer leads to punishment
+- intent_id: 3-(8)
+  scenario_id: 3
+  published_description: Pressuring that account was created by victim
+- intent_id: 3-(9)
+  scenario_id: 3
+  published_description: Explaining many involved, including victims
+- intent_id: 3-(10)
+  scenario_id: 3
+  published_description: Stating victim has no criminal suspicion
+- intent_id: 3-(11)
+  scenario_id: 3
+  published_description: Informing of investigation via voice testimony
+- intent_id: 3-(12)
+  scenario_id: 3
+  published_description: Notifying that proof of victimization is required
+- intent_id: 3-(13)
+  scenario_id: 3
+  published_description: If proven victim, informing of compensation
+- intent_id: 3-(14)
+  scenario_id: 3
+  published_description: Notifying that prosecution is investigating
+- intent_id: 3-(15)
+  scenario_id: 3
+  published_description: Warning of severe penalty for false statements
+- intent_id: 4-(1)
+  scenario_id: 4
+  published_description: Informing need for voice investigation
+- intent_id: 4-(2)
+  scenario_id: 4
+  published_description: Inducing agreement to participate
+- intent_id: 4-(3)
+  scenario_id: 4
+  published_description: Prohibiting victim from revealing investigation
+- intent_id: 4-(4)
+  scenario_id: 4
+  published_description: Telling victim their accounts will be tracked
+- intent_id: 4-(5)
+  scenario_id: 4
+  published_description: Telling victim to note impersonated info
+- intent_id: 4-(6)
+  scenario_id: 4
+  published_description: Notifying voice record will be submitted to court
+- intent_id: 4-(7)
+  scenario_id: 4
+  published_description: Setting environment for call
+- intent_id: 4-(8)
+  scenario_id: 4
+  published_description: Notifying start of voice investigation
+- intent_id: 5-(1)
+  scenario_id: 5
+  published_description: Asking victim to state name, ID, etc.
+- intent_id: 5-(2)
+  scenario_id: 5
+  published_description: Re-checking knowledge of people/accounts/crime links
+- intent_id: 5-(3)
+  scenario_id: 5
+  published_description: Notifying account freezing
+- intent_id: 5-(4)
+  scenario_id: 5
+  published_description: Notifying further freezing if other banks found
+- intent_id: 5-(5)
+  scenario_id: 5
+  published_description: Confirming normal banks used
+- intent_id: 5-(6)
+  scenario_id: 5
+  published_description: Confirming number/purpose of bank accounts
+- intent_id: 5-(7)
+  scenario_id: 5
+  published_description: Checking cash held in victim’s account
+- intent_id: 5-(8)
+  scenario_id: 5
+  published_description: Confirming balance held in account
+- intent_id: 5-(9)
+  scenario_id: 5
+  published_description: Warning about punishment if amount differs
+- intent_id: 5-(10)
+  scenario_id: 5
+  published_description: Informing of next steps after call
+- intent_id: 5-(11)
+  scenario_id: 5
+  published_description: Threatening in-person summon if victim refuses to participate

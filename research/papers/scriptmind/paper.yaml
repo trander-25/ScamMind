@@ -1,0 +1,30 @@
+schema_version: 1
+paper_id: scriptmind
+title: "SCRIPTMIND: Crime Script Inference and Cognitive Evaluation for LLM-based Social Engineering Scam Detection System"
+authors: [Heedou Kim, Changsik Kim, Sanghwa Shin, Jaewoo Kang]
+publication_year: 2026
+publication: "EACL 2026 Industry Track, proceedings pp.11-38"
+source_url: https://aclanthology.org/2026.eacl-industry.2/
+doi: 10.18653/v1/2026.eacl-industry.2
+source_version: EACL-2026-final
+pdf_pages: 28
+pdf_sha256: 2278c82e9a56a49bd4281acb9752d0b59fad8fd0bc1e2b42d6919a6a9d090c6c
+review_date: "2026-11-28"
+official_repository: https://github.com/Heedou/ScriptMind
+official_commit: 9c8e860e7f447a1b521700c03204153222ba689b
+dataset_repository: https://github.com/Heedou/policingai
+dataset_commit: 3177abaa39d624227c01720134ba7fe57ce63d82
+status: implemented
+implementation_scope: offline_research_modules_with_explicit_resource_gaps
+evaluation_status: MOCK_ONLY_NO_SCIENTIFIC_BENCHMARK
+experimental_reproduction: not_run
+integration_status: not_assessed
+original_code_reused: false
+license_restrictions:
+  upstream_code: "No LICENSE file found; redistribution grant UNVERIFIED. Snapshot ignored, no code vendored."
+  laworder: "README: CC BY-NC 4.0; research/non-commercial only."
+  csid: "Author README: research/non-commercial only; download requires access not available here."
+  competition_commercial_use: "Separate permission/scope verification required; not established by this research task."
+implemented_modules: [data_management, csid_contracts, csit_mock_inference, sbs_representation, statistical_utilities, shared_provider_adapter, strict_output_refinement, saved_prediction_evaluation, mock_semantic_judge, training_dry_run, cognitive_schemas_and_statistics, defensive_export]
+blockers: [full_CSID_access, original_SBS_alignment_and_SR_variance, participant_raw_measurements, original_training_settings, unreleased_weights, upstream_code_license]
+available_capabilities_are_research_only: true

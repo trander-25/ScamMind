@@ -1,0 +1,41 @@
+{
+  "result_status": "PAPER_REPORTED",
+  "locally_reproduced": false,
+  "source_version": "arxiv:2605.12243v1",
+  "source": "Table 7, p.18",
+  "columns": [
+    "Metric",
+    "Value"
+  ],
+  "rows": [
+    [
+      "Total actions rated",
+      199
+    ],
+    [
+      "Action-level agreement",
+      0.92
+    ],
+    [
+      "Cohen kappa",
+      0.774
+    ],
+    [
+      "Precision",
+      0.935
+    ],
+    [
+      "Recall",
+      0.96
+    ],
+    [
+      "F1",
+      0.948
+    ],
+    [
+      "Full case agreement",
+      "86/100 (86.0%)"
+    ]
+  ],
+  "notes": ""
+}

@@ -1,0 +1,17 @@
+experiment: experiment_2
+participants_reported: 30
+scam_stimuli: 10
+benign_stimuli: 10
+rounds_per_stimulus: 20
+conditions: {0: none, 1: keyword, 2: lexical_syntactic, 3: semantic_situation, 4: multi_level}
+recent_display_rounds: 5
+presentation: randomized_incremental_prefix_only
+counterbalancing_original: undisclosed
+confidence_range: [1, 10]
+confidence_meaning: information_sufficiency_for_judgment
+metrics: [human_precision, human_recall, human_f1, participant_confidence]
+statistics: [friedman, paired_wilcoxon, implementation_holm_correction]
+raw_human_records: null
+execution_status: not_run
+implementation_aggregation: mean_exposed_ratings_within_trial_then_trials_within_participant_condition
+implementation_aggregation_provenance: EXTENSION

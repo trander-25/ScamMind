@@ -1,0 +1,180 @@
+{
+  "review_date": "2026-11-28",
+  "assets": [
+    {
+      "resource_id": "prescam_demo",
+      "name": "prescam_demo",
+      "resource_type": "official_demo",
+      "source_url": "https://raw.githubusercontent.com/KiteFlyKid/PreScam/8fcb4a870255de568f10e8b81a5f5bd132db525d/data/demo.json",
+      "local_path": "data/raw/prescam/prescam/demo.json",
+      "source_version": "8fcb4a870255de568f10e8b81a5f5bd132db525d",
+      "sha256": "5086bda69b3e88772281d0797cc3b9412812af43bfafede11ee6aecfec4534ce",
+      "record_count": 100,
+      "bytes": 445411,
+      "language": "English",
+      "download_status": "downloaded",
+      "verification_status": "checksum_and_metadata_verified",
+      "license": "NO_LICENSE_FILE; author research/defensive restrictions; no redistribution grant established",
+      "privacy_status": "unreviewed_real_reports",
+      "restrictions": [
+        "research/defensive use only",
+        "no redistribution of raw data",
+        "no re-identification",
+        "competition/commercial rights unverified"
+      ],
+      "notes": "Related/sample asset; not the paper benchmark split."
+    },
+    {
+      "resource_id": "prescam_taxonomy",
+      "name": "prescam_taxonomy",
+      "resource_type": "official_taxonomy",
+      "source_url": "https://raw.githubusercontent.com/KiteFlyKid/PreScam/8fcb4a870255de568f10e8b81a5f5bd132db525d/data/pt_definitions.json",
+      "local_path": "data/raw/prescam/prescam/pt_definitions.json",
+      "source_version": "8fcb4a870255de568f10e8b81a5f5bd132db525d",
+      "sha256": "a6594506e09f8aae36fd21d80ad443f285f22d32829eb6c24707062470d6b2f9",
+      "record_count": 9,
+      "bytes": 1304,
+      "language": "English",
+      "download_status": "downloaded",
+      "verification_status": "checksum_and_metadata_verified",
+      "license": "NO_LICENSE_FILE; author research/defensive restrictions; no redistribution grant established",
+      "privacy_status": "taxonomy_metadata",
+      "restrictions": [
+        "research/defensive use only",
+        "no redistribution of raw data",
+        "no re-identification",
+        "competition/commercial rights unverified"
+      ],
+      "notes": "Related/sample asset; not the paper benchmark split."
+    },
+    {
+      "resource_id": "psyscam_d2",
+      "name": "psyscam_d2",
+      "resource_type": "external_related",
+      "source_url": "https://raw.githubusercontent.com/KiteFlyKid/PsyScam/0e9f00409adf827749b32da68c7a1523a372d90a/data/D2.csv",
+      "local_path": "data/raw/prescam/psyscam/D2.csv",
+      "source_version": "0e9f00409adf827749b32da68c7a1523a372d90a",
+      "sha256": "9253522e07c52ca8ae771cb64c6dd828d02d86dfbf65bc4f7f04b81c927159ac",
+      "record_count": 730,
+      "bytes": 1120806,
+      "language": "English",
+      "download_status": "downloaded",
+      "verification_status": "checksum_and_metadata_verified",
+      "license": "NO_LICENSE_FILE; author research/defensive restrictions; no redistribution grant established",
+      "privacy_status": "unreviewed_real_reports",
+      "restrictions": [
+        "research/defensive use only",
+        "no redistribution of raw data",
+        "no re-identification",
+        "competition/commercial rights unverified"
+      ],
+      "notes": "Related/sample asset; not the paper benchmark split."
+    },
+    {
+      "resource_id": "psyscam_taxonomy",
+      "name": "psyscam_taxonomy",
+      "resource_type": "external_related",
+      "source_url": "https://raw.githubusercontent.com/KiteFlyKid/PsyScam/0e9f00409adf827749b32da68c7a1523a372d90a/data/PTs.csv",
+      "local_path": "data/raw/prescam/psyscam/PTs.csv",
+      "source_version": "0e9f00409adf827749b32da68c7a1523a372d90a",
+      "sha256": "bccfb64ca0fe0f36756f00454dc92c9ea59e82b4e32ed839aa11a4f63a138679",
+      "record_count": 9,
+      "bytes": 2638,
+      "language": "English",
+      "download_status": "downloaded",
+      "verification_status": "checksum_and_metadata_verified",
+      "license": "NO_LICENSE_FILE; author research/defensive restrictions; no redistribution grant established",
+      "privacy_status": "taxonomy_metadata",
+      "restrictions": [
+        "research/defensive use only",
+        "no redistribution of raw data",
+        "no re-identification",
+        "competition/commercial rights unverified"
+      ],
+      "notes": "Related/sample asset; not the paper benchmark split."
+    },
+    {
+      "resource_id": "conference_supplement",
+      "name": "conference_supplement",
+      "resource_type": "official_supplement_not_verified_paper_cohort",
+      "source_url": "https://proceedings.colm.cc/paper_files/paper/2026/file/ad15848baa3932c0d2deabf0e11d1dcd-Supplemental-Conference.zip",
+      "local_path": "artifacts/prescam_source_review/supplement.zip",
+      "source_version": "COLM-2026-supplement",
+      "sha256": "eb885b44ce6859e8e042bb073dc0b76e9bfb930b9029ca78212f37c2b08d65e3",
+      "record_count": 12237,
+      "bytes": 12896729,
+      "language": "English",
+      "download_status": "downloaded",
+      "verification_status": "checksum_and_metadata_verified",
+      "license": "NO_LICENSE_FILE; author research/defensive restrictions; no redistribution grant established",
+      "privacy_status": "unreviewed_real_reports",
+      "restrictions": [
+        "research/defensive use only",
+        "no redistribution of raw data",
+        "no re-identification",
+        "competition/commercial rights unverified"
+      ],
+      "notes": "Official supplemental JSON has 12,237 records, differs from paper 11,573. No filtering invented."
+    },
+    {
+      "dataset_id": "vietnamese_sms_related",
+      "dataset_name": "Vietnamese SMS related binary dataset",
+      "source_url": "https://raw.githubusercontent.com/trannguyenthaituan251209/vietnamese_sms_dataset/464a028878023598e16f2f344ee36f7d5d74257f/full_dataset.csv",
+      "source_version": "464a028878023598e16f2f344ee36f7d5d74257f",
+      "license": "CC BY 4.0 per pinned primary README",
+      "access_date": "2026-11-28",
+      "checksum": "710cd7b56ef1b4aa82e72c1be0f46a5c89a5fdce8382b30874b3cea494d16e3e",
+      "record_count": 2991,
+      "original_schema": {
+        "message_id": "CSV string",
+        "date": "CSV string",
+        "message": "CSV string",
+        "label": "0 legitimate / 1 spam-or-scam"
+      },
+      "normalized_schema": "SMSObservation; no invented stages or PT annotations",
+      "preprocessing_steps": [],
+      "privacy_status": "Author reports masking; local human review NOT performed",
+      "usage_restrictions": [
+        "retain attribution",
+        "private raw storage per project privacy policy",
+        "positive label mixes spam and scam; not verified scam ground truth",
+        "not PreScam progression benchmark"
+      ],
+      "resource_id": "vietnamese_sms_related",
+      "local_path": "data/raw/prescam/vietnamese_sms/full_dataset.csv",
+      "resource_type": "external_related_binary_SMS",
+      "download_status": "downloaded",
+      "verification_status": "checksum_and_metadata_verified",
+      "label_counts": {
+        "0": 2193,
+        "1": 798
+      },
+      "notes": "Not converted into kill chains; author CC BY4.0 claim verified in pinned README."
+    }
+  ],
+  "supplement_json": {
+    "record_count": 12237,
+    "root_type": "list",
+    "fields": [
+      "description",
+      "engagement",
+      "initial_contact",
+      "num_engagement_rounds",
+      "outcome",
+      "scam_id",
+      "scam_type",
+      "scammed",
+      "scammed_reason"
+    ],
+    "schema_matches_demo_first_record": true,
+    "sha256": "d6ae9cb177feb38a19bd25f568fe20b579141423ba6b05f687537cd8ff6d96ef",
+    "bytes": 60389278,
+    "scammed_counts": {
+      "1": 6947,
+      "0": 5290
+    },
+    "unique_source_ids": 12237,
+    "privacy_status": "UNREVIEWED_REAL_REPORTS_NO_PROCESSING",
+    "source_url": "https://proceedings.colm.cc/paper_files/paper/2026/file/ad15848baa3932c0d2deabf0e11d1dcd-Supplemental-Conference.zip"
+  }
+}

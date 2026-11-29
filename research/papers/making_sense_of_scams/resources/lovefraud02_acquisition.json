@@ -1,0 +1,679 @@
+{
+  "dataset_id": "kmhvb4x5d8",
+  "version": 1,
+  "doi": "10.17632/kmhvb4x5d8.1",
+  "source_url": "https://data.mendeley.com/datasets/kmhvb4x5d8/1",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": "Pamela Faber",
+  "published": "2024-07-15",
+  "acquired_at": "2026-11-28T16:09:36.661515+00:00",
+  "files": [
+    {
+      "path": "files/AdamAdalet.txt",
+      "sha256": "bfcde82685202a5b1213c6ccda4d161449e862878fb6f33b5e19025ff6afa481",
+      "bytes": 37177,
+      "file_id": "741dee72-d54e-4c20-ad48-2bbab1f8af2f",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/741dee72-d54e-4c20-ad48-2bbab1f8af2f/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/AlbertCasey.txt",
+      "sha256": "2db499597475b7e21bc56fce0ab26276549a78bb5c15deb17e2916f14565ad2f",
+      "bytes": 69236,
+      "file_id": "edbe3c07-00bb-49dd-a4bf-d6dac029d7bb",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/edbe3c07-00bb-49dd-a4bf-d6dac029d7bb/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/AndrewCastro.txt",
+      "sha256": "63f7ca9c04cf940c90d462ae690b2f82555ff55fbb20924cd4ccba8ece866a64",
+      "bytes": 34409,
+      "file_id": "98a1ca04-57ed-4cab-b296-a5f484c2d145",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/98a1ca04-57ed-4cab-b296-a5f484c2d145/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/AndrewLouis.txt",
+      "sha256": "10b138fbe0b9c4e79d27624ac8b460f7585ef59ea946efe28d8f01c163c3e3d6",
+      "bytes": 29275,
+      "file_id": "a174f25f-acb3-424a-a20e-625cb1e61669",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/a174f25f-acb3-424a-a20e-625cb1e61669/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/AustinMiller.txt",
+      "sha256": "b1a369c9a20974245da1a9682fa041627e1b35003b43d9dc98b491b80b25e634",
+      "bytes": 46154,
+      "file_id": "05350492-64e2-4710-a6f0-673ffe52e043",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/05350492-64e2-4710-a6f0-673ffe52e043/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/BenJurgens.txt",
+      "sha256": "00bea9de04ceb087eabe93a9258597e24ec25d55f8a5c50afe6a5a1ace731f16",
+      "bytes": 105269,
+      "file_id": "252fd831-d463-485c-9841-c0ecfdb01812",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/252fd831-d463-485c-9841-c0ecfdb01812/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/BenNewman.txt",
+      "sha256": "f01fec61fee5eea96745c4ea08c4f03f6feecc41f538d07d0607bda0004405d4",
+      "bytes": 43912,
+      "file_id": "0a2c860d-a2d7-4dbe-8d16-be9572e5cb9d",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/0a2c860d-a2d7-4dbe-8d16-be9572e5cb9d/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/BrandonStefan.txt",
+      "sha256": "56de312c4569da47815b5bf4b960bdf99f77c02ac03b678c199077d5661546d4",
+      "bytes": 258052,
+      "file_id": "530e2433-695c-4ac5-b7fa-09fd945b3aba",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/530e2433-695c-4ac5-b7fa-09fd945b3aba/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/CharlesAruther.txt",
+      "sha256": "777f3c5b5392e72ad34652dfc98074f8f5946bbaa250f79377780cb33ac22beb",
+      "bytes": 191166,
+      "file_id": "64a7ae4b-ce87-435d-b777-fe220133235f",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/64a7ae4b-ce87-435d-b777-fe220133235f/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/ChristianKalb.txt",
+      "sha256": "ad3e1d9ce347a72fc599d484d052e7d1e375e66b37f2819c4ff12f541228706c",
+      "bytes": 21831,
+      "file_id": "2eb37c22-c405-45da-bc29-f4b52541f9af",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/2eb37c22-c405-45da-bc29-f4b52541f9af/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/ChristJackson.txt",
+      "sha256": "1ad6ab7a9173616e7817e3538206fa9220768deec6931df2e1f4177b3b100a14",
+      "bytes": 21782,
+      "file_id": "bba10ddf-7abb-4f30-8de3-d4d8171c6b9c",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/bba10ddf-7abb-4f30-8de3-d4d8171c6b9c/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/DanielAllyn.txt",
+      "sha256": "982f8588a5b46e3def0f74c5e557e8f35d36f3b02b9edd0ab2951e1545b44629",
+      "bytes": 157918,
+      "file_id": "d4a40d82-e2d4-4069-bea3-f50592158b78",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/d4a40d82-e2d4-4069-bea3-f50592158b78/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/DarrenMichael.txt",
+      "sha256": "f0b814b87d414251d1637b50c62b6c3ae3f9310963c2c62ea79df845b1cb422a",
+      "bytes": 37684,
+      "file_id": "8b74a270-3521-4166-ba13-9c9b40631e56",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/8b74a270-3521-4166-ba13-9c9b40631e56/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/DaveChris.txt",
+      "sha256": "3c6a1bcd8fc300fe97941e726bd09d7560284719d227ace2f0b743737126f44f",
+      "bytes": 56410,
+      "file_id": "8391c02e-6b69-4f0d-861b-5abf1f6306be",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/8391c02e-6b69-4f0d-861b-5abf1f6306be/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/David Donald.txt",
+      "sha256": "ec7c74338ffec8e705f44248c82c784e0adbce833de5773a5efa31ac4c3d2653",
+      "bytes": 146752,
+      "file_id": "4b16df4c-3d28-4dee-9af4-9dbf0f7bbc27",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/4b16df4c-3d28-4dee-9af4-9dbf0f7bbc27/file_downloaded",
+      "reader_encoding_candidate": "cp1252"
+    },
+    {
+      "path": "files/DavidJackson.txt",
+      "sha256": "0978ef97a8316e7834efa160caecdbadb4a1202fd989f992e44bb7e185143fb1",
+      "bytes": 38415,
+      "file_id": "10a2bf03-40b1-4d6f-b041-4d6c3ca6fa23",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/10a2bf03-40b1-4d6f-b041-4d6c3ca6fa23/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/DavidJohnsonDrSyria.txt",
+      "sha256": "62c154ed7d9390d8cdfa08311ce27b7061108d4370d1dd9c7e3849a47ce23ec6",
+      "bytes": 12849,
+      "file_id": "75535bb6-4dcf-4154-bfde-0506947d09a6",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/75535bb6-4dcf-4154-bfde-0506947d09a6/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/DavidJohnsonDrYemen.txt",
+      "sha256": "70825f7d896bd70cc75651460a074d2bcd7ba73e0ca0f3d74943960a8d35ba65",
+      "bytes": 145789,
+      "file_id": "9e41f30c-c5a9-4849-81fb-346f9b034dc1",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/9e41f30c-c5a9-4849-81fb-346f9b034dc1/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/DavidJohnsonEng01.txt",
+      "sha256": "2e9531caae3eccbb3e89a4a5d7b40f83db8dee7d334f7397f393eb5fe068b238",
+      "bytes": 23713,
+      "file_id": "37cca741-1fac-41de-8f8a-b638bd46a9a4",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/37cca741-1fac-41de-8f8a-b638bd46a9a4/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/DavidOverton.txt",
+      "sha256": "866c78346af1bb1c7c1b36ba54342a5bb8815cc2f0f3668fb3d485d4717f5637",
+      "bytes": 43140,
+      "file_id": "a76d164d-f5b9-4f15-bd98-65518f6d9b4c",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/a76d164d-f5b9-4f15-bd98-65518f6d9b4c/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/DonaldModreno.txt",
+      "sha256": "2aa6c0e1d4451b7a249545f0403b2e9c95c860992909c2bdb48e57b4fdf568f9",
+      "bytes": 62025,
+      "file_id": "9df09c68-0fff-467e-ba9e-8d94263d2abe",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/9df09c68-0fff-467e-ba9e-8d94263d2abe/file_downloaded",
+      "reader_encoding_candidate": "cp1252"
+    },
+    {
+      "path": "files/EricGraham.txt",
+      "sha256": "2c2e0144323c38af0b22995bbeebc9d45b6eb9a2b5cbcaa6fd9e13aa531ae4a7",
+      "bytes": 11306,
+      "file_id": "2471d522-0fc2-4c4c-99f2-db7b82defd04",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/2471d522-0fc2-4c4c-99f2-db7b82defd04/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/EricHill1.txt",
+      "sha256": "de8bb29eff1050dcf2672d3985d0267341238485169c8371c479cf0ae0f16f42",
+      "bytes": 92654,
+      "file_id": "877a9b4e-8460-4c4a-bb74-b2196aa78c83",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/877a9b4e-8460-4c4a-bb74-b2196aa78c83/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/EricHill2.txt",
+      "sha256": "6d7fb580bbd5b0c45e7ea60f754be63e6b475d09c89c98dac6004d5ef37ed082",
+      "bytes": 88190,
+      "file_id": "7ba78e4e-d428-4ee7-b605-ec2f3c24d44a",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/7ba78e4e-d428-4ee7-b605-ec2f3c24d44a/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/EricHill_3.txt",
+      "sha256": "a3a61781e08d6fa7ec5b28d644c0648f666e67ef920702681d61c7dc4e78db88",
+      "bytes": 61669,
+      "file_id": "b396d498-175a-4ea2-8859-11dec0d613b7",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/b396d498-175a-4ea2-8859-11dec0d613b7/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/FrankGrass.txt",
+      "sha256": "24d6990a1ae8216fe0b5f82257448a01db3273d61b7a3dc86c1454eaa58c440e",
+      "bytes": 78897,
+      "file_id": "d6ae761f-4469-4ac1-a68b-d4e10471e075",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/d6ae761f-4469-4ac1-a68b-d4e10471e075/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/FrankWilliams.txt",
+      "sha256": "5ef21a862b376dad0b12204002280226b55602013e4071f456cc02e9f87ce9bc",
+      "bytes": 7081,
+      "file_id": "d2b24b86-b27a-4b32-8394-12e474ef88d7",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/d2b24b86-b27a-4b32-8394-12e474ef88d7/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/GarthDavis.txt",
+      "sha256": "23fd0ff99fbc7e0bc02bf59113073e17e07aa86c1d9a2e28d6cbd296ae8dfe8e",
+      "bytes": 23561,
+      "file_id": "4a5a559b-a119-4bbd-8695-399dda54f473",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/4a5a559b-a119-4bbd-8695-399dda54f473/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/GiovanniFrancisco.txt",
+      "sha256": "13bf722380d5981f4607879620136b1012aec8a2d96fc9f6304dc285150a7bee",
+      "bytes": 86194,
+      "file_id": "4b8e896b-8c96-4d96-abac-4dac681c36ce",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/4b8e896b-8c96-4d96-abac-4dac681c36ce/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/GlenGoddard.txt",
+      "sha256": "ba36f57f6aeac29c5b45296579868457ecdaa937c4ae508d7e46e987af6d63f2",
+      "bytes": 77791,
+      "file_id": "1c3c3bc2-ed94-461a-84a5-b94bd8ce0fa2",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/1c3c3bc2-ed94-461a-84a5-b94bd8ce0fa2/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/JacksonSteve.txt",
+      "sha256": "e9b3ee45c38f3d62ea2995a53fe52d94fe2beb2027ac5528741eaedb4353b30b",
+      "bytes": 15645,
+      "file_id": "c3322400-c982-43aa-8660-ae7bf94e5b62",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/c3322400-c982-43aa-8660-ae7bf94e5b62/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/JamesDickinson.txt",
+      "sha256": "85403872fc7e9b869bda3f0e7ba791c0b71227e7ecb145129293a1cea31a18b0",
+      "bytes": 149016,
+      "file_id": "2b49f81a-bdb4-4590-aed6-ac25e32bfa70",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/2b49f81a-bdb4-4590-aed6-ac25e32bfa70/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/JamesGregory.txt",
+      "sha256": "e219b979288577942c863fe9fe3dfd8006b9912d37bd1ea3688d92e9ee37e521",
+      "bytes": 97610,
+      "file_id": "af551f37-da18-4171-bf9e-4cf8491a9a86",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/af551f37-da18-4171-bf9e-4cf8491a9a86/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/JamesWelch.txt",
+      "sha256": "387f519db9a5a204ce82ea3e350451bef24474fbc23a481ce2b5505916a6a24c",
+      "bytes": 66506,
+      "file_id": "f6f14bb6-231f-4220-afff-a9ee5ea6446c",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/f6f14bb6-231f-4220-afff-a9ee5ea6446c/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/JasonRichard.txt",
+      "sha256": "aee48478b95660bc5ea149316d8552e8602d761e838c0500597b6b7fdd9668f0",
+      "bytes": 39950,
+      "file_id": "9786bfdf-a618-4e0b-a9d3-a05a9e6076fd",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/9786bfdf-a618-4e0b-a9d3-a05a9e6076fd/file_downloaded",
+      "reader_encoding_candidate": "cp1252"
+    },
+    {
+      "path": "files/JeremyKlaus.txt",
+      "sha256": "582b876e121e964fe69841588ed8e988eaf9ef66ca1cefb780b750aabc7dc4c0",
+      "bytes": 40058,
+      "file_id": "8c4d42d2-713a-4611-ba16-b288f4a1a0f2",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/8c4d42d2-713a-4611-ba16-b288f4a1a0f2/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/JoelSteve.txt",
+      "sha256": "9257f675f88fd09763ff85614c6487e6c7ba0a0307dedc0c0e057d315ec4ea92",
+      "bytes": 24917,
+      "file_id": "cb624f43-910c-451b-b4c6-4cb40bb8b3a4",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/cb624f43-910c-451b-b4c6-4cb40bb8b3a4/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/JohnErwin.txt",
+      "sha256": "1cb77f209d758d0e1d431c623a55fb3680537c4a6c6ef0cadf5f7c95b2a2cafc",
+      "bytes": 93838,
+      "file_id": "eace83b8-eaa6-404c-b430-8c749bbc9fae",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/eace83b8-eaa6-404c-b430-8c749bbc9fae/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/JohnEvans_2.txt",
+      "sha256": "9b85e9074757901940be40bcbb7c475835f513c5644ddbee39e9f16cfbe5f31e",
+      "bytes": 165911,
+      "file_id": "4ca3ef1c-661c-42d6-8d8c-6656f2d248cd",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/4ca3ef1c-661c-42d6-8d8c-6656f2d248cd/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/JohnEvans.txt",
+      "sha256": "19148c3ad68911a2d88f947253aeb72521e8164aa98176901d9bf04f0c92be1e",
+      "bytes": 193563,
+      "file_id": "30b955b5-0333-41a4-9000-1acc0ec0ef75",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/30b955b5-0333-41a4-9000-1acc0ec0ef75/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/JohnGiovanni.txt",
+      "sha256": "8d72dc43620353c37fa024e41de0084b8328f54000749144b760b7000d117562",
+      "bytes": 182244,
+      "file_id": "a0e8a7a1-ec90-4310-8d2c-37d608ec020e",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/a0e8a7a1-ec90-4310-8d2c-37d608ec020e/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/JohnMiller_1.txt",
+      "sha256": "6aa99699f50caace7475bdffaf00ab393970e55049a3e696cc40483207aa37c3",
+      "bytes": 64742,
+      "file_id": "1ea1af0a-8245-446f-999c-61b4b1825840",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/1ea1af0a-8245-446f-999c-61b4b1825840/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/JohnMiller_2.txt",
+      "sha256": "0d94d0ed04c9b7445cadd4a1e8b0396222d0bb87f6fe2ae97d5550029d327a91",
+      "bytes": 108780,
+      "file_id": "592f61e3-9866-4c87-a1b8-eb61e1248150",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/592f61e3-9866-4c87-a1b8-eb61e1248150/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/JohnsonCampbell.txt",
+      "sha256": "b4f99a21552ef38cc3889e6997e0d52b51b0332a16bb7fac8bc71d353ffd4d65",
+      "bytes": 45674,
+      "file_id": "da56bd65-32a1-4042-b71e-c40cfa71ce9a",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/da56bd65-32a1-4042-b71e-c40cfa71ce9a/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/LeonardoSouze.txt",
+      "sha256": "ae392f1b7dd59bd21f69088a0870c2a8bd0a7a6048512030ddcd99ff1e8acb05",
+      "bytes": 180632,
+      "file_id": "82069883-86f0-4e51-bc45-353e6e4413e8",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/82069883-86f0-4e51-bc45-353e6e4413e8/file_downloaded",
+      "reader_encoding_candidate": "cp1252"
+    },
+    {
+      "path": "files/LouisAndrewSgt.txt",
+      "sha256": "ab3ed6ef119b053861540e0650cfdeafaa818d908c124faf1cd98ac9bbcba0ee",
+      "bytes": 56835,
+      "file_id": "f99ee410-c8d3-43f2-99b6-5eff5f907a33",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/f99ee410-c8d3-43f2-99b6-5eff5f907a33/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/MarkDonald.txt",
+      "sha256": "4dc1590a839efd452322bea580637a2cf63fa30842abc49756f904a67595f794",
+      "bytes": 116223,
+      "file_id": "2d9d0aca-2686-4d2e-a51e-9498c693bf01",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/2d9d0aca-2686-4d2e-a51e-9498c693bf01/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/MarvinJordan.txt",
+      "sha256": "b3eaec262fd403f68a69c96df082d2420c8f8ba14d5b4f64b230fda25c096e18",
+      "bytes": 5883,
+      "file_id": "76aa8256-4128-4ccb-9d5f-b54ec517ea81",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/76aa8256-4128-4ccb-9d5f-b54ec517ea81/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/MatinPavel.txt",
+      "sha256": "d20d8ec51d9d3bff1a7985d40759f047cf5ba01ae5aa01322f58d5e88defd063",
+      "bytes": 77482,
+      "file_id": "1bb92fe9-511b-4a85-8053-3a792c9aa6ab",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/1bb92fe9-511b-4a85-8053-3a792c9aa6ab/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/MikeSweney.txt",
+      "sha256": "9ed7bc9fe4448c427344e8a013edb44c6daca7fa5bd2b2e24e8f1b2cf6fc7e6c",
+      "bytes": 31493,
+      "file_id": "5144753d-da6e-40c2-87ea-ba15ffdc4f01",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/5144753d-da6e-40c2-87ea-ba15ffdc4f01/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/MikeWilliams.txt",
+      "sha256": "e279f8515fd35947713726f1d942496af44ec3cac20b1ea3c74285641431f11a",
+      "bytes": 57810,
+      "file_id": "d32646cd-2e68-44c9-bbbd-99287f42d8fb",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/d32646cd-2e68-44c9-bbbd-99287f42d8fb/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/NewtonHaro.txt",
+      "sha256": "bd89a5635d4019dd6ffd35f5ff2b2b314dfa24612fba2dbdba4de7ed0ac1f3df",
+      "bytes": 2922,
+      "file_id": "854ee5d2-85cb-4943-93d0-4bc1f1dff5cb",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/854ee5d2-85cb-4943-93d0-4bc1f1dff5cb/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/OliverAntero.txt",
+      "sha256": "d11675959d13201ab1aea987a775ef36b19f213f7503f2decf21c1de9727e39e",
+      "bytes": 19296,
+      "file_id": "349e4468-21f0-4420-aebc-7ccbcd3bd1c2",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/349e4468-21f0-4420-aebc-7ccbcd3bd1c2/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/PabloJuanMoro.txt",
+      "sha256": "18eba58264ba6d45d84087a68614aa765663e0627922b16ca52fe38ccccfabca",
+      "bytes": 7287,
+      "file_id": "e6ff9655-0c56-4789-8615-2e0ec25f5873",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/e6ff9655-0c56-4789-8615-2e0ec25f5873/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/PabloMascot.txt",
+      "sha256": "0d332862ac435957b441c853e1f4f60960c662c88e729b6d2a3a426ed315ff3f",
+      "bytes": 14441,
+      "file_id": "7644e00e-24a9-4ef0-818b-bb8eedc9296b",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/7644e00e-24a9-4ef0-818b-bb8eedc9296b/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/PaulLaCamera_1.txt",
+      "sha256": "abc11f451ed8b93e2aac3d02796dd39152766a1d4134cf5169206bbe50795478",
+      "bytes": 50998,
+      "file_id": "de291f73-dae4-4bcf-be8c-cf405262ddf1",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/de291f73-dae4-4bcf-be8c-cf405262ddf1/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/PaulLacamera_2.txt",
+      "sha256": "68ec22ec0eeb74a50dbbfd7bb321296fa4e0689b255a268515aad2502e056944",
+      "bytes": 6549,
+      "file_id": "8e23c771-a73a-4fc0-8df2-852a5237b3fd",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/8e23c771-a73a-4fc0-8df2-852a5237b3fd/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/PaulLaCamera_3.txt",
+      "sha256": "886e234a736bd929d8dc6a8522ebfab2a74a214552ba30591df03f26a9c7a89b",
+      "bytes": 75273,
+      "file_id": "132adec5-a7b7-482a-9272-eb074830042d",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/132adec5-a7b7-482a-9272-eb074830042d/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/PaulLaCamera_4.txt",
+      "sha256": "407c5876a6c2b68e3e0b36603dd5977237f0f5a1c00b44a4e0d80e7e87c1dec6",
+      "bytes": 6964,
+      "file_id": "47e2fc58-e3de-46a0-b480-3f5a14e42dec",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/47e2fc58-e3de-46a0-b480-3f5a14e42dec/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/PaulLaCamera_5.txt",
+      "sha256": "1a1a2e298420d6c195b46143d3c524282ca8407b0b5e2e8ccd077c4d77190f73",
+      "bytes": 66765,
+      "file_id": "fe673efc-cd59-46f9-a7b9-7d713fd13f5e",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/fe673efc-cd59-46f9-a7b9-7d713fd13f5e/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/PaulLaCamera_6.txt",
+      "sha256": "b6305ecbb96b3c3358132855c3f38e0fff0eaf52776707d97f8e544b1224ddd2",
+      "bytes": 26554,
+      "file_id": "655e41a7-69d7-4dbd-8845-2706724551be",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/655e41a7-69d7-4dbd-8845-2706724551be/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/PaulLacamera_7.txt",
+      "sha256": "3a8ea680759e8607154dfadad9863e89954c9dc8d33f2c15de7e248028f5d777",
+      "bytes": 52802,
+      "file_id": "d81fcc93-6f86-4995-abb9-6595e0061501",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/d81fcc93-6f86-4995-abb9-6595e0061501/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/PaulMcCartney.txt",
+      "sha256": "c4c7d180f2b24b561c664fe5127fbe26ab5511e5eaff6bc48f948851b61996dc",
+      "bytes": 105141,
+      "file_id": "99555ddb-32d9-4274-9bda-4583d2fbc9f8",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/99555ddb-32d9-4274-9bda-4583d2fbc9f8/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/PillipGary.txt",
+      "sha256": "d409f27245a5903e10c514ccd168883d67aa090347d5c684028e803680529141",
+      "bytes": 92081,
+      "file_id": "2a75d009-3a15-4955-92ce-ab82602495b0",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/2a75d009-3a15-4955-92ce-ab82602495b0/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/RichardDemarstro.txt",
+      "sha256": "0bcdf0e420033d8037a8812376e6d79785a0ad347a5a6ab4fbaee0bcf360b4f8",
+      "bytes": 127754,
+      "file_id": "d8e6080a-a482-4394-aa51-b451ef4ee3ba",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/d8e6080a-a482-4394-aa51-b451ef4ee3ba/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/RichardGreen.txt",
+      "sha256": "b3f139463092aba60f6a529196e1bc9c272f43abec341510b87e495b9d3ed845",
+      "bytes": 94251,
+      "file_id": "15de0dd5-5680-4283-85c2-ef413e8f55d7",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/15de0dd5-5680-4283-85c2-ef413e8f55d7/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/RolandDemiri.txt",
+      "sha256": "9cc91e44076601155ac41fb900ca711acb79a2ef1354ad0cd911389eb025711d",
+      "bytes": 94460,
+      "file_id": "66388d7e-5b9c-4be8-a41f-f284bb253bd2",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/66388d7e-5b9c-4be8-a41f-f284bb253bd2/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/SamuelOliver.txt",
+      "sha256": "d6120d5771168dd55a3f00b96fb5cf2f4f43c0ede859b151d001b41e4f73582f",
+      "bytes": 10417,
+      "file_id": "4f36308f-683e-4e9a-a4e9-b54225b34867",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/4f36308f-683e-4e9a-a4e9-b54225b34867/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/SavasCristopher.txt",
+      "sha256": "275acbd901872a6c9c50116cdc556bf49a7969e16d2fa24184b7d1c0c3bb70ce",
+      "bytes": 38002,
+      "file_id": "90d612bc-589e-4069-933f-702ea7b6634d",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/90d612bc-589e-4069-933f-702ea7b6634d/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/ScottJames.txt",
+      "sha256": "bba64b800315223d29f6080c29257a79e9669bf06ec84709753d84f932cb852b",
+      "bytes": 48905,
+      "file_id": "3cb70bc0-3e3e-4a22-994c-606528614bd7",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/3cb70bc0-3e3e-4a22-994c-606528614bd7/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/SimonPhilip.txt",
+      "sha256": "6cc252b9be8542750c9f238fc389971ba23f979ab0a1edc34e8b72ea4e340a37",
+      "bytes": 60917,
+      "file_id": "ee1fc678-6169-4749-b1d2-b44285a7ab44",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/ee1fc678-6169-4749-b1d2-b44285a7ab44/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/StanleyWhite.txt",
+      "sha256": "a67675ef3a249bbc361975349e7fd8910285b96d058d3424f5e61ef7983caf0b",
+      "bytes": 135956,
+      "file_id": "a53d7e41-66f9-449d-a7c3-309587e47a23",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/a53d7e41-66f9-449d-a7c3-309587e47a23/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/StephenJonas.txt",
+      "sha256": "43680c96d2577bd54417210ee051b0faaa646c78806a4d5f79ce71863e4823bd",
+      "bytes": 6059,
+      "file_id": "47c8e0e4-bf18-4245-a6f0-59a45760aed9",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/47c8e0e4-bf18-4245-a6f0-59a45760aed9/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/StevenJacksons.txt",
+      "sha256": "eb38cb999b07d86dac7e8f9ffcc8d9d3bd45852bfbbb4b5b44b9833ba6483e33",
+      "bytes": 30345,
+      "file_id": "867b56e7-868f-4d62-acf4-332c350df3a8",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/867b56e7-868f-4d62-acf4-332c350df3a8/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/ThomasHagen.txt",
+      "sha256": "d6b938233d5eb92ce5bf1883fa3e95b98556ac4d7275762ecfb3941a13b56500",
+      "bytes": 19917,
+      "file_id": "b7e01ebe-9e06-4352-8504-a0c61511fcfb",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/b7e01ebe-9e06-4352-8504-a0c61511fcfb/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/ToddLazarovski.txt",
+      "sha256": "6a582677940bab5cb96ac340d13bb920842fdeeb50dca3a2590a510743fba7e5",
+      "bytes": 2172,
+      "file_id": "ffb6481b-d7e9-4b6d-b406-a9596060ad33",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/ffb6481b-d7e9-4b6d-b406-a9596060ad33/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/ToddMichael.txt",
+      "sha256": "6a582677940bab5cb96ac340d13bb920842fdeeb50dca3a2590a510743fba7e5",
+      "bytes": 2172,
+      "file_id": "bfa7d7e5-7469-493b-a9e9-429588256ad1",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/bfa7d7e5-7469-493b-a9e9-429588256ad1/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/TravisOwen.txt",
+      "sha256": "ca117fe66ceb2f3e4cf0f819ad17a134de0b663ed9b628570bdfdfdbd972d726",
+      "bytes": 19944,
+      "file_id": "cd208c55-dcd0-4a3c-bce2-eccc0a4819b0",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/cd208c55-dcd0-4a3c-bce2-eccc0a4819b0/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/WalterPiatt.txt",
+      "sha256": "90fec199809c4da0275405887b20a7df6c215032cd9f6c6882401410b58e50b2",
+      "bytes": 35398,
+      "file_id": "4d6b3aaf-1197-422c-98ed-540fc73ebc1a",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/4d6b3aaf-1197-422c-98ed-540fc73ebc1a/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/WilliamAnderson.txt",
+      "sha256": "34714f7d7140124487e7ad202a7db831f0b54f4a5c6411f7c7cf7d9ef81dc383",
+      "bytes": 50701,
+      "file_id": "e7b2b492-784a-4168-b997-e2f8a3f5786f",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/e7b2b492-784a-4168-b997-e2f8a3f5786f/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/WilliamGarrett.txt",
+      "sha256": "1cff18c4d1a6cc2e82f29f534706439218c83435bd3150494ee5dcd55bfb72fb",
+      "bytes": 82872,
+      "file_id": "efbe3e31-c4d9-4d08-b4bb-f9cb1fd464f5",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/efbe3e31-c4d9-4d08-b4bb-f9cb1fd464f5/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    },
+    {
+      "path": "files/WilliamSmith.txt",
+      "sha256": "9df99fb810c7b0661b203439240b511f7e87eb8fcf04746ffc0dcea2c236a645",
+      "bytes": 219946,
+      "file_id": "703fd08f-67a5-47c7-8e16-caefa48349a1",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/703fd08f-67a5-47c7-8e16-caefa48349a1/file_downloaded",
+      "reader_encoding_candidate": "cp1252"
+    },
+    {
+      "path": "files/WilliamThomas.txt",
+      "sha256": "2822fa586ad2194ea66c944f8e1f708af86473b04db2adc439dee225f66729a6",
+      "bytes": 23852,
+      "file_id": "f04cf6e0-bed1-4f28-a86e-1e424a333124",
+      "source_url": "https://data.mendeley.com/public-files/datasets/kmhvb4x5d8/files/f04cf6e0-bed1-4f28-a86e-1e424a333124/file_downloaded",
+      "reader_encoding_candidate": "utf-8-sig"
+    }
+  ],
+  "transformations": [],
+  "text_logged": false
+}

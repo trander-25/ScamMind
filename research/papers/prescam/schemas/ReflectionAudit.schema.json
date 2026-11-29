@@ -1,0 +1,113 @@
+{
+  "$defs": {
+    "VerificationIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Code",
+          "type": "string"
+        },
+        "round_position": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Round Position"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "VerificationIssue",
+      "type": "object"
+    },
+    "VerificationReport": {
+      "additionalProperties": false,
+      "properties": {
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/VerificationIssue"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "semantic_correctness": {
+          "const": "not_verified",
+          "default": "not_verified",
+          "title": "Semantic Correctness",
+          "type": "string"
+        }
+      },
+      "required": [
+        "valid",
+        "issues"
+      ],
+      "title": "VerificationReport",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "before_sha256": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Before Sha256",
+      "type": "string"
+    },
+    "after_sha256": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "After Sha256",
+      "type": "string"
+    },
+    "changed_fields": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Changed Fields",
+      "type": "array"
+    },
+    "before_validation": {
+      "$ref": "#/$defs/VerificationReport"
+    },
+    "after_validation": {
+      "$ref": "#/$defs/VerificationReport"
+    },
+    "selection": {
+      "enum": [
+        "reviewed",
+        "original_retained",
+        "rejected"
+      ],
+      "title": "Selection",
+      "type": "string"
+    },
+    "improvement": {
+      "const": "not_established",
+      "default": "not_established",
+      "title": "Improvement",
+      "type": "string"
+    }
+  },
+  "required": [
+    "before_sha256",
+    "after_sha256",
+    "changed_fields",
+    "before_validation",
+    "after_validation",
+    "selection"
+  ],
+  "title": "ReflectionAudit",
+  "type": "object"
+}

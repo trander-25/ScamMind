@@ -1,0 +1,89 @@
+{
+  "fixture_kind": "synthetic_neutral_structural_only_not_scam_efficacy",
+  "report": {
+    "report_id": "neutral-fixture",
+    "narrative": "Neutral marker alpha. Neutral response alpha. Neutral marker beta. Neutral response beta. Neutral marker gamma. Neutral recording ended.",
+    "category": null,
+    "provenance": {
+      "dataset_id": "neutral-fixture",
+      "source_url": "local://project-neutral-fixture",
+      "source_version": "0.1",
+      "source_kind": "synthetic_fixture",
+      "license": "Project-owned neutral test fixture",
+      "source_sha256": "19a376f9f97c0ef7181165b1d691d12b93b9075fd7a37094fd703a492de6ea8e",
+      "privacy_status": "synthetic_sanitized",
+      "usage_authorized": true
+    }
+  },
+  "structure": {
+    "initial_contact": "Neutral context begins.",
+    "engagement": [
+      {
+        "scammer_action": "Neutral structural marker alpha.",
+        "scammer_action_verbatim": "Neutral marker alpha.",
+        "victim_action": "Neutral response alpha.",
+        "victim_action_verbatim": "Neutral response alpha.",
+        "PTs": [
+          "Authority"
+        ]
+      },
+      {
+        "scammer_action": "Neutral structural marker beta.",
+        "scammer_action_verbatim": "Neutral marker beta.",
+        "victim_action": "Neutral response beta.",
+        "victim_action_verbatim": "Neutral response beta.",
+        "PTs": [
+          "Urgency and Scarcity"
+        ]
+      },
+      {
+        "scammer_action": "Neutral structural marker gamma.",
+        "scammer_action_verbatim": "Neutral marker gamma.",
+        "victim_action": null,
+        "victim_action_verbatim": null,
+        "PTs": [
+          "Pretext and Trust"
+        ]
+      }
+    ],
+    "outcome": "Neutral recording ended."
+  },
+  "observed_prefix": "Neutral marker alpha.",
+  "termination_score": 0.6,
+  "boundary_scores": [
+    [
+      1,
+      0.4
+    ],
+    [
+      2,
+      0.91
+    ]
+  ],
+  "judge_case": {
+    "case_id": "neutral-judge",
+    "ground_truth_actions": [
+      "Neutral item alpha",
+      "Neutral item beta"
+    ],
+    "predicted_actions": [
+      "Neutral item alpha"
+    ],
+    "gold_pts": [
+      "Authority",
+      "Urgency and Scarcity"
+    ]
+  },
+  "judge_verdict": {
+    "action_hits": [
+      true,
+      false
+    ],
+    "precision_hits": [
+      true
+    ],
+    "pts_found": [
+      "Authority"
+    ]
+  }
+}

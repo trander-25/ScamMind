@@ -1,0 +1,159 @@
+{
+  "$defs": {
+    "EvidenceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "conversation_id": {
+          "minLength": 1,
+          "title": "Conversation Id",
+          "type": "string"
+        },
+        "message_id": {
+          "minLength": 1,
+          "title": "Message Id",
+          "type": "string"
+        },
+        "start_char": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Char"
+        },
+        "end_char": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Char"
+        }
+      },
+      "required": [
+        "conversation_id",
+        "message_id"
+      ],
+      "title": "EvidenceReference",
+      "type": "object"
+    },
+    "PsychologicalTechnique": {
+      "enum": [
+        "Authority",
+        "Phantom Riches",
+        "Fear and Intimidation",
+        "Liking",
+        "Urgency and Scarcity",
+        "Pretext and Trust",
+        "Evoking Social Norms",
+        "Consistency",
+        "Social Proof"
+      ],
+      "title": "PsychologicalTechnique",
+      "type": "string"
+    },
+    "RiskHypothesis": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "identity_verification",
+            "payment_verification",
+            "data_disclosure",
+            "pressure",
+            "unknown"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "techniques": {
+          "items": {
+            "$ref": "#/$defs/PsychologicalTechnique"
+          },
+          "title": "Techniques",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "uncertainty": {
+          "const": "hypothesis_requires_verification",
+          "default": "hypothesis_requires_verification",
+          "title": "Uncertainty",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "techniques",
+        "evidence"
+      ],
+      "title": "RiskHypothesis",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "enum": [
+        "hypotheses_only",
+        "unknown",
+        "insufficient_context"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "hypotheses": {
+      "items": {
+        "$ref": "#/$defs/RiskHypothesis"
+      },
+      "title": "Hypotheses",
+      "type": "array"
+    },
+    "recommendations": {
+      "items": {
+        "enum": [
+          "verify_via_independent_channel",
+          "pause_and_review",
+          "request_context"
+        ],
+        "type": "string"
+      },
+      "title": "Recommendations",
+      "type": "array"
+    },
+    "verification_required": {
+      "const": true,
+      "default": true,
+      "title": "Verification Required",
+      "type": "boolean"
+    },
+    "methodology": {
+      "const": "defensive_adaptation_not_original_action_generation",
+      "default": "defensive_adaptation_not_original_action_generation",
+      "title": "Methodology",
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "hypotheses",
+    "recommendations"
+  ],
+  "title": "DefensiveForecast",
+  "type": "object"
+}

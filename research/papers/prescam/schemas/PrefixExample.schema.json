@@ -1,0 +1,44 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "scam_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Scam Id",
+      "type": "string"
+    },
+    "round_index": {
+      "minimum": 1,
+      "title": "Round Index",
+      "type": "integer"
+    },
+    "total_rounds": {
+      "minimum": 2,
+      "title": "Total Rounds",
+      "type": "integer"
+    },
+    "label_binary": {
+      "enum": [
+        0,
+        1
+      ],
+      "title": "Label Binary",
+      "type": "integer"
+    },
+    "text": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "scam_id",
+    "round_index",
+    "total_rounds",
+    "label_binary",
+    "text"
+  ],
+  "title": "PrefixExample",
+  "type": "object"
+}

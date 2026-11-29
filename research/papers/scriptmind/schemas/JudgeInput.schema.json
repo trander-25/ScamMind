@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sample_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Sample Id",
+      "type": "string"
+    },
+    "field": {
+      "enum": [
+        "next_utterance",
+        "rationale"
+      ],
+      "title": "Field",
+      "type": "string"
+    },
+    "reference": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Reference",
+      "type": "string"
+    },
+    "candidate": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Candidate",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sample_id",
+    "field",
+    "reference",
+    "candidate"
+  ],
+  "title": "JudgeInput",
+  "type": "object"
+}

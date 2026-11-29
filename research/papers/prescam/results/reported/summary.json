@@ -1,0 +1,46 @@
+{
+  "result_status": "PAPER_REPORTED",
+  "locally_reproduced": false,
+  "source_version": "arxiv:2605.12243v1",
+  "construction": {
+    "raw": 177989,
+    "candidate": 25402,
+    "at_least_two_rounds": 13007,
+    "final_reported": 11573,
+    "categories": 20,
+    "source": "Section4 pp.4-5;AppendixB pp.14-15"
+  },
+  "stats": {
+    "employment_percent": 31.6,
+    "phishing_percent": 12.3,
+    "engagement_min": 3,
+    "engagement_max": 15,
+    "engagement_mean": 3.87,
+    "narrative_mean_words": 274.7,
+    "narrative_median_words": 208,
+    "narrative_max_words": 10266,
+    "source": "AppendixB pp.14-15"
+  },
+  "boundary": {
+    "accuracy": 0.884,
+    "f1": 0.934,
+    "roc_auc": 0.881,
+    "epoch": 10,
+    "source": "H.2 p.22",
+    "note": "Overall reported metrics are not all threshold=.9 values; Table9 selected threshold F1=.894."
+  },
+  "figures": {
+    "1": "Raw narrative to three-stage structure;not a live transcript",
+    "2": "Grounded action plus nonempty PT requirement",
+    "3": "Category-level action/PT hit rates;not digitized numeric benchmark",
+    "4": "Engagement length distribution",
+    "5": "Category-average rounds and PT frequency heatmap",
+    "6": "Blind paired human rating UI"
+  },
+  "judge": {
+    "cases": 100,
+    "actions": 199,
+    "per_case_AHit_mean_absolute_difference": 0.081,
+    "source": "D.5 p.17"
+  }
+}

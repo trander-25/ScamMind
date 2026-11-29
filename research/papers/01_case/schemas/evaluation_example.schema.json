@@ -1,0 +1,124 @@
+{
+  "$defs": {
+    "Conversation": {
+      "additionalProperties": false,
+      "properties": {
+        "conversation_id": {
+          "minLength": 1,
+          "title": "Conversation Id",
+          "type": "string"
+        },
+        "messages": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ConversationMessage"
+          },
+          "title": "Messages",
+          "type": "array"
+        }
+      },
+      "required": [
+        "conversation_id"
+      ],
+      "title": "Conversation",
+      "type": "object"
+    },
+    "ConversationMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "message_id": {
+          "minLength": 1,
+          "title": "Message Id",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "system",
+            "user",
+            "assistant"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "content": {
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created At"
+        }
+      },
+      "required": [
+        "message_id",
+        "role",
+        "content"
+      ],
+      "title": "ConversationMessage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "example_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Example Id",
+      "type": "string"
+    },
+    "data_origin": {
+      "enum": [
+        "synthetic_fixture",
+        "human_annotated"
+      ],
+      "title": "Data Origin",
+      "type": "string"
+    },
+    "annotation_reference": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Annotation Reference"
+    },
+    "conversation": {
+      "$ref": "#/$defs/Conversation"
+    },
+    "expected_is_user_scammed": {
+      "title": "Expected Is User Scammed",
+      "type": "boolean"
+    },
+    "expected_possible_scam_mo": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Expected Possible Scam Mo",
+      "type": "string"
+    }
+  },
+  "required": [
+    "example_id",
+    "data_origin",
+    "conversation",
+    "expected_is_user_scammed",
+    "expected_possible_scam_mo"
+  ],
+  "title": "LabeledExample",
+  "type": "object"
+}

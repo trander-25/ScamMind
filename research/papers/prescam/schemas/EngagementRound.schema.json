@@ -1,0 +1,190 @@
+{
+  "$defs": {
+    "EvidenceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "conversation_id": {
+          "minLength": 1,
+          "title": "Conversation Id",
+          "type": "string"
+        },
+        "message_id": {
+          "minLength": 1,
+          "title": "Message Id",
+          "type": "string"
+        },
+        "start_char": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Char"
+        },
+        "end_char": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Char"
+        }
+      },
+      "required": [
+        "conversation_id",
+        "message_id"
+      ],
+      "title": "EvidenceReference",
+      "type": "object"
+    },
+    "EvidenceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/EvidenceReference"
+        },
+        "quote": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Quote",
+          "type": "string"
+        },
+        "status": {
+          "const": "observed",
+          "default": "observed",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference",
+        "quote"
+      ],
+      "title": "EvidenceSpan",
+      "type": "object"
+    },
+    "PTAction": {
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Summary",
+          "type": "string"
+        },
+        "techniques": {
+          "items": {
+            "$ref": "#/$defs/PsychologicalTechnique"
+          },
+          "title": "Techniques",
+          "type": "array"
+        },
+        "evidence": {
+          "$ref": "#/$defs/EvidenceSpan"
+        },
+        "status": {
+          "const": "inferred",
+          "default": "inferred",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary",
+        "techniques",
+        "evidence"
+      ],
+      "title": "PTAction",
+      "type": "object"
+    },
+    "PsychologicalTechnique": {
+      "enum": [
+        "Authority",
+        "Phantom Riches",
+        "Fear and Intimidation",
+        "Liking",
+        "Urgency and Scarcity",
+        "Pretext and Trust",
+        "Evoking Social Norms",
+        "Consistency",
+        "Social Proof"
+      ],
+      "title": "PsychologicalTechnique",
+      "type": "string"
+    },
+    "VictimResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Summary",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "default": "inferred",
+          "enum": [
+            "inferred",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary"
+      ],
+      "title": "VictimResponse",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "position": {
+      "minimum": 1,
+      "title": "Position",
+      "type": "integer"
+    },
+    "scammer": {
+      "$ref": "#/$defs/PTAction"
+    },
+    "victim": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VictimResponse"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "position",
+    "scammer",
+    "victim"
+  ],
+  "title": "EngagementRound",
+  "type": "object"
+}

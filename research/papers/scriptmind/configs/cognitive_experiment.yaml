@@ -1,0 +1,27 @@
+provenance: ORIGINAL_PAPER
+source: "Section 3.4; Appendix E and H, printed pp.15,26-28,36-38"
+status: DOCUMENTED_ONLY_NO_PARTICIPANT_DATA
+recruited: 98
+main_participants: 90
+preliminary_participants: 8
+main_per_group: 30
+groups: [control, single_warning, scriptmind]
+age_bands: [20-29, 30-39, 40-49, 50-59]
+assignment: age_stratified_random_assignment_after_screening
+stages: 5
+utterances: 40
+utterances_per_stage_range: [4, 12]
+likert_range: [1, 7]
+variables: [suspicion, anxiety, relevance, importance]
+single_warning_stage: 4
+scriptmind_stimuli: "Preselected accurate model predictions plus visual warning, police logo and audio tone"
+analysis: [independent_samples_t_test, one_way_anova, repeated_measures_anova, mixed_stage_group_anova]
+reported_correction: Greenhouse_Geisser_when_sphericity_violated
+reported_software: JAMOVI
+significance_level: 0.05
+bootstrap_parameters: null
+randomization_seed: null
+raw_participant_measurements: null
+irb: P01-202408-01-045
+recruitment_dates: ["2024-08-26", "2024-09-06"]
+notes: "No recruitment, recording, live monitoring or human experiment is implemented/executed here."

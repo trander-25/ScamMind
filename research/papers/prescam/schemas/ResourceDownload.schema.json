@@ -1,0 +1,42 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "resource_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Resource Id",
+      "type": "string"
+    },
+    "source_url": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Source Url",
+      "type": "string"
+    },
+    "local_path": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Local Path",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "max_bytes": {
+      "exclusiveMinimum": 0,
+      "title": "Max Bytes",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "resource_id",
+    "source_url",
+    "local_path",
+    "sha256",
+    "max_bytes"
+  ],
+  "title": "ResourceDownload",
+  "type": "object"
+}

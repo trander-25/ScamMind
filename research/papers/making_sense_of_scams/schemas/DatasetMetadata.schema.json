@@ -1,0 +1,58 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "dataset_id": {
+      "minLength": 1,
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "version": {
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    },
+    "source_url": {
+      "title": "Source Url",
+      "type": "string"
+    },
+    "license": {
+      "title": "License",
+      "type": "string"
+    },
+    "sha256_by_file": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Sha256 By File",
+      "type": "object"
+    },
+    "native_file_count": {
+      "minimum": 0,
+      "title": "Native File Count",
+      "type": "integer"
+    },
+    "transformations": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Transformations",
+      "type": "array"
+    },
+    "provenance": {
+      "title": "Provenance",
+      "type": "string"
+    }
+  },
+  "required": [
+    "dataset_id",
+    "version",
+    "source_url",
+    "license",
+    "sha256_by_file",
+    "native_file_count",
+    "provenance"
+  ],
+  "title": "DatasetMetadata",
+  "type": "object"
+}

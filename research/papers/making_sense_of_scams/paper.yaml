@@ -1,0 +1,18 @@
+paper_id: multi_level_alignment
+title: 'Making Sense of Scams: Understanding Scam Conversations Through Multi-Level Alignment'
+authors: [Zhenyu Mao, Jacky Keung, Xiangyu Li, Yicheng Sun, Kehui Chen, Jingyu Zhang, Jialong Li]
+year: 2026
+primary_source: https://arxiv.org/abs/2604.23973v1
+source_version: arxiv-v1
+submitted: '2026-04-27'
+pages: 6
+supplied_pdf_sha256: 896f7f68b9db154853060e803ed1a24b5df3925362af9135f70cc75d7ffb19bf
+supplied_pdf: 'D:/Projects/ScamMind/Papers/Making Sense of Scams Understanding Scam Conversations Through Multi-Level Alignment.pdf'
+conference: COMPSAC 2026
+conference_doi: 10.1109/COMPSAC69091.2026.00163
+conference_pages: '1207-1212'
+verified_on: '2026-11-28'
+implementation_scope: independent_offline_algorithms_and_experiment_infrastructure
+experimental_reproduction: not_run
+integration_status: not_assessed
+metadata_note: 'arXiv primary; official conference program/lab confirm COMPSAC. Crossref confirms July2026 and pages1207-1212; direct publisher endpoint access limited.'

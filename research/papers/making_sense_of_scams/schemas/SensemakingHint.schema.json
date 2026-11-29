@@ -1,0 +1,281 @@
+{
+  "$defs": {
+    "AlignmentPattern": {
+      "additionalProperties": false,
+      "properties": {
+        "pattern_id": {
+          "const": "stable_surface_declining_meaning",
+          "title": "Pattern Id",
+          "type": "string"
+        },
+        "start_round": {
+          "title": "Start Round",
+          "type": "integer"
+        },
+        "end_round": {
+          "title": "End Round",
+          "type": "integer"
+        },
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "provenance": {
+          "const": "EXTENSION",
+          "default": "EXTENSION",
+          "title": "Provenance",
+          "type": "string"
+        },
+        "limitation": {
+          "default": "Descriptive heuristic; unvalidated as a scam detector.",
+          "title": "Limitation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pattern_id",
+        "start_round",
+        "end_round",
+        "evidence_ids"
+      ],
+      "title": "AlignmentPattern",
+      "type": "object"
+    },
+    "AlignmentScore": {
+      "additionalProperties": false,
+      "properties": {
+        "round_index": {
+          "minimum": 1,
+          "title": "Round Index",
+          "type": "integer"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": -1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "undefined_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Undefined Reason"
+        }
+      },
+      "required": [
+        "round_index",
+        "evidence_ids"
+      ],
+      "title": "AlignmentScore",
+      "type": "object"
+    },
+    "WindowSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "lexical",
+            "syntactic",
+            "semantic",
+            "situation"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "start_round": {
+          "minimum": 1,
+          "title": "Start Round",
+          "type": "integer"
+        },
+        "end_round": {
+          "minimum": 1,
+          "title": "End Round",
+          "type": "integer"
+        },
+        "observed_points": {
+          "minimum": 0,
+          "title": "Observed Points",
+          "type": "integer"
+        },
+        "mean": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mean"
+        },
+        "slope": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Slope"
+        },
+        "spearman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Spearman"
+        }
+      },
+      "required": [
+        "level",
+        "start_round",
+        "end_round",
+        "observed_points",
+        "mean",
+        "slope",
+        "spearman"
+      ],
+      "title": "WindowSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "condition": {
+      "maximum": 4,
+      "minimum": 0,
+      "title": "Condition",
+      "type": "integer"
+    },
+    "displayed_levels": {
+      "default": [],
+      "items": {
+        "enum": [
+          "lexical",
+          "syntactic",
+          "semantic",
+          "situation"
+        ],
+        "type": "string"
+      },
+      "title": "Displayed Levels",
+      "type": "array"
+    },
+    "recent_scores": {
+      "additionalProperties": {
+        "items": {
+          "$ref": "#/$defs/AlignmentScore"
+        },
+        "type": "array"
+      },
+      "propertyNames": {
+        "enum": [
+          "lexical",
+          "syntactic",
+          "semantic",
+          "situation"
+        ]
+      },
+      "title": "Recent Scores",
+      "type": "object"
+    },
+    "summaries": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/WindowSummary"
+      },
+      "title": "Summaries",
+      "type": "array"
+    },
+    "patterns": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/AlignmentPattern"
+      },
+      "title": "Patterns",
+      "type": "array"
+    },
+    "keyword_matches": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Keyword Matches",
+      "type": "array"
+    },
+    "evidence_ids": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "context": {
+      "enum": [
+        "FULL",
+        "PARTIAL",
+        "NONE"
+      ],
+      "title": "Context",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "provenance": {
+      "const": "EXTENSION",
+      "default": "EXTENSION",
+      "title": "Provenance",
+      "type": "string"
+    }
+  },
+  "required": [
+    "condition",
+    "text",
+    "context",
+    "limitations"
+  ],
+  "title": "SensemakingHint",
+  "type": "object"
+}

@@ -1,0 +1,97 @@
+# API v1
+
+Hardening cập nhật theo ADR-0010. `Transaction.amount` là nullable khi chưa có thông tin.
+State thêm processing và optional intelligence.context_coverage. Assistant messages thêm source.
+GET `/v1/sessions/{id}/requests/{request_id}` yêu cầu owner token, trả running/not_found/complete,
+với cached result đã lọc theo quyền khi complete. Endpoint không gọi inference.
+HTTP 504 biểu thị vượt deadline 110 giây, caller kiểm tra request status với key cũ trước khi gửi
+lượt mới. HTTP 503 cho storage unavailable. Cookie visitor được ký HMAC để giới hạn qua nhiều sessions.
+Readiness kiểm tra SQL và DeepSeek model metadata, cache 60 giây; thiếu AI readiness trả 503.
+Swagger CSP đã cho phép đúng CDN resources cần cho trang docs; app chính dùng CSP self.
+
+Base origin mặc định http://127.0.0.1:8080. OpenAPI tại `/openapi.json`, Swagger `/docs`.
+
+| Method | Path | Hành vi |
+| --- | --- | --- |
+| GET | /health/live | Process liveness |
+| GET | /health/ready | Database schema reachable, key configured flag |
+| POST | /v1/sessions | consent, mode, transaction, trigger; trả state và access_token một lần |
+| GET | /v1/sessions/{id} | Load state thuộc owner |
+| POST | /v1/sessions/{id}/messages | revision, request_id, text, external_conversation, end_session, decline, language |
+| POST | /v1/sessions/{id}/evidence | Cùng contract text evidence, chưa upload file |
+| GET | /v1/sessions/{id}/assessment | Decision, response, context level |
+| GET | /v1/sessions/{id}/timeline | Actual agent task status và latency |
+| POST | /v1/sessions/{id}/outcome | TurnInput.text là outcome; kết thúc phiên |
+| DELETE | /v1/sessions/{id} | Xóa state và replay data, anonymize usage session reference |
+| POST | /v1/analyze | One-shot TurnInput thêm consent=true, tạo session và trả access token |
+
+Header `Authorization: Bearer <access_token>` áp dụng mọi endpoint của session. Frontend giữ quyền từng phiên
+trong localStorage của hồ sơ trình duyệt. Reload đọc state từ API. Con trỏ phiên Personal nằm trong
+sessionStorage, Simulator có con trỏ và metadata riêng trong localStorage.
+Tạo Sandbox mở công khai trong development và production. Personal và Sandbox dùng chung
+visitor/IP limits và ngân sách AI toàn máy chủ. Mỗi session có owner token riêng.
+Personal responses bỏ intelligence report.
+Partner-facing report chỉ hiển thị khi sandbox và partner_consent.
+
+Frontend **Ghi lại sự việc** lưu tường trình qua `/outcome` với `text`, `revision` và `request_id`. Session GET đọc lại tường trình với owner token. [Frontend và lịch sử](../architecture/FRONTEND.md)
+
+`TurnInput.language` là tùy chọn với giá trị `vi` hoặc `en`. Khi bỏ qua hay truyền `null`, hệ thống chọn `vi` và giữ tương thích với fingerprint của request cũ. Prompt và phản hồi policy theo ngôn ngữ được chọn. Evidence excerpts được bảo toàn.
+
+GET `/`, `/protect`, `/sandbox` và `/developers` phục vụ cùng HTML native, hỗ trợ reload và deep links. REST contracts giữ nguyên. [Frontend](../architecture/FRONTEND.md)
+
+404 gồm session thiếu, hết hạn hoặc token sai. 409 khi revision/key conflict. 422 khi schema/consent
+không hợp lệ. 429 cho rate limit. Provider/validation failure trả state và error=ai_unavailable với
+HTTP 200 để caller nhận revision mới và dữ liệu được lưu. User có thể gửi lượt mới, replay key cũ
+trả cùng failure. Timeout browser không tự retry paid call.
+
+Ví dụ session body `{"consent":true,"transaction":{"amount":3000000}}`.
+Ví dụ turn body `{"revision":0,"request_id":"client-request-001","text":"Tôi sắp chuyển tiền."}`.
+Evidence/structured contracts được định nghĩa trong pipelines/scammind/schemas.py, OpenAPI sinh tự động.
+
+## Interactive mode
+
+Theo [ADR-0012](../decisions/0012-interactive-background-persistence.md), header tùy chọn
+`Prefer: respond-async` áp dụng POST `/v1/sessions`, `/messages`, `/evidence` và `/outcome`.
+Frontend gửi header này mặc định. Client bỏ header tiếp tục nhận 201 khi tạo và 200 sau khi
+turn/final save hoàn tất. `/v1/analyze` giữ hành vi đồng bộ.
+
+Tạo phiên trả 202 với `{state, access_token, persistence:"pending"}` khi đã cấp quyền trong
+RAM cache, SQL create tiếp tục chạy. ID/token dùng được ngay trên cùng worker. Turn trả
+202 với `{status:"running", request_id, status_url}` và Location là đường dẫn GET tương ứng.
+Response có `Preference-Applied: respond-async`. Validation, rate limit và key conflict vẫn
+có thể trả lỗi trước 202; 202 xác nhận đã tiếp nhận, chưa khẳng định inference/write thành công.
+
+GET status có thể trả `{status:"running", result:null, persistence:"pending"}` hoặc
+`{status:"complete", result:{state,...}, persistence:"pending"|"saved"|"failed"}`. Complete
+cho biết có kết quả xử lý; saved mới xác nhận final write thành công. Kết quả durable sau cache
+miss/restart dùng contract cũ complete/result và có thể không có trường persistence. Personal
+report filtering và owner token áp dụng cả snapshot cache lẫn SQL.
+
+Nếu SQL lỗi trước khi có kết quả, job trả complete với `error=storage_unavailable`; gián đoạn
+khác có `error=request_interrupted`. Lỗi final save giữ kết quả AI và đánh dấu persistence failed,
+có thể kèm `storage_error` chỉ chứa exception class. Client kiểm tra trạng thái thay vì tự gọi
+lại model. Các lỗi job xảy ra sau 202 được đọc qua GET, không đổi mã HTTP của POST đã trả.
+
+Lượt tiếp theo chờ lần ghi trước trong server task. DELETE chờ pending tasks trước khi xóa SQL.
+Graceful shutdown drain các task. Cache chỉ hoạt động một native worker; crash trước commit có
+thể mất dữ liệu pending. Atomic SQL claim/checkpoint/quota vẫn nằm trước paid inference.
+
+## Streaming và context mở rộng
+
+Theo [ADR-0013](../decisions/0013-joint-streaming-long-context.md), GET request status chấp nhận
+`Accept: text/event-stream` với cùng Bearer owner token. Event `text` có `{text}` là snapshot
+draft đã qua rule safety theo câu; event `done` chứa status/result/persistence theo quyền.
+Heartbeat là SSE comment. Không đưa token vào URL. Không có Accept SSE thì GET JSON giữ nguyên.
+Stream disconnect không hủy hoặc gọi lại inference. Client khôi phục bằng GET cùng request ID.
+Draft có thể bị thay bằng lỗi nếu final schema/grounding không đạt, chưa là assessment cuối.
+
+`TurnInput.text` và `external_conversation` tối đa 64.000 ký tự mỗi field. Body tối đa 524.288
+bytes, toàn serialized LLM input tối đa 262.144 UTF-8 bytes. Không âm thầm truncate evidence.
+Model window lớn hơn application cap; byte cap không là tokenizer.
+
+`ORCHESTRATION_MODE=joint` mặc định sinh response/intelligence trong một call. State/Decision/
+Defense public contract giữ nguyên, policy vẫn do code quyết định. `sequential` giữ hai calls.
+Lỗi AI thêm `error_code` ổn định như context_limit, quota_exceeded, provider_timeout,
+schema_validation hoặc incomplete_output. Timeline validation chỉ giữ path/type, không raw output.
+Memory rate limits 60/visitor/session/min và 600/IP/min, tối đa 20.000 keys. Window reset khi
+restart; chọn database backend để giữ counter qua restart. AI budget/concurrency luôn trong SQL.

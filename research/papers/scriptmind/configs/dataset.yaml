@@ -1,0 +1,22 @@
+purpose: Explicit bounded public downloads only; no model calls
+downloads:
+- asset_id: fraudulent_intention_interpretation
+  source_url: https://raw.githubusercontent.com/Heedou/policingai/3177abaa39d624227c01720134ba7fe57ce63d82/English%20Sample%20Data/FRAUDULENT_INTENTION_INTERPRETATION.json
+  local_path: data/raw/scriptmind/laworder/FRAUDULENT_INTENTION_INTERPRETATION.json
+  expected_sha256: b03f22862576c803a0d0ce32a629ebe0562ce4964a4484033556c4d610148134
+  max_bytes: 1048576
+- asset_id: fraudulent_scenario_completion
+  source_url: https://raw.githubusercontent.com/Heedou/policingai/3177abaa39d624227c01720134ba7fe57ce63d82/English%20Sample%20Data/FRAUDULENT_SCENARIO_COMPLETION.json
+  local_path: data/raw/scriptmind/laworder/FRAUDULENT_SCENARIO_COMPLETION.json
+  expected_sha256: ab67778b5b399c407d71851e65952c5d5b95fc50ca27fd89f5766327f96f2877
+  max_bytes: 1048576
+- asset_id: fraudulent_scenario_detection
+  source_url: https://raw.githubusercontent.com/Heedou/policingai/3177abaa39d624227c01720134ba7fe57ce63d82/English%20Sample%20Data/FRAUDULENT_SCENARIO_DETECTION.json
+  local_path: data/raw/scriptmind/laworder/FRAUDULENT_SCENARIO_DETECTION.json
+  expected_sha256: 96ac330f97e71646b7443192b9a08af95eabb76f8618fed7641ca947350db577
+  max_bytes: 1048576
+- asset_id: csid_archive
+  source_url: https://drive.google.com/uc?export=download&id=1WGJId_BOp9b0q3-VYn5etlTP9gXu1lox
+  local_path: data/raw/scriptmind/csid-author-download.bin
+  expected_sha256: null
+  max_bytes: 209715200

@@ -1,0 +1,702 @@
+{
+  "$defs": {
+    "DataProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "dataset_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "source_url": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source Url",
+          "type": "string"
+        },
+        "source_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source Version",
+          "type": "string"
+        },
+        "source_kind": {
+          "enum": [
+            "official_demo",
+            "official_supplement",
+            "official_dataset",
+            "external_related",
+            "independent",
+            "synthetic_fixture",
+            "benign"
+          ],
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "license": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "License",
+          "type": "string"
+        },
+        "source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "privacy_status": {
+          "enum": [
+            "unreviewed",
+            "automatically_redacted",
+            "reviewed_redacted",
+            "synthetic_sanitized"
+          ],
+          "title": "Privacy Status",
+          "type": "string"
+        },
+        "privacy_review_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Privacy Review Id"
+        },
+        "usage_authorized": {
+          "default": false,
+          "title": "Usage Authorized",
+          "type": "boolean"
+        },
+        "transformations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Transformations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "source_url",
+        "source_version",
+        "source_kind",
+        "license",
+        "source_sha256",
+        "privacy_status"
+      ],
+      "title": "DataProvenance",
+      "type": "object"
+    },
+    "EngagementRound": {
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "minimum": 1,
+          "title": "Position",
+          "type": "integer"
+        },
+        "scammer": {
+          "$ref": "#/$defs/PTAction"
+        },
+        "victim": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VictimResponse"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "position",
+        "scammer",
+        "victim"
+      ],
+      "title": "EngagementRound",
+      "type": "object"
+    },
+    "EvidenceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "conversation_id": {
+          "minLength": 1,
+          "title": "Conversation Id",
+          "type": "string"
+        },
+        "message_id": {
+          "minLength": 1,
+          "title": "Message Id",
+          "type": "string"
+        },
+        "start_char": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Char"
+        },
+        "end_char": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Char"
+        }
+      },
+      "required": [
+        "conversation_id",
+        "message_id"
+      ],
+      "title": "EvidenceReference",
+      "type": "object"
+    },
+    "EvidenceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/EvidenceReference"
+        },
+        "quote": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Quote",
+          "type": "string"
+        },
+        "status": {
+          "const": "observed",
+          "default": "observed",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference",
+        "quote"
+      ],
+      "title": "EvidenceSpan",
+      "type": "object"
+    },
+    "KnowledgeStatus": {
+      "enum": [
+        "observed",
+        "inferred",
+        "unknown"
+      ],
+      "title": "KnowledgeStatus",
+      "type": "string"
+    },
+    "PTAction": {
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Summary",
+          "type": "string"
+        },
+        "techniques": {
+          "items": {
+            "$ref": "#/$defs/PsychologicalTechnique"
+          },
+          "title": "Techniques",
+          "type": "array"
+        },
+        "evidence": {
+          "$ref": "#/$defs/EvidenceSpan"
+        },
+        "status": {
+          "const": "inferred",
+          "default": "inferred",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary",
+        "techniques",
+        "evidence"
+      ],
+      "title": "PTAction",
+      "type": "object"
+    },
+    "PaperRound": {
+      "additionalProperties": false,
+      "properties": {
+        "scammer_action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Scammer Action"
+        },
+        "scammer_action_verbatim": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Scammer Action Verbatim"
+        },
+        "victim_action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Victim Action"
+        },
+        "victim_action_verbatim": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Victim Action Verbatim"
+        },
+        "PTs": {
+          "items": {
+            "$ref": "#/$defs/PsychologicalTechnique"
+          },
+          "title": "Pts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scammer_action",
+        "scammer_action_verbatim",
+        "victim_action",
+        "victim_action_verbatim",
+        "PTs"
+      ],
+      "title": "PaperRound",
+      "type": "object"
+    },
+    "PaperStructure": {
+      "additionalProperties": false,
+      "description": "Appendix F output only; deterministic paper-profile validation is a separate step.",
+      "properties": {
+        "initial_contact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Initial Contact"
+        },
+        "engagement": {
+          "items": {
+            "$ref": "#/$defs/PaperRound"
+          },
+          "title": "Engagement",
+          "type": "array"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Outcome"
+        }
+      },
+      "required": [
+        "initial_contact",
+        "engagement",
+        "outcome"
+      ],
+      "title": "PaperStructure",
+      "type": "object"
+    },
+    "PsychologicalTechnique": {
+      "enum": [
+        "Authority",
+        "Phantom Riches",
+        "Fear and Intimidation",
+        "Liking",
+        "Urgency and Scarcity",
+        "Pretext and Trust",
+        "Evoking Social Norms",
+        "Consistency",
+        "Social Proof"
+      ],
+      "title": "PsychologicalTechnique",
+      "type": "string"
+    },
+    "ReflectionAudit": {
+      "additionalProperties": false,
+      "properties": {
+        "before_sha256": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Before Sha256",
+          "type": "string"
+        },
+        "after_sha256": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "After Sha256",
+          "type": "string"
+        },
+        "changed_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Changed Fields",
+          "type": "array"
+        },
+        "before_validation": {
+          "$ref": "#/$defs/VerificationReport"
+        },
+        "after_validation": {
+          "$ref": "#/$defs/VerificationReport"
+        },
+        "selection": {
+          "enum": [
+            "reviewed",
+            "original_retained",
+            "rejected"
+          ],
+          "title": "Selection",
+          "type": "string"
+        },
+        "improvement": {
+          "const": "not_established",
+          "default": "not_established",
+          "title": "Improvement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "before_sha256",
+        "after_sha256",
+        "changed_fields",
+        "before_validation",
+        "after_validation",
+        "selection"
+      ],
+      "title": "ReflectionAudit",
+      "type": "object"
+    },
+    "ScamKillChain": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "prescam-defensive-0.1",
+          "default": "prescam-defensive-0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "report_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Report Id",
+          "type": "string"
+        },
+        "scam_category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scam Category"
+        },
+        "initial_contact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Initial Contact"
+        },
+        "engagement": {
+          "items": {
+            "$ref": "#/$defs/EngagementRound"
+          },
+          "title": "Engagement",
+          "type": "array"
+        },
+        "termination": {
+          "$ref": "#/$defs/ScamOutcome"
+        },
+        "provenance": {
+          "$ref": "#/$defs/DataProvenance"
+        }
+      },
+      "required": [
+        "report_id",
+        "initial_contact",
+        "engagement",
+        "termination",
+        "provenance"
+      ],
+      "title": "ScamKillChain",
+      "type": "object"
+    },
+    "ScamOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Summary"
+        },
+        "scammed": {
+          "anyOf": [
+            {
+              "enum": [
+                0,
+                1
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scammed"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "status": {
+          "$ref": "#/$defs/KnowledgeStatus",
+          "default": "unknown"
+        }
+      },
+      "required": [
+        "summary"
+      ],
+      "title": "ScamOutcome",
+      "type": "object"
+    },
+    "VerificationIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Code",
+          "type": "string"
+        },
+        "round_position": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Round Position"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "VerificationIssue",
+      "type": "object"
+    },
+    "VerificationReport": {
+      "additionalProperties": false,
+      "properties": {
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/VerificationIssue"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "semantic_correctness": {
+          "const": "not_verified",
+          "default": "not_verified",
+          "title": "Semantic Correctness",
+          "type": "string"
+        }
+      },
+      "required": [
+        "valid",
+        "issues"
+      ],
+      "title": "VerificationReport",
+      "type": "object"
+    },
+    "VictimResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Summary",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "default": "inferred",
+          "enum": [
+            "inferred",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary"
+      ],
+      "title": "VictimResponse",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "result_origin": {
+      "enum": [
+        "MOCK_RESULT",
+        "authorized_processing"
+      ],
+      "title": "Result Origin",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "accepted",
+        "single_round",
+        "not_multi_round",
+        "insufficient_information",
+        "invalid_output"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "structure": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PaperStructure"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "chain": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ScamKillChain"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "audit": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReflectionAudit"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "error_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error Type"
+    }
+  },
+  "required": [
+    "result_origin",
+    "status"
+  ],
+  "title": "PipelineResult",
+  "type": "object"
+}

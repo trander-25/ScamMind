@@ -1,0 +1,173 @@
+{
+  "$defs": {
+    "JsonValue": {},
+    "ModelPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "enum": [
+            "position_only",
+            "tfidf",
+            "mlp_tfidf",
+            "mlp_embed",
+            "bilstm",
+            "transformer",
+            "hierarchical",
+            "bert",
+            "roberta"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "representation": {
+          "enum": [
+            "position",
+            "tfidf",
+            "word_tokens",
+            "round_embeddings",
+            "pretrained_tokens"
+          ],
+          "title": "Representation",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Parameters",
+          "type": "object"
+        },
+        "epochs": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Epochs"
+        },
+        "batch_size": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Batch Size"
+        },
+        "learning_rate": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Learning Rate"
+        },
+        "random_seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Random Seed"
+        }
+      },
+      "required": [
+        "method",
+        "representation",
+        "source",
+        "parameters",
+        "epochs",
+        "batch_size",
+        "learning_rate",
+        "random_seed"
+      ],
+      "title": "ModelPlan",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "provenance": {
+      "const": "paper_reference_with_explicit_code_supplements",
+      "title": "Provenance",
+      "type": "string"
+    },
+    "models": {
+      "items": {
+        "$ref": "#/$defs/ModelPlan"
+      },
+      "title": "Models",
+      "type": "array"
+    },
+    "optimizer": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Optimizer",
+      "type": "string"
+    },
+    "weight_decay": {
+      "minimum": 0,
+      "title": "Weight Decay",
+      "type": "number"
+    },
+    "gradient_clip_norm": {
+      "exclusiveMinimum": 0,
+      "title": "Gradient Clip Norm",
+      "type": "number"
+    },
+    "scheduler": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Scheduler",
+      "type": "string"
+    },
+    "model_selection": {
+      "const": "lowest_training_loss",
+      "title": "Model Selection",
+      "type": "string"
+    },
+    "hardware": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Hardware"
+    }
+  },
+  "required": [
+    "provenance",
+    "models",
+    "optimizer",
+    "weight_decay",
+    "gradient_clip_norm",
+    "scheduler",
+    "model_selection",
+    "hardware"
+  ],
+  "title": "TrainingPlan",
+  "type": "object"
+}

@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "provenance": "EXTENSION",
+  "scope": "Product adaptation. Qualitative, uncalibrated. No research performance claims.",
+  "sources": [
+    {"id":"CASE","reference":"arXiv:2508.19932","locator":"System Architecture, Information Extractor","application":"Separate interview and schema-guided intelligence; reassess each turn in this extension."},
+    {"id":"SCRIPTMIND","reference":"2026.eacl-industry.2","locator":"Crime Script Inference Task","application":"Prompt-based crime script hypotheses grounded in observed content; no fine-tuning equivalence."},
+    {"id":"PreScam","reference":"arXiv:2605.12243","locator":"Scam progression task","application":"Qualitative progression with insufficient_context status; no calibrated prediction."},
+    {"id":"Alignment","reference":"arXiv:2604.23973","locator":"Multi-level alignment, cognitive hints","application":"Reflective verification questions, qualitative conversation assessment. Original alignment algorithms are outside product runtime."},
+    {"id":"APP","reference":"Federal Reserve Bank of Kansas City, Ying Lei Toh, 2024-11-15","locator":"Measures pp.4–6","application":"Independent verification and proportionate intervention before payment."},
+    {"id":"FraudRecon","reference":"Henryhe09/FraudRecon@2a7ce10509784661fa1f48a73c4761a7b77192b0","locator":"docs/ARCHITECTURE.md, bench/configs/eval_tasks.yaml","application":"T1–T5 task decomposition and evidence-source links. Independent implementation; upstream license unspecified."}
+  ],
+  "product_signal_mapping": [
+    {"product":"time_pressure","upstream":"urgency_creation","relation":"broader_product_label","source":"FraudRecon ndrr/annotation/signal_rules.txt"},
+    {"product":"impersonation","upstream":["impersonate_ecommerce_cs","impersonate_bank_finance","impersonate_gov_law","impersonate_leader","impersonate_acquaintance","impersonate_military","impersonate_expert"],"relation":"lossy_grouping","source":"FraudRecon ndrr/annotation/signal_rules.txt"},
+    {"product":"upfront_payment","upstream":["deposit_excuse","unfreeze_fee_excuse","upgrade_fee_excuse","tax_fee_excuse"],"relation":"partial_many_to_one","source":"FraudRecon ndrr/annotation/signal_rules.txt"}
+  ],
+  "guidance": [
+    {"task":"intelligence","text":"Always preserve benign explanations. Separate claims, exact observed excerpts, hypotheses and independent verification. Unknown recipients and missing context alone do not establish risk."},
+    {"task":"conversational","text":"Ask about purpose only if unknown. Explain material gaps. Offer a protective pause when justified and independent verification through a previously known channel. Respect refusal and stopping."}
+  ]
+}

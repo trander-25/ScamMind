@@ -1,0 +1,51 @@
+{
+  "result_status": "PAPER_REPORTED",
+  "locally_reproduced": false,
+  "source_version": "arxiv:2605.12243v1",
+  "source": "Table 9, p.22",
+  "columns": [
+    "Threshold",
+    "Precision",
+    "Recall",
+    "F1",
+    "Triggered (%)"
+  ],
+  "rows": [
+    [
+      0.5,
+      0.905,
+      0.964,
+      0.934,
+      90.6
+    ],
+    [
+      0.6,
+      0.911,
+      0.954,
+      0.932,
+      89.1
+    ],
+    [
+      0.7,
+      0.917,
+      0.934,
+      0.925,
+      86.7
+    ],
+    [
+      0.8,
+      0.929,
+      0.908,
+      0.918,
+      83.2
+    ],
+    [
+      0.9,
+      0.944,
+      0.849,
+      0.894,
+      76.5
+    ]
+  ],
+  "notes": "V1 Table 9 becomes final Table 11; not final pilot Table 9."
+}

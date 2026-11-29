@@ -1,0 +1,13 @@
+provenance: REPRODUCTION_WITH_EXPLICIT_DENOMINATORS
+prediction_alignment: sample_id_required
+positive_label: scam
+negative_label: non_scam
+invalid_prediction_policy: retain_unclassified_and_count_accuracy_denominator
+primary_accuracy: all_labeled_samples
+precision_recall_f1_scope: valid_classifications_only_with_coverage
+false_positive_outputs: [count, fraction_all_labeled, rate_valid_negatives, fraction_all_negative_labels]
+false_negative_outputs: [count, fraction_all_labeled, rate_valid_positives, fraction_all_positive_labels]
+paper_fp_fn_denominator: UNVERIFIED
+judge_scale: [0.0, 1.0]
+human_semantic_scale: [1, 7]
+live_judging: false

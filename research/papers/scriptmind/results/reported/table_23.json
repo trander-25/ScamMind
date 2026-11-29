@@ -1,0 +1,56 @@
+{
+  "result_status": "REPORTED_BY_AUTHORS",
+  "locally_reproduced": false,
+  "source": "EACL 2026 paper Table 23, printed p.38 / PDF p.28",
+  "transcription": "Numeric/categorical table transcribed with HTML assistance, visually checked against provided final PDF. Text retained as strings, including inequality/rounding notation.",
+  "rows": [
+    [
+      "Stage",
+      "LLM_Warning",
+      "Single_Warning",
+      "Control",
+      "F",
+      "P"
+    ],
+    [
+      "Stage1",
+      "5.63±1.69",
+      "5.40±1.92",
+      "5.07±2.07",
+      "0.67",
+      ".512"
+    ],
+    [
+      "Stage2",
+      "5.60±1.65",
+      "4.77±2.08",
+      "4.80±1.90",
+      "1.88",
+      ".159"
+    ],
+    [
+      "Stage3",
+      "4.63±1.99",
+      "3.87±2.21",
+      "4.13±1.96",
+      "1.07",
+      ".346"
+    ],
+    [
+      "Stage4",
+      "6.27±1.60",
+      "6.00±1.49",
+      "5.23±1.72",
+      "3.36",
+      ".039"
+    ],
+    [
+      "Stage5",
+      "5.73±2.05",
+      "5.63±1.69",
+      "4.43±2.25",
+      "3.88",
+      ".024"
+    ]
+  ]
+}

@@ -1,0 +1,236 @@
+[
+  {
+    "repository": "https://github.com/KiteFlyKid/PreScam",
+    "commit": "8fcb4a870255de568f10e8b81a5f5bd132db525d",
+    "files": [
+      {
+        "path": ".env.example",
+        "sha256": "4369a7babcb95d62c3e37761cfa673bef73b05ce8d1316a35b4dc98759b27939",
+        "bytes": 400
+      },
+      {
+        "path": ".gitignore",
+        "sha256": "c85d0d05f95ed9506c23a19c137929144c3cc5354fcd31e0486c6a3722d8b2b0",
+        "bytes": 71
+      },
+      {
+        "path": "README.md",
+        "sha256": "2280354a4342b31957896fb3543137d712fac129131247ae5e1bf92df0d59960",
+        "bytes": 3166
+      },
+      {
+        "path": "requirements.txt",
+        "sha256": "5a31d907e01d4122d777bcf7145b1f4c91e8feb16dcd056938454d01d670e8e5",
+        "bytes": 240
+      },
+      {
+        "path": "action_prediction/config.yaml",
+        "sha256": "9d83dd6adebd639bacf3d3cf8736948bb305e0211618cedd958d703e8f3b91dc",
+        "bytes": 868
+      },
+      {
+        "path": "action_prediction/dataset.py",
+        "sha256": "934c8209f7d246a5515bc94196a3c27bc408a89837255a2e8931121635c50297",
+        "bytes": 2963
+      },
+      {
+        "path": "action_prediction/evaluate_generation.py",
+        "sha256": "61d31a73e267b1056ded42f15fa9c6239c2655545530d14e25de55d26b7accba",
+        "bytes": 12971
+      },
+      {
+        "path": "action_prediction/train.py",
+        "sha256": "50120fd3929eed2583b5dfad95df2e4177fe3e0a4efda859943b279fbe02786e",
+        "bytes": 4042
+      },
+      {
+        "path": "action_prediction/baselines/config.yaml",
+        "sha256": "f2252d420672b7786145e6308e348515709317ecf5d72a11706837dffd9a784e",
+        "bytes": 503
+      },
+      {
+        "path": "action_prediction/baselines/eval_metrics.py",
+        "sha256": "58f9c7a6551cabc821607a1be22b753d8b388d06e6e0e9728f44b4c4ba8bc21f",
+        "bytes": 2028
+      },
+      {
+        "path": "action_prediction/baselines/run_all.sh",
+        "sha256": "9f9578226e80d12896c346d8f09fac0e00aae34db0da7c92cf024445e9910d11",
+        "bytes": 1229
+      },
+      {
+        "path": "action_prediction/baselines/run_baselines.py",
+        "sha256": "55e381083184365f7a4ecf3ad2c885b370491cccb05ba6d7e14c7cc94bbd968f",
+        "bytes": 17243
+      },
+      {
+        "path": "action_prediction/baselines/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "data/demo.json",
+        "sha256": "5086bda69b3e88772281d0797cc3b9412812af43bfafede11ee6aecfec4534ce",
+        "bytes": 445411
+      },
+      {
+        "path": "data/pt_definitions.json",
+        "sha256": "a6594506e09f8aae36fd21d80ad443f285f22d32829eb6c24707062470d6b2f9",
+        "bytes": 1304
+      },
+      {
+        "path": "data/README.md",
+        "sha256": "9f2ded0bbd0c30970252d0dd184c3b1185590d16c07d8f64ceb2312c91000b70",
+        "bytes": 3292
+      },
+      {
+        "path": "termination_prediction/rt_detect/config.yaml",
+        "sha256": "f5ed47afc2fbe8437e8b7b6b8e5758b14fc105544e91d9ca5a586dadb5b38e59",
+        "bytes": 2502
+      },
+      {
+        "path": "termination_prediction/rt_detect/data.py",
+        "sha256": "dfb36475b1ff7b7ac3650a8369f3ae55fb0699fd6c26debc897f28d9a8100b9f",
+        "bytes": 3889
+      },
+      {
+        "path": "termination_prediction/rt_detect/metrics.py",
+        "sha256": "05a4375a2790be2b6a3b428eb8da753ec8a946c4b5d820f72b29c3823ec0c3af",
+        "bytes": 4313
+      },
+      {
+        "path": "termination_prediction/rt_detect/realtime_detection.py",
+        "sha256": "7d90f50fdfdea3a20a82ecc8c645e27179fc823243fbf68a2c2ebf8045d68b58",
+        "bytes": 13814
+      },
+      {
+        "path": "termination_prediction/rt_detect/report.py",
+        "sha256": "9d1e80aa74442c7a8772e12999beeb1bbb33450dc9b21e6418bfb0d81fcdb8c8",
+        "bytes": 2160
+      },
+      {
+        "path": "termination_prediction/rt_detect/run_k_ablation.py",
+        "sha256": "b1dc0daa221f5b921c2ad15720c61687084249dbbb2d8e6ad349fedf8c16c89f",
+        "bytes": 21363
+      },
+      {
+        "path": "termination_prediction/rt_detect/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "termination_prediction/rt_detect/methods/bert.py",
+        "sha256": "36bea88cce7f6f981f7066a9571b6455b5f67753eb0d2ead2e2c9950149b9dc3",
+        "bytes": 4925
+      },
+      {
+        "path": "termination_prediction/rt_detect/methods/hierarchical.py",
+        "sha256": "989b0336622a16d12170eb8d04dbe5e43a6b3f13d3b4c054f456860a4861a40c",
+        "bytes": 11777
+      },
+      {
+        "path": "termination_prediction/rt_detect/methods/llm.py",
+        "sha256": "64e913d06db2dff7531a015b1f9d0682fd4fe8af4aa95baec131634b473e20f5",
+        "bytes": 3464
+      },
+      {
+        "path": "termination_prediction/rt_detect/methods/lstm.py",
+        "sha256": "2b6231f8ff6f86c43d00fe32a7eb54b513b1d942a826fb52f4e46ad55d90d86b",
+        "bytes": 2996
+      },
+      {
+        "path": "termination_prediction/rt_detect/methods/mlp.py",
+        "sha256": "d4e3e71f91fcd1534633c96604c57a34c57d0905ada0b62ea24460883a046ae8",
+        "bytes": 7969
+      },
+      {
+        "path": "termination_prediction/rt_detect/methods/position.py",
+        "sha256": "6d05d1cdcc73512d9a52773227b4bd63d5d45c2136287f6486956739b06883d6",
+        "bytes": 1408
+      },
+      {
+        "path": "termination_prediction/rt_detect/methods/tfidf.py",
+        "sha256": "01bb6eb88a00bda6be5ece2abb77abee528dd7d471336bae222ecf661c8dbbb8",
+        "bytes": 1693
+      },
+      {
+        "path": "termination_prediction/rt_detect/methods/transformer.py",
+        "sha256": "16fe7d1f1fb15106a0ea53bc6ec981cf292ba9daeca4e0eedd251e557b6eeabb",
+        "bytes": 3526
+      },
+      {
+        "path": "termination_prediction/rt_detect/methods/_common.py",
+        "sha256": "5d134e0420980259f772655d76292601939764b6c90f7685c30bf74b5618dc99",
+        "bytes": 6272
+      },
+      {
+        "path": "termination_prediction/rt_detect/methods/__init__.py",
+        "sha256": "5162db2b337ba49cd1f63265d73ba89867adf0fd1e3e7e7840093fa74beaefa0",
+        "bytes": 735
+      }
+    ],
+    "license": "NO_LICENSE_FILE; README intended-use restrictions retained",
+    "snapshot": "artifacts/upstream/prescam",
+    "default_branch": "main",
+    "download_date": "2026-11-28",
+    "commit_date": "2026-10-05T21:50:55-04:00",
+    "original_code_vendored": false
+  },
+  {
+    "repository": "https://github.com/KiteFlyKid/PsyScam",
+    "commit": "0e9f00409adf827749b32da68c7a1523a372d90a",
+    "files": [
+      {
+        "path": "inferencePT.py",
+        "sha256": "acec714115eb9008dacd25a704ceaff3dac1ccf5e74390904a6594e862ca4547",
+        "bytes": 3029
+      },
+      {
+        "path": "LLMExtractor.py",
+        "sha256": "764f4dcf4aa58d150422fd368a32561831c6e6f454ce2f416f881c8746d8cd98",
+        "bytes": 7001
+      },
+      {
+        "path": "PTClassification.py",
+        "sha256": "7bc5c78971113fcbe01ee89ccb504f9006964a22b26802b5f3869a9796351d45",
+        "bytes": 7125
+      },
+      {
+        "path": "README.md",
+        "sha256": "1ba3434333e6f3ad76a532e564dae5a5db8317cef307481c1042f08b3fe1e7ef",
+        "bytes": 2916
+      },
+      {
+        "path": "requirements.txt",
+        "sha256": "0396a52dc4062e609ebf5aae9df155d9049cb9d18c36156d4ac0567921546d01",
+        "bytes": 145
+      },
+      {
+        "path": "ScamAugmentation.py",
+        "sha256": "bbf63f5fff1b130d5d717066ee2fbb154db608aad1f8ad1582ae956f23443eb3",
+        "bytes": 8443
+      },
+      {
+        "path": "ScamCompletion.py",
+        "sha256": "c4d7268df8ce3e8701075a8faaee7beaf1757fedf286e77f38e0be64708353c3",
+        "bytes": 8441
+      },
+      {
+        "path": "data/D2.csv",
+        "sha256": "9253522e07c52ca8ae771cb64c6dd828d02d86dfbf65bc4f7f04b81c927159ac",
+        "bytes": 1120806
+      },
+      {
+        "path": "data/PTs.csv",
+        "sha256": "bccfb64ca0fe0f36756f00454dc92c9ea59e82b4e32ed839aa11a4f63a138679",
+        "bytes": 2638
+      }
+    ],
+    "license": "NO_LICENSE_FILE; README intended-use restrictions retained",
+    "snapshot": "artifacts/upstream/psyscam",
+    "default_branch": "main",
+    "download_date": "2026-11-28",
+    "commit_date": "2025-09-02T16:30:45-04:00",
+    "original_code_vendored": false
+  }
+]

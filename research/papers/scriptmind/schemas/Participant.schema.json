@@ -1,0 +1,46 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "participant_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Participant Id",
+      "type": "string"
+    },
+    "condition": {
+      "enum": [
+        "control",
+        "single_warning",
+        "scriptmind"
+      ],
+      "title": "Condition",
+      "type": "string"
+    },
+    "age_band": {
+      "enum": [
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59"
+      ],
+      "title": "Age Band",
+      "type": "string"
+    },
+    "cohort": {
+      "enum": [
+        "main",
+        "preliminary"
+      ],
+      "title": "Cohort",
+      "type": "string"
+    }
+  },
+  "required": [
+    "participant_id",
+    "condition",
+    "age_band",
+    "cohort"
+  ],
+  "title": "Participant",
+  "type": "object"
+}

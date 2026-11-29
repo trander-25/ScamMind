@@ -1,0 +1,50 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "round_index": {
+      "minimum": 1,
+      "title": "Round Index",
+      "type": "integer"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value"
+    },
+    "evidence_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "undefined_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Undefined Reason"
+    }
+  },
+  "required": [
+    "round_index",
+    "evidence_ids"
+  ],
+  "title": "AlignmentScore",
+  "type": "object"
+}

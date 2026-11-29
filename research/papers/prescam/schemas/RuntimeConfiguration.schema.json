@@ -1,0 +1,102 @@
+{
+  "$defs": {
+    "ModelConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "provider_id": {
+          "minLength": 1,
+          "title": "Provider Id",
+          "type": "string"
+        },
+        "model_id": {
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "maximum": 2,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature"
+        },
+        "max_output_tokens": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Output Tokens"
+        }
+      },
+      "required": [
+        "provider_id",
+        "model_id"
+      ],
+      "title": "ModelConfiguration",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "mode": {
+      "const": "offline_mock",
+      "title": "Mode",
+      "type": "string"
+    },
+    "provider": {
+      "$ref": "#/$defs/ModelConfiguration"
+    },
+    "prompt_version": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Prompt Version",
+      "type": "string"
+    },
+    "prompts": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Prompts",
+      "type": "string"
+    },
+    "fixture": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Fixture",
+      "type": "string"
+    },
+    "boundary_threshold": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Boundary Threshold",
+      "type": "number"
+    },
+    "reflection": {
+      "title": "Reflection",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "mode",
+    "provider",
+    "prompt_version",
+    "prompts",
+    "fixture",
+    "boundary_threshold",
+    "reflection"
+  ],
+  "title": "RuntimeConfiguration",
+  "type": "object"
+}

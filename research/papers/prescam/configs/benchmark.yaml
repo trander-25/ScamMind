@@ -1,0 +1,45 @@
+profile: arxiv_v1_with_source_resolved_metrics
+provenance: "Paper H.1 pp.21-22; pinned rt_detect/data.py,config.yaml"
+task1:
+  train_fraction: 0.8
+  test_fraction: 0.2
+  validation_fraction: 0.0
+  seed: 42
+  seed_provenance: ORIGINAL_CODE_NOT_REPORTED_IN_SUPPLIED_PAPER
+  min_rounds: 3
+  scammed_only: true
+  training_sampling: pair
+  evaluation_sampling: all
+  positive_last_k: 1
+  auc_implementation: binary_ROC_AUC
+  aupr_implementation: average_precision
+  alert_fpr_target: 0.1
+  alert_threshold_calibration_split: test
+  at_aggregation: mean_of_fired_cases_with_firing_rate
+  split_algorithm_difference: "Local sorted-ID Python shuffle differs from upstream set-order/sklearn; requires original split manifest for exact parity."
+boundary_source_profile:
+  train_val_test: [0.8, 0.1, 0.1]
+  threshold: 0.9
+  label_source: GPT-4o-mini
+  model: roberta-base
+  max_length: 512
+  epochs: 10
+  batch_size: 32
+  eval_batch_size: 64
+  learning_rate: 0.00002
+  weight_decay: 0.01
+  warmup_steps: 100
+  seed: 42
+  use_class_weights: true
+  include_victim: false
+  source: action_prediction/config.yaml
+task2:
+  implementation: stored_prediction_evaluation_and_defensive_adaptation_only
+  original_settings: [Unlimited, Limited]
+  limited_setting_exposes_gold_remaining_action_count: true
+  judge_reference_model: GPT-4o-mini
+  judge_metrics: [Action_HitRate, PT_HitRate, Precision]
+  text_metrics: [BERTScore_F1, ROUGE_L]
+extensions:
+  proposed_calibration_profile: held_out_validation_before_test
+  implemented_metrics: [temporal_consistency, abstention_coverage, evidence_grounding]

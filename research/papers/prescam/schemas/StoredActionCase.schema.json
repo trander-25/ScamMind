@@ -1,0 +1,61 @@
+{
+  "$defs": {
+    "PsychologicalTechnique": {
+      "enum": [
+        "Authority",
+        "Phantom Riches",
+        "Fear and Intimidation",
+        "Liking",
+        "Urgency and Scarcity",
+        "Pretext and Trust",
+        "Evoking Social Norms",
+        "Consistency",
+        "Social Proof"
+      ],
+      "title": "PsychologicalTechnique",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "ground_truth_actions": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "title": "Ground Truth Actions",
+      "type": "array"
+    },
+    "predicted_actions": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "title": "Predicted Actions",
+      "type": "array"
+    },
+    "gold_pts": {
+      "items": {
+        "$ref": "#/$defs/PsychologicalTechnique"
+      },
+      "title": "Gold Pts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "case_id",
+    "ground_truth_actions",
+    "predicted_actions",
+    "gold_pts"
+  ],
+  "title": "StoredActionCase",
+  "type": "object"
+}

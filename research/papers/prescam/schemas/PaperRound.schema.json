@@ -1,0 +1,82 @@
+{
+  "$defs": {
+    "PsychologicalTechnique": {
+      "enum": [
+        "Authority",
+        "Phantom Riches",
+        "Fear and Intimidation",
+        "Liking",
+        "Urgency and Scarcity",
+        "Pretext and Trust",
+        "Evoking Social Norms",
+        "Consistency",
+        "Social Proof"
+      ],
+      "title": "PsychologicalTechnique",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scammer_action": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Scammer Action"
+    },
+    "scammer_action_verbatim": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Scammer Action Verbatim"
+    },
+    "victim_action": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Victim Action"
+    },
+    "victim_action_verbatim": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Victim Action Verbatim"
+    },
+    "PTs": {
+      "items": {
+        "$ref": "#/$defs/PsychologicalTechnique"
+      },
+      "title": "Pts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "scammer_action",
+    "scammer_action_verbatim",
+    "victim_action",
+    "victim_action_verbatim",
+    "PTs"
+  ],
+  "title": "PaperRound",
+  "type": "object"
+}

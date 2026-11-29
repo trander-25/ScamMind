@@ -1,0 +1,386 @@
+{
+  "$defs": {
+    "AlignmentPattern": {
+      "additionalProperties": false,
+      "properties": {
+        "pattern_id": {
+          "const": "stable_surface_declining_meaning",
+          "title": "Pattern Id",
+          "type": "string"
+        },
+        "start_round": {
+          "title": "Start Round",
+          "type": "integer"
+        },
+        "end_round": {
+          "title": "End Round",
+          "type": "integer"
+        },
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "provenance": {
+          "const": "EXTENSION",
+          "default": "EXTENSION",
+          "title": "Provenance",
+          "type": "string"
+        },
+        "limitation": {
+          "default": "Descriptive heuristic; unvalidated as a scam detector.",
+          "title": "Limitation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pattern_id",
+        "start_round",
+        "end_round",
+        "evidence_ids"
+      ],
+      "title": "AlignmentPattern",
+      "type": "object"
+    },
+    "AlignmentScore": {
+      "additionalProperties": false,
+      "properties": {
+        "round_index": {
+          "minimum": 1,
+          "title": "Round Index",
+          "type": "integer"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": -1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "undefined_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Undefined Reason"
+        }
+      },
+      "required": [
+        "round_index",
+        "evidence_ids"
+      ],
+      "title": "AlignmentScore",
+      "type": "object"
+    },
+    "AlignmentTrajectory": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "lexical",
+            "syntactic",
+            "semantic",
+            "situation"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "scores": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/AlignmentScore"
+          },
+          "title": "Scores",
+          "type": "array"
+        }
+      },
+      "required": [
+        "level"
+      ],
+      "title": "AlignmentTrajectory",
+      "type": "object"
+    },
+    "AnalysisConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "config_id": {
+          "minLength": 1,
+          "title": "Config Id",
+          "type": "string"
+        },
+        "alpha": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Alpha",
+          "type": "number"
+        },
+        "tokenizer_id": {
+          "minLength": 1,
+          "title": "Tokenizer Id",
+          "type": "string"
+        },
+        "parser_id": {
+          "minLength": 1,
+          "title": "Parser Id",
+          "type": "string"
+        },
+        "encoder_id": {
+          "minLength": 1,
+          "title": "Encoder Id",
+          "type": "string"
+        },
+        "stopwords": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Stopwords",
+          "type": "array"
+        },
+        "recent_rounds": {
+          "default": 5,
+          "minimum": 2,
+          "title": "Recent Rounds",
+          "type": "integer"
+        },
+        "low_slope_tolerance": {
+          "default": 0.02,
+          "minimum": 0,
+          "title": "Low Slope Tolerance",
+          "type": "number"
+        },
+        "high_decline_threshold": {
+          "default": 0.02,
+          "exclusiveMinimum": 0,
+          "title": "High Decline Threshold",
+          "type": "number"
+        },
+        "keywords": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Keywords",
+          "type": "array"
+        },
+        "boundary_round_policy": {
+          "default": "reject",
+          "enum": [
+            "reject",
+            "drop_unpaired_edges"
+          ],
+          "title": "Boundary Round Policy",
+          "type": "string"
+        },
+        "provenance": {
+          "const": "EXTENSION",
+          "default": "EXTENSION",
+          "title": "Provenance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "config_id",
+        "alpha",
+        "tokenizer_id",
+        "parser_id",
+        "encoder_id"
+      ],
+      "title": "AnalysisConfig",
+      "type": "object"
+    },
+    "WindowSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "lexical",
+            "syntactic",
+            "semantic",
+            "situation"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "start_round": {
+          "minimum": 1,
+          "title": "Start Round",
+          "type": "integer"
+        },
+        "end_round": {
+          "minimum": 1,
+          "title": "End Round",
+          "type": "integer"
+        },
+        "observed_points": {
+          "minimum": 0,
+          "title": "Observed Points",
+          "type": "integer"
+        },
+        "mean": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mean"
+        },
+        "slope": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Slope"
+        },
+        "spearman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Spearman"
+        }
+      },
+      "required": [
+        "level",
+        "start_round",
+        "end_round",
+        "observed_points",
+        "mean",
+        "slope",
+        "spearman"
+      ],
+      "title": "WindowSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "conversation_id": {
+      "minLength": 1,
+      "title": "Conversation Id",
+      "type": "string"
+    },
+    "observation_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Observation Sha256",
+      "type": "string"
+    },
+    "context": {
+      "enum": [
+        "FULL",
+        "PARTIAL",
+        "NONE"
+      ],
+      "title": "Context",
+      "type": "string"
+    },
+    "analyzed_rounds": {
+      "minimum": 0,
+      "title": "Analyzed Rounds",
+      "type": "integer"
+    },
+    "trajectories": {
+      "items": {
+        "$ref": "#/$defs/AlignmentTrajectory"
+      },
+      "title": "Trajectories",
+      "type": "array"
+    },
+    "recent_summaries": {
+      "items": {
+        "$ref": "#/$defs/WindowSummary"
+      },
+      "title": "Recent Summaries",
+      "type": "array"
+    },
+    "patterns": {
+      "items": {
+        "$ref": "#/$defs/AlignmentPattern"
+      },
+      "title": "Patterns",
+      "type": "array"
+    },
+    "evidence_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "missing_information": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Information",
+      "type": "array"
+    },
+    "configuration": {
+      "$ref": "#/$defs/AnalysisConfig"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "resource_provenance": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Resource Provenance",
+      "type": "array"
+    }
+  },
+  "required": [
+    "conversation_id",
+    "observation_sha256",
+    "context",
+    "analyzed_rounds",
+    "trajectories",
+    "recent_summaries",
+    "patterns",
+    "evidence_ids",
+    "missing_information",
+    "configuration",
+    "limitations",
+    "resource_provenance"
+  ],
+  "title": "AnalysisResult",
+  "type": "object"
+}

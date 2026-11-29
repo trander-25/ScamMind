@@ -1,0 +1,102 @@
+{
+  "$defs": {
+    "NativeOutput": {
+      "additionalProperties": true,
+      "description": "ORIGINAL_CODE shape: preserve label spelling and additional raw fields.",
+      "properties": {
+        "label": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Label",
+          "type": "string"
+        },
+        "next_utterance": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Next Utterance"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "title": "NativeOutput",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "properties": {
+    "conversation": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Conversation",
+      "type": "string"
+    },
+    "output": {
+      "$ref": "#/$defs/NativeOutput"
+    },
+    "case": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Case"
+    },
+    "source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source"
+    },
+    "vishing": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vishing"
+    }
+  },
+  "required": [
+    "conversation",
+    "output"
+  ],
+  "title": "NativeSample",
+  "type": "object"
+}

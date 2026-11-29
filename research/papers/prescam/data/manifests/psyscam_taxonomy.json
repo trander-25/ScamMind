@@ -1,0 +1,26 @@
+{
+  "dataset_id": "psyscam_taxonomy",
+  "dataset_name": "psyscam_taxonomy",
+  "source_url": "https://raw.githubusercontent.com/KiteFlyKid/PsyScam/0e9f00409adf827749b32da68c7a1523a372d90a/data/PTs.csv",
+  "source_version": "0e9f00409adf827749b32da68c7a1523a372d90a",
+  "license": "Research/defensive restrictions; reuse grant otherwise unverified",
+  "access_date": "2026-11-28",
+  "checksum": "bccfb64ca0fe0f36756f00454dc92c9ea59e82b4e32ed839aa11a4f63a138679",
+  "record_count": 9,
+  "original_schema": {
+    "Technique": "CSV string",
+    "Label": "CSV string",
+    "Phase": "CSV string",
+    "Definition": "CSV string",
+    "Example": "CSV string",
+    "Verifier": "CSV string"
+  },
+  "normalized_schema": "taxonomy reference only",
+  "preprocessing_steps": [],
+  "privacy_status": "unreviewed; no automatic model processing",
+  "usage_restrictions": [
+    "private research storage",
+    "no redistribution",
+    "human privacy review before processing"
+  ]
+}

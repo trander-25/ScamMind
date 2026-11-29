@@ -1,0 +1,155 @@
+{
+  "$defs": {
+    "DefensiveAssessment": {
+      "additionalProperties": false,
+      "description": "ADAPTER: review context, never expose generated scammer dialogue or approve payment.",
+      "properties": {
+        "research_label": {
+          "$ref": "#/$defs/Label"
+        },
+        "interpretation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Interpretation"
+        },
+        "reviewed_context": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "title": "Reviewed Context",
+          "type": "array"
+        },
+        "verification_required": {
+          "const": true,
+          "default": true,
+          "title": "Verification Required",
+          "type": "boolean"
+        },
+        "payment_authorization": {
+          "const": "not_provided",
+          "default": "not_provided",
+          "title": "Payment Authorization",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_label",
+        "interpretation",
+        "reviewed_context"
+      ],
+      "title": "DefensiveAssessment",
+      "type": "object"
+    },
+    "EvidenceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "conversation_id": {
+          "minLength": 1,
+          "title": "Conversation Id",
+          "type": "string"
+        },
+        "message_id": {
+          "minLength": 1,
+          "title": "Message Id",
+          "type": "string"
+        },
+        "start_char": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Char"
+        },
+        "end_char": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Char"
+        }
+      },
+      "required": [
+        "conversation_id",
+        "message_id"
+      ],
+      "title": "EvidenceReference",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "Label": {
+      "enum": [
+        "scam",
+        "non_scam"
+      ],
+      "title": "Label",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "result_origin": {
+      "enum": [
+        "MOCK_RESULT",
+        "saved_prediction_evaluation"
+      ],
+      "title": "Result Origin",
+      "type": "string"
+    },
+    "classification": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Classification",
+      "type": "object"
+    },
+    "judge_summary": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Judge Summary",
+      "type": "object"
+    },
+    "defensive_assessment": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DefensiveAssessment"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "interpretation": {
+      "const": "structural_verification_not_research_performance",
+      "title": "Interpretation",
+      "type": "string"
+    }
+  },
+  "required": [
+    "result_origin",
+    "classification",
+    "judge_summary",
+    "interpretation"
+  ],
+  "title": "ResearchReport",
+  "type": "object"
+}

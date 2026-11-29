@@ -1,0 +1,33 @@
+{
+  "result_status": "PAPER_REPORTED",
+  "locally_reproduced": false,
+  "source_version": "arxiv:2605.12243v1",
+  "source": "Table 4, p.17",
+  "columns": [
+    "Dimension",
+    "What it measures (paraphrase)"
+  ],
+  "rows": [
+    [
+      "PT Accuracy",
+      "Correctness/completeness of labels"
+    ],
+    [
+      "Summary Quality",
+      "Source faithfulness"
+    ],
+    [
+      "Round Structure",
+      "Round and role separation"
+    ],
+    [
+      "Verbatim Accuracy",
+      "Exact quotations"
+    ],
+    [
+      "Winner (Head-to-head)",
+      "A better / Equal / B better"
+    ]
+  ],
+  "notes": ""
+}

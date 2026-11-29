@@ -1,0 +1,38 @@
+# Security và privacy
+
+Hardening theo ADR-0010 đã thêm production config validation, TrustedHostMiddleware, signed visitor
+cookie, actual-body byte limit, quota 429 và storage 503 normalization. Global concurrency và quota
+scopes được bảo vệ trong SQL. Visitor limits bổ sung IP/session limits. Production factory chặn
+custom provider/store, runtime dùng PostgreSQL verify-full và DeepSeek thật. app deadlines bảo vệ
+request và paid calls; unknown outcomes giữ conservative usage reservation/lease.
+Expiry purge thực hiện batch 100 mỗi phút. UI localStorage giữ quyền từng phiên và metadata,
+sessionStorage giữ con trỏ phiên Personal. Transcript và evidence đọc lại từ API.
+Native process chạy trên host; template service giới hạn filesystem và user. Public host/TLS và
+backup/restore cần kiểm chứng riêng.
+
+Ownership token random 256-bit, database chỉ giữ SHA256. Token chuyển Bearer header, không qua URL.
+Session IDs khó đoán, mọi truy cập resource đều kiểm tra owner. Cùng origin frontend/API, mutation
+kiểm tra Origin khi có. Không wildcard CORS. Tạo phiên Personal và Sandbox mở công khai.
+Hai chế độ dùng chung rate limits theo visitor/IP và ngân sách AI toàn hệ thống. Mọi thao tác
+trên dữ liệu phiên vẫn yêu cầu owner token. Ai dùng chung hồ sơ trình duyệt có thể mở lịch sử.
+
+Redaction chạy trước persist/LLM cho labelled OTP/PIN/password, email, API key, database URL và
+chuỗi số dài. Đây là heuristic, chưa bao phủ mọi dạng PII hoặc secret. Không yêu cầu dữ liệu nhạy cảm.
+Không log request body, prompt, upstream error body hoặc private model reasoning. Agent timeline chỉ
+có task/status/model/latency và exception type. Structured hypotheses không là independent verification.
+
+Evidence injection được coi untrusted data trong system prompt. Exact ID/excerpt validator chặn
+fabricated references. Output filter chặn URL/số dài/key và mẫu yêu cầu credential. Đây là guardrails
+ban đầu, chưa được red-team rộng. Không có tự truy cập URL/QR, tool call hoặc payment enforcement.
+
+Actual request body giới hạn 512KiB kể cả chunked, text limits qua Pydantic. Screenshot upload chưa implement. Consent được yêu cầu khi tạo session. Không sử dụng conversation
+cho training. Partner intelligence chỉ trả trong sandbox có consent. Delete API xóa state/replay.
+Expiry logical mặc định 7 ngày, physical cleanup theo batch mỗi phút. Database encryption at rest
+thuộc cấu hình cloud provider, chưa xác minh từ app. HTTPS termination cần hosting reverse proxy.
+
+Theo ADR-0013, rate_limit_backend=memory chỉ áp dụng một worker, atomic trong event loop,
+capacity 20.000 keys và reset frequency khi restart. AI budgets/reservations/global concurrency
+vẫn atomic SQL. Database rate backend giữ lựa chọn persistent frequency counters. Streaming draft
+được kiểm tra theo câu và có thể bị từ chối khi final validation fail; chưa là final assessment.
+Adapter metadata dư có audit và không tự sửa facts/enum. Redaction email đã giới hạn độ dài regex
+và bỏ qua scan khi không có @ để tránh độ trễ với chuỗi dài không có khoảng trắng.

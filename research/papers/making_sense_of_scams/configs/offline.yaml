@@ -1,0 +1,11 @@
+config_id: synthetic-alignment-v1
+alpha: 0.4
+tokenizer_id: regex-unicode-v1
+parser_id: synthetic-supplied-labels-v1
+encoder_id: synthetic-supplied-vectors-v1
+stopwords: [the, a, an, and, is]
+recent_rounds: 5
+low_slope_tolerance: 0.02
+high_decline_threshold: 0.02
+keywords: [project]
+provenance: EXTENSION

@@ -1,0 +1,44 @@
+{
+  "result_status": "REPORTED_BY_AUTHORS",
+  "locally_reproduced": false,
+  "source": "EACL 2026 paper Table 18, printed p.36 / PDF p.26",
+  "transcription": "Numeric/categorical table transcribed with HTML assistance, visually checked against provided final PDF. Text retained as strings, including inequality/rounding notation.",
+  "rows": [
+    [
+      "Stage",
+      "Suspicion (M ± SD)",
+      "Relevance",
+      "Anxiety"
+    ],
+    [
+      "Stage 1",
+      "5.37 ± 1.89",
+      "3.72 ± 1.87",
+      "3.76 ± 1.93"
+    ],
+    [
+      "Stage 2",
+      "5.06 ± 1.90",
+      "3.59 ± 1.89",
+      "3.57 ± 1.91"
+    ],
+    [
+      "Stage 3",
+      "4.21 ± 2.06",
+      "3.84 ± 1.97",
+      "3.70 ± 1.89"
+    ],
+    [
+      "Stage 4",
+      "5.83 ± 1.64",
+      "3.69 ± 2.03",
+      "3.60 ± 2.06"
+    ],
+    [
+      "Stage 5",
+      "5.27 ± 2.08",
+      "3.53 ± 2.00",
+      "3.51 ± 2.05"
+    ]
+  ]
+}

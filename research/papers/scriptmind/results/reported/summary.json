@@ -1,0 +1,43 @@
+{
+  "result_status": "REPORTED_BY_AUTHORS",
+  "locally_reproduced": false,
+  "dataset": {
+    "original_cases": 571,
+    "utterances": 48229,
+    "initial_scammer_utterances": 23771,
+    "csid_instances": 22712,
+    "scam_instances": 11356,
+    "benign_instances": 11356,
+    "source": "Table 1 p.13; equal class totals derived from balanced total, Section 3.2.2"
+  },
+  "behavior": {
+    "cohens_kappa": 0.91,
+    "sr_at_least_2": 251,
+    "sr_at_least_20": 28,
+    "maximum_sr": 74.19,
+    "source": "Appendix C pp.24-25"
+  },
+  "cognitive": {
+    "recruited": 98,
+    "main": 90,
+    "preliminary": 8,
+    "groups": 3,
+    "main_per_group": 30,
+    "stages": 5,
+    "utterances": 40,
+    "likert_points": 7,
+    "source": "Appendix E pp.26-28"
+  },
+  "figures": {
+    "3": "Same five-stage group means as Table 3",
+    "9": "Pooled suspicion/relevance/anxiety trends: Table 18",
+    "10": "Visual comparison corresponds to Table 21; bar heights appear inconsistent with printed means; not digitized",
+    "11": "Same group-stage means as Table 23; stage 5 below stage 4, despite narrative claiming highest final stage"
+  },
+  "aggregate_claims": {
+    "overall_over_gpt4o_percent": 13,
+    "mean_finetuning_improvement_percent": 51,
+    "source": "Section 4 p.15",
+    "note": "Author aggregate claims, formula not disclosed; NOT accuracy percentage-point differences."
+  }
+}

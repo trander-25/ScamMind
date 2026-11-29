@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-28",
+  "result_kind": "IMPLEMENTATION_VERIFICATION_NOT_SCIENTIFIC_PERFORMANCE",
+  "tests": {"passed": 32, "failed": 0, "skipped": 0},
+  "pytest_command": "uv run --locked --package scammind-research-scriptmind --extra statistics pytest research/papers/scriptmind/tests -q",
+  "ruff_check": "passed",
+  "ruff_format_check": "passed",
+  "mypy_source_files": 12,
+  "mypy_status": "passed",
+  "mock_demo": "MOCK_RESULT; two neutral structural fixtures",
+  "training_dry_run": "BLOCKED; nine missing parameters; no training executed",
+  "real_inference_executed": false,
+  "original_benchmark_reproduced": false
+}

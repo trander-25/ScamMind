@@ -1,0 +1,78 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "conversation_id": {
+      "minLength": 1,
+      "title": "Conversation Id",
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Source Sha256",
+      "type": "string"
+    },
+    "annotator_id": {
+      "minLength": 1,
+      "title": "Annotator Id",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "verified_financial_request",
+        "no_request",
+        "nonfinancial_only",
+        "uncertain"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "request_message_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Request Message Id"
+    },
+    "requesting_speaker": {
+      "anyOf": [
+        {
+          "enum": [
+            "A",
+            "B"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Requesting Speaker"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    },
+    "provenance": {
+      "const": "EXTENSION",
+      "default": "EXTENSION",
+      "title": "Provenance",
+      "type": "string"
+    }
+  },
+  "required": [
+    "conversation_id",
+    "source_sha256",
+    "annotator_id",
+    "status"
+  ],
+  "title": "FinancialRequestAnnotation",
+  "type": "object"
+}

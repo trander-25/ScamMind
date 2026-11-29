@@ -1,0 +1,32 @@
+{
+  "result_status": "REPORTED_BY_AUTHORS",
+  "locally_reproduced": false,
+  "source": "EACL 2026 paper Table 19, printed p.36 / PDF p.26",
+  "transcription": "Numeric/categorical table transcribed with HTML assistance, visually checked against provided final PDF. Text retained as strings, including inequality/rounding notation.",
+  "rows": [
+    [
+      "Variable",
+      "F(4, 356)",
+      "P",
+      "Partial η²"
+    ],
+    [
+      "Suspicion",
+      "23.20",
+      "<.001",
+      ".207"
+    ],
+    [
+      "Relevance",
+      "1.45",
+      ".217",
+      ".016"
+    ],
+    [
+      "Anxiety",
+      "1.10",
+      ".359",
+      ".012"
+    ]
+  ]
+}

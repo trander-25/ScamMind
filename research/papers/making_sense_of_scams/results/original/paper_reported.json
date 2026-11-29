@@ -1,0 +1,44 @@
+{
+  "result_kind": "paper_reported",
+  "source": "arxiv:2604.23973v1",
+  "source_sha256": "896f7f68b9db154853060e803ed1a24b5df3925362af9135f70cc75d7ffb19bf",
+  "experiment_1": {
+    "locator": "IV.A pp3-4 Fig3",
+    "original_conversations": 83,
+    "mean_messages_reported": 637.67,
+    "retained_conversations": 47,
+    "rounds_per_conversation": 40,
+    "merged_utterances_per_conversation": 80,
+    "lexical_approximate_range": [0.03, 0.05],
+    "syntactic_approximate_level": 0.38,
+    "high_level_trajectory_description": "roughly stable first30 rounds; decline final10",
+    "wilcoxon_n": 47,
+    "low_level_trend_p": ">0.05",
+    "high_level_negative_trend_p": "<0.001",
+    "exact_rho_p_and_ci_arrays": null
+  },
+  "experiment_2": {
+    "locator": "IV.B pp4-6 TableI Fig4",
+    "participants": 30,
+    "gender_reported": {"male": 19, "female": 11},
+    "age_groups_reported": {"20-30": 7, "30-40": 20, "40-50": 3},
+    "scam_dialogues": 10,
+    "non_scam_dialogues": 10,
+    "rounds_per_dialogue": 20,
+    "decision_maker": "human_participant",
+    "table_I": [
+      {"condition": 0, "precision": 0.56, "recall": 0.67, "f1": 0.61},
+      {"condition": 1, "precision": 0.59, "recall": 0.67, "f1": 0.63},
+      {"condition": 2, "precision": 0.62, "recall": 0.77, "f1": 0.69},
+      {"condition": 3, "precision": 0.64, "recall": 0.77, "f1": 0.70},
+      {"condition": 4, "precision": 0.81, "recall": 0.83, "f1": 0.82}
+    ],
+    "detection_omnibus_and_pairwise_significant": false,
+    "detection_p": ">0.05",
+    "confidence_overall_p": "<0.001",
+    "confidence_multi_vs_baselines_p": "<0.001",
+    "confidence_approximate_rounds": {"no_hint": {"onset": 11, "plateau": 17}, "multi_level": {"onset": 8, "plateau": 13}},
+    "raw_records_available": false
+  },
+  "independently_reproduced": false
+}

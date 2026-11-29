@@ -1,0 +1,27 @@
+schema_version: 1
+paper_id: replace_me
+title: null
+authors: []
+publication_year: null
+source:
+  canonical_url: null
+  version: null
+  accessed_on: null
+  checksum_sha256: null
+  license: null
+status: queued
+integration_status: not_assessed
+components:
+  implemented: []
+  not_implemented: []
+resources:
+  assessment_status: not_assessed
+  # Điền từng resource: name, source_url, status, access_conditions, notes.
+  items: []
+deviations: []
+implementation_assumptions: []
+reusable_candidates: []
+integration:
+  decision_record: null
+  evidence_reports: []
+  notes: "Chưa đề xuất hoặc chấp nhận product integration."

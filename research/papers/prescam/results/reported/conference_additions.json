@@ -1,0 +1,199 @@
+{
+  "result_status": "PAPER_REPORTED",
+  "locally_reproduced": false,
+  "source_version": "COLM2026-final-28pages",
+  "notes": [
+    "Separate from supplied arxiv-v1 profile",
+    "Final Table10 narrative says BERT strongest across k, but listed k3 AUC64.9 is below TFIDF67.6 and others; preserve numbers without endorsing ranking claim."
+  ],
+  "table9": {
+    "source": "D.6 p.20",
+    "columns": [
+      "Model",
+      "R1",
+      "R2",
+      "R3",
+      "Avg",
+      "APIcostUSD(200cases)"
+    ],
+    "rows": [
+      [
+        "MINIMAX-2.5",
+        7.01,
+        7.48,
+        7.61,
+        7.37,
+        "approximately0.50"
+      ],
+      [
+        "GPT-5",
+        7.25,
+        7.66,
+        7.74,
+        7.55,
+        3.04
+      ],
+      [
+        "GEMINI-2.5-FLASH",
+        6.94,
+        7.5,
+        7.62,
+        7.35,
+        1.1
+      ],
+      [
+        "CLAUDE-HAIKU-4.5",
+        6.99,
+        7.41,
+        7.64,
+        7.35,
+        3.2
+      ]
+    ]
+  },
+  "table10": {
+    "source": "H.2/Table10 p.24",
+    "columns": [
+      "Method",
+      "AUCk1",
+      "AUCk2",
+      "AUCk3",
+      "AUPRk1",
+      "AUPRk2",
+      "AUPRk3",
+      "ATk1",
+      "ATk2",
+      "ATk3"
+    ],
+    "rows": [
+      [
+        "position only",
+        77.6,
+        64.7,
+        61.4,
+        53.3,
+        72.4,
+        85.9,
+        1.76,
+        1.99,
+        1.99
+      ],
+      [
+        "TF-IDF",
+        81.1,
+        69.6,
+        67.6,
+        61.6,
+        78.3,
+        89.3,
+        1.58,
+        1.69,
+        1.69
+      ],
+      [
+        "mlp tfidf",
+        79.6,
+        69.0,
+        67.5,
+        59.0,
+        78.4,
+        89.2,
+        1.6,
+        1.73,
+        1.72
+      ],
+      [
+        "mlp embed",
+        81.6,
+        68.8,
+        65.3,
+        61.9,
+        77.9,
+        88.2,
+        1.57,
+        1.69,
+        1.74
+      ],
+      [
+        "LSTM",
+        79.5,
+        66.4,
+        62.6,
+        56.5,
+        75.4,
+        87.5,
+        1.73,
+        1.86,
+        1.89
+      ],
+      [
+        "hierarchical",
+        79.5,
+        66.8,
+        65.2,
+        60.2,
+        77.0,
+        89.0,
+        1.6,
+        1.84,
+        1.88
+      ],
+      [
+        "transformer",
+        79.6,
+        67.7,
+        65.0,
+        56.7,
+        77.1,
+        88.2,
+        1.71,
+        1.79,
+        1.81
+      ],
+      [
+        "BERT",
+        83.4,
+        70.5,
+        64.9,
+        65.6,
+        79.7,
+        88.3,
+        1.5,
+        1.63,
+        1.77
+      ],
+      [
+        "GPT-4O-MINI",
+        67.4,
+        60.8,
+        60.0,
+        44.9,
+        70.8,
+        85.8,
+        1.8,
+        1.93,
+        2.01
+      ],
+      [
+        "DEEPSEEK-V3.2",
+        69.9,
+        65.2,
+        65.4,
+        47.3,
+        74.0,
+        88.0,
+        1.74,
+        1.96,
+        1.83
+      ]
+    ]
+  },
+  "table11": {
+    "source": "H.3p.25",
+    "same_numeric_values_as": "arxiv-v1 Table9,stored table_09.json"
+  },
+  "appendixI": {
+    "source": "p.28",
+    "summary": "Practitioners should not infer progression competence from fluent general-purpose LLM outputs;no production safety guarantee."
+  }
+}

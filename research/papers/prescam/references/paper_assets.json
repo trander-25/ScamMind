@@ -1,0 +1,24 @@
+[
+  {
+    "resource_id": "supplied_pdf",
+    "source_url": "https://arxiv.org/pdf/2605.12243v1",
+    "local_path": "D:/Projects/ScamMind/Papers/PreScam A Benchmark for Predicting Scam Progression from Early Conversations.pdf",
+    "version": "arxiv-v1",
+    "bytes": 2766928,
+    "sha256": "c78ede4911e033fcb04b98b29e775c011a51fac7f6a3fb64bdf06153d01883d3",
+    "download_status": "supplied",
+    "verification_status": "metadata_and_content_reviewed",
+    "usage": "Read/paraphrase/cite; no entire-paper redistribution grant assumed"
+  },
+  {
+    "resource_id": "conference_pdf",
+    "source_url": "https://proceedings.colm.cc/paper_files/paper/2026/file/ad15848baa3932c0d2deabf0e11d1dcd-Paper-Conference.pdf",
+    "local_path": "artifacts/prescam_source_review/publisher-curl.pdf",
+    "version": "COLM2026-final",
+    "bytes": 2694413,
+    "sha256": "ba42a9ae48ae425c4ee05243da095cefae077f2fb264dd7d8f9ab987adf89b34",
+    "download_status": "downloaded",
+    "verification_status": "metadata_and_content_reviewed",
+    "usage": "Read/paraphrase/cite; no entire-paper redistribution grant assumed"
+  }
+]

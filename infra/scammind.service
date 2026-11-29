@@ -1,0 +1,25 @@
+[Unit]
+Description=ScamMind API and web
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=scammind
+Group=scammind
+WorkingDirectory=/opt/scammind
+Environment=PYTHONPATH=/opt/scammind
+Environment=APP_ENV=production
+EnvironmentFile=/etc/scammind/runtime.env
+ExecStart=/opt/scammind/.venv/bin/uvicorn apps.api.main:app --host 127.0.0.1 --port 8080 --workers 1 --no-access-log --proxy-headers --forwarded-allow-ips 127.0.0.1 --timeout-graceful-shutdown 110
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=125
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/scammind/local
+
+[Install]
+WantedBy=multi-user.target

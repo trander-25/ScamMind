@@ -1,0 +1,111 @@
+{
+  "$defs": {
+    "EvidenceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "conversation_id": {
+          "minLength": 1,
+          "title": "Conversation Id",
+          "type": "string"
+        },
+        "message_id": {
+          "minLength": 1,
+          "title": "Message Id",
+          "type": "string"
+        },
+        "start_char": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Char"
+        },
+        "end_char": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Char"
+        }
+      },
+      "required": [
+        "conversation_id",
+        "message_id"
+      ],
+      "title": "EvidenceReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "report_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Report Id",
+      "type": "string"
+    },
+    "score": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Score"
+    },
+    "status": {
+      "enum": [
+        "predicted",
+        "insufficient_context",
+        "invalid_output",
+        "unavailable"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "model_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Model Id",
+      "type": "string"
+    },
+    "evidence": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EvidenceReference"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "interpretation": {
+      "const": "termination_proximity_not_scam_or_loss_probability",
+      "default": "termination_proximity_not_scam_or_loss_probability",
+      "title": "Interpretation",
+      "type": "string"
+    }
+  },
+  "required": [
+    "report_id",
+    "score",
+    "status",
+    "model_id"
+  ],
+  "title": "TerminationPrediction",
+  "type": "object"
+}

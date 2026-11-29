@@ -1,0 +1,208 @@
+{
+  "$defs": {
+    "ComponentModels": {
+      "additionalProperties": false,
+      "properties": {
+        "generator": {
+          "$ref": "#/$defs/ModelConfiguration"
+        },
+        "safety_filter": {
+          "$ref": "#/$defs/ModelConfiguration"
+        },
+        "information_extractor": {
+          "$ref": "#/$defs/ModelConfiguration"
+        }
+      },
+      "required": [
+        "generator",
+        "safety_filter",
+        "information_extractor"
+      ],
+      "title": "ComponentModels",
+      "type": "object"
+    },
+    "ModelConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "provider_id": {
+          "minLength": 1,
+          "title": "Provider Id",
+          "type": "string"
+        },
+        "model_id": {
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "maximum": 2,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature"
+        },
+        "max_output_tokens": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Output Tokens"
+        }
+      },
+      "required": [
+        "provider_id",
+        "model_id"
+      ],
+      "title": "ModelConfiguration",
+      "type": "object"
+    },
+    "ProcessingSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "const": "async_batch",
+          "title": "Mode",
+          "type": "string"
+        },
+        "batch_size": {
+          "exclusiveMinimum": 0,
+          "title": "Batch Size",
+          "type": "integer"
+        },
+        "max_summary_words": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Summary Words"
+        }
+      },
+      "required": [
+        "mode",
+        "batch_size"
+      ],
+      "title": "ProcessingSettings",
+      "type": "object"
+    },
+    "SessionSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "max_user_turns": {
+          "exclusiveMinimum": 0,
+          "title": "Max User Turns",
+          "type": "integer"
+        },
+        "termination_token": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Termination Token",
+          "type": "string"
+        },
+        "termination_response": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Termination Response",
+          "type": "string"
+        },
+        "unsafe_response": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Unsafe Response",
+          "type": "string"
+        },
+        "error_response": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Error Response",
+          "type": "string"
+        }
+      },
+      "required": [
+        "max_user_turns",
+        "termination_token",
+        "termination_response",
+        "unsafe_response",
+        "error_response"
+      ],
+      "title": "SessionSettings",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "mode": {
+      "const": "offline",
+      "title": "Mode",
+      "type": "string"
+    },
+    "models": {
+      "$ref": "#/$defs/ComponentModels"
+    },
+    "prompt_manifest": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Prompt Manifest",
+      "type": "string"
+    },
+    "prompt_version": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Prompt Version",
+      "type": "string"
+    },
+    "in_context_examples": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "In Context Examples",
+      "type": "string"
+    },
+    "storage_backend": {
+      "const": "memory",
+      "title": "Storage Backend",
+      "type": "string"
+    },
+    "schema_profile": {
+      "const": "published_subset_open",
+      "title": "Schema Profile",
+      "type": "string"
+    },
+    "session": {
+      "$ref": "#/$defs/SessionSettings"
+    },
+    "processing": {
+      "$ref": "#/$defs/ProcessingSettings"
+    }
+  },
+  "required": [
+    "mode",
+    "models",
+    "prompt_manifest",
+    "prompt_version",
+    "in_context_examples",
+    "storage_backend",
+    "schema_profile",
+    "session",
+    "processing"
+  ],
+  "title": "RuntimeConfiguration",
+  "type": "object"
+}

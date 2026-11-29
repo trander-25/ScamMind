@@ -1,0 +1,61 @@
+schema_version: 1
+paper_id: case
+package_directory: 01_case
+title: "CASE: An Agentic AI Framework for Enhancing Scam Intelligence in Digital Payments"
+authors: [Nitish Jaipuria, Lorenzo Gatto, Zijun Kan, Shankey Poddar, Bill Cheung, Diksha Bansal, Ramanan Balakrishnan, Aviral Suri, Jose Estevez]
+affiliation: Google, Inc.
+publication_year: 2025
+source:
+  canonical_url: https://arxiv.org/abs/2508.19932v2
+  version: arxiv-v2
+  version_date: "2026-05-01"
+  accessed_on: "2026-11-28"
+  checksum_sha256: 35cbb25e4848864ea46cf151b5e80992ea18053130017e1943142e84a9b4c20f
+  license: CC-BY-4.0
+  local_pdf: "D:/Projects/ScamMind/Papers/CASE An Agentic AI Framework for Enhancing Scam Intelligence in Digital Payments.pdf"
+  pages: 7
+  figures: 5
+  tables: 2
+  publication: "2025 IEEE International Conference on Big Data, pp. 2177–2183"
+  publication_doi: https://doi.org/10.1109/BigData66926.2025.11402424
+status: implemented
+implementation_scope: offline_architectural_reproduction
+experimental_reproduction: not_run
+integration_status: not_assessed
+components:
+  implemented:
+    - parallel_generator_and_input_safety_adapters
+    - deterministic_decision_logic
+    - session_and_transcript_management
+    - schema_guided_extraction_adapter
+    - published_subset_schema_validation
+    - in_memory_stores_and_async_batch
+    - downstream_json_export_boundary
+    - classification_metrics_and_evaluation_contracts
+  not_implemented:
+    - original_gemini_behavior_and_base_safeguards
+    - original_google_prompts_and_complete_schema
+    - golden_dataset_experimental_reproduction
+    - expert_human_and_autorater_evaluation
+    - production_risk_and_enforcement_models
+resources:
+  assessment_status: assessed_provided_paper
+  items:
+    - {name: original_pdf, status: available, notes: "Đã đọc 7 trang và kiểm tra trực quan cả 5 figures, 2 tables."}
+    - {name: original_prompts, status: undisclosed, notes: "Chỉ công bố prompt architecture, không nguyên văn."}
+    - {name: complete_schema_and_enums, status: undisclosed, notes: "Table I là subset; Fig. 3 thêm FAKE_LOTTERY."}
+    - {name: golden_dataset, status: unavailable, notes: "Không cung cấp cùng paper, không có download link trong PDF; chưa tìm hết nguồn ngoài."}
+    - {name: expert_rubrics_and_autoraters, status: undisclosed, notes: "Không công bố rubric, prompt hoặc implementation."}
+    - {name: google_production_code_and_risk_models, status: undisclosed, notes: "Không được cung cấp trong PDF."}
+    - {name: gemini_api_availability, status: not_assessed, notes: "Không kết nối hoặc tự thay model."}
+deviations:
+  - "Fake providers thay Gemini; không semantic performance claim."
+  - "Project prompts và synthetic ICL thay tài nguyên không được cung cấp."
+  - "Memory/manual bounded batch thay hạ tầng production không công bố."
+implementation_assumptions:
+  - "CASE-X01..X06; xem docs/TECHNICAL_SPEC.md và docs/LIMITATIONS.md."
+reusable_candidates: [interview_orchestration, input_safety_boundary, schema_guided_extraction, async_transcript_processing, exact_match_evaluation]
+integration:
+  decision_record: null
+  evidence_reports: []
+  notes: "Chưa đề xuất hoặc chấp nhận product integration."

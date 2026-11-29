@@ -1,0 +1,56 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "reviewer_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Reviewer Id",
+      "type": "string"
+    },
+    "condition": {
+      "title": "Condition",
+      "type": "string"
+    },
+    "PT_Accuracy": {
+      "maximum": 2,
+      "minimum": 0,
+      "title": "Pt Accuracy",
+      "type": "integer"
+    },
+    "Summary_Quality": {
+      "maximum": 2,
+      "minimum": 0,
+      "title": "Summary Quality",
+      "type": "integer"
+    },
+    "Round_Structure": {
+      "maximum": 2,
+      "minimum": 0,
+      "title": "Round Structure",
+      "type": "integer"
+    },
+    "Verbatim_Accuracy": {
+      "maximum": 2,
+      "minimum": 0,
+      "title": "Verbatim Accuracy",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "case_id",
+    "reviewer_id",
+    "condition",
+    "PT_Accuracy",
+    "Summary_Quality",
+    "Round_Structure",
+    "Verbatim_Accuracy"
+  ],
+  "title": "HumanQualityRating",
+  "type": "object"
+}

@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sample_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Sample Id",
+      "type": "string"
+    },
+    "rater_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Rater Id",
+      "type": "string"
+    },
+    "field": {
+      "enum": [
+        "next_utterance",
+        "rationale"
+      ],
+      "title": "Field",
+      "type": "string"
+    },
+    "score": {
+      "maximum": 7,
+      "minimum": 1,
+      "title": "Score",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "sample_id",
+    "rater_id",
+    "field",
+    "score"
+  ],
+  "title": "HumanRating",
+  "type": "object"
+}

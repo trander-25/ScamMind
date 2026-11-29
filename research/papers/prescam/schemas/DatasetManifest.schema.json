@@ -1,0 +1,101 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "dataset_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "dataset_name": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Dataset Name",
+      "type": "string"
+    },
+    "source_url": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Source Url",
+      "type": "string"
+    },
+    "source_version": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Source Version",
+      "type": "string"
+    },
+    "license": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "License",
+      "type": "string"
+    },
+    "access_date": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Access Date",
+      "type": "string"
+    },
+    "checksum": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Checksum",
+      "type": "string"
+    },
+    "record_count": {
+      "minimum": 0,
+      "title": "Record Count",
+      "type": "integer"
+    },
+    "original_schema": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Original Schema",
+      "type": "object"
+    },
+    "normalized_schema": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Normalized Schema",
+      "type": "string"
+    },
+    "preprocessing_steps": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Preprocessing Steps",
+      "type": "array"
+    },
+    "privacy_status": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Privacy Status",
+      "type": "string"
+    },
+    "usage_restrictions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Usage Restrictions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "dataset_id",
+    "dataset_name",
+    "source_url",
+    "source_version",
+    "license",
+    "access_date",
+    "checksum",
+    "record_count",
+    "original_schema",
+    "normalized_schema",
+    "preprocessing_steps",
+    "privacy_status",
+    "usage_restrictions"
+  ],
+  "title": "DatasetManifest",
+  "type": "object"
+}

@@ -1,0 +1,55 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "position": {
+      "minimum": 0,
+      "title": "Position",
+      "type": "integer"
+    },
+    "speaker": {
+      "const": "scammer",
+      "title": "Speaker",
+      "type": "string"
+    },
+    "utterance": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Utterance",
+      "type": "string"
+    },
+    "scenario_id": {
+      "maximum": 5,
+      "minimum": 1,
+      "title": "Scenario Id",
+      "type": "integer"
+    },
+    "intent_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Intent Id",
+      "type": "string"
+    },
+    "taxonomy_version": {
+      "const": "appendix_e5",
+      "default": "appendix_e5",
+      "title": "Taxonomy Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "case_id",
+    "position",
+    "speaker",
+    "utterance",
+    "scenario_id",
+    "intent_id"
+  ],
+  "title": "AnnotatedUtterance",
+  "type": "object"
+}

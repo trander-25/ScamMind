@@ -1,0 +1,78 @@
+{
+  "$defs": {
+    "ConfidenceRating": {
+      "additionalProperties": false,
+      "properties": {
+        "round_index": {
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Round Index",
+          "type": "integer"
+        },
+        "rating": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Rating",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "round_index",
+        "rating"
+      ],
+      "title": "ConfidenceRating",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "participant_id": {
+      "minLength": 1,
+      "title": "Participant Id",
+      "type": "string"
+    },
+    "dialogue_id": {
+      "minLength": 1,
+      "title": "Dialogue Id",
+      "type": "string"
+    },
+    "condition": {
+      "maximum": 4,
+      "minimum": 0,
+      "title": "Condition",
+      "type": "integer"
+    },
+    "truth_scam": {
+      "title": "Truth Scam",
+      "type": "boolean"
+    },
+    "judged_scam": {
+      "title": "Judged Scam",
+      "type": "boolean"
+    },
+    "final_round": {
+      "maximum": 20,
+      "minimum": 1,
+      "title": "Final Round",
+      "type": "integer"
+    },
+    "confidence": {
+      "items": {
+        "$ref": "#/$defs/ConfidenceRating"
+      },
+      "title": "Confidence",
+      "type": "array"
+    }
+  },
+  "required": [
+    "participant_id",
+    "dialogue_id",
+    "condition",
+    "truth_scam",
+    "judged_scam",
+    "final_round",
+    "confidence"
+  ],
+  "title": "StudyTrial",
+  "type": "object"
+}

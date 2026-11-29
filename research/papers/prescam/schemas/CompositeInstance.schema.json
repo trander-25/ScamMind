@@ -1,0 +1,202 @@
+{
+  "$defs": {
+    "PaperRound": {
+      "additionalProperties": false,
+      "properties": {
+        "scammer_action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Scammer Action"
+        },
+        "scammer_action_verbatim": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Scammer Action Verbatim"
+        },
+        "victim_action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Victim Action"
+        },
+        "victim_action_verbatim": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Victim Action Verbatim"
+        },
+        "PTs": {
+          "items": {
+            "$ref": "#/$defs/PsychologicalTechnique"
+          },
+          "title": "Pts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scammer_action",
+        "scammer_action_verbatim",
+        "victim_action",
+        "victim_action_verbatim",
+        "PTs"
+      ],
+      "title": "PaperRound",
+      "type": "object"
+    },
+    "PsychologicalTechnique": {
+      "enum": [
+        "Authority",
+        "Phantom Riches",
+        "Fear and Intimidation",
+        "Liking",
+        "Urgency and Scarcity",
+        "Pretext and Trust",
+        "Evoking Social Norms",
+        "Consistency",
+        "Social Proof"
+      ],
+      "title": "PsychologicalTechnique",
+      "type": "string"
+    },
+    "ScamCategory": {
+      "description": "Twenty names observed in the official demo, not a universal fraud taxonomy.",
+      "enum": [
+        "Advance Fee Loan",
+        "Bank/Credit Card Company Imposter",
+        "Counterfeit Product",
+        "Credit Cards",
+        "CryptoCurrency",
+        "Debt Collections",
+        "Employment",
+        "Fake Invoice/Supplier Bill",
+        "Home Improvement",
+        "Identity Theft",
+        "Investment",
+        "Other",
+        "Phishing",
+        "Rental",
+        "Retail Business",
+        "Romance",
+        "Sweepstakes/Lottery/Prizes",
+        "Tech Support",
+        "Travel/Vacation/Timeshare",
+        "Worthless Problem-solving Service"
+      ],
+      "title": "ScamCategory",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Task's composite representation; explicit mapping, not claimed native field names.",
+  "properties": {
+    "initial_contact": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Initial Contact"
+    },
+    "engagement": {
+      "items": {
+        "$ref": "#/$defs/PaperRound"
+      },
+      "title": "Engagement",
+      "type": "array"
+    },
+    "outcome": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Outcome"
+    },
+    "scam_category": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ScamCategory"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "original_narrative": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Original Narrative"
+    },
+    "scammed": {
+      "anyOf": [
+        {
+          "enum": [
+            0,
+            1
+          ],
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Scammed"
+    },
+    "scammed_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Scammed Reason"
+    }
+  },
+  "required": [
+    "initial_contact",
+    "engagement",
+    "outcome",
+    "scam_category",
+    "original_narrative",
+    "scammed",
+    "scammed_reason"
+  ],
+  "title": "CompositeInstance",
+  "type": "object"
+}

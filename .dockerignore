@@ -1,0 +1,16 @@
+.env
+.env.*
+.git
+.venv
+node_modules
+local
+research/papers/*/upstream
+research/papers/*/data
+research/papers/*/sources
+research/papers/*/results
+**/__pycache__
+**/.mypy_cache
+**/.pytest_cache
+**/.ruff_cache
+design-reference/
+.taste-skill/

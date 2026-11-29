@@ -1,0 +1,154 @@
+{
+  "$defs": {
+    "DataProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "dataset_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "source_url": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source Url",
+          "type": "string"
+        },
+        "source_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source Version",
+          "type": "string"
+        },
+        "source_kind": {
+          "enum": [
+            "official_demo",
+            "official_supplement",
+            "official_dataset",
+            "external_related",
+            "independent",
+            "synthetic_fixture",
+            "benign"
+          ],
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "license": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "License",
+          "type": "string"
+        },
+        "source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "privacy_status": {
+          "enum": [
+            "unreviewed",
+            "automatically_redacted",
+            "reviewed_redacted",
+            "synthetic_sanitized"
+          ],
+          "title": "Privacy Status",
+          "type": "string"
+        },
+        "privacy_review_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Privacy Review Id"
+        },
+        "usage_authorized": {
+          "default": false,
+          "title": "Usage Authorized",
+          "type": "boolean"
+        },
+        "transformations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Transformations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "source_url",
+        "source_version",
+        "source_kind",
+        "license",
+        "source_sha256",
+        "privacy_status"
+      ],
+      "title": "DataProvenance",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "message_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Message Id",
+      "type": "string"
+    },
+    "date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Date"
+    },
+    "message": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Message",
+      "type": "string"
+    },
+    "source_label": {
+      "enum": [
+        "0",
+        "1"
+      ],
+      "title": "Source Label",
+      "type": "string"
+    },
+    "interpretation": {
+      "enum": [
+        "legitimate",
+        "spam_or_scam"
+      ],
+      "title": "Interpretation",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/DataProvenance"
+    }
+  },
+  "required": [
+    "message_id",
+    "date",
+    "message",
+    "source_label",
+    "interpretation",
+    "provenance"
+  ],
+  "title": "SMSObservation",
+  "type": "object"
+}

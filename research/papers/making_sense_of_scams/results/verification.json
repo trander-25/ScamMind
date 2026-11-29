@@ -1,0 +1,115 @@
+{
+  "result_kind": "implementation_verification_not_scientific_evaluation",
+  "verified_on": "2026-11-28",
+  "source": "arxiv:2604.23973v1",
+  "checks": [
+    {
+      "command": "uv run --locked --package scammind-research-alignment --extra statistics --extra plots pytest research/papers/making_sense_of_scams/tests -q",
+      "status": "passed",
+      "tests": 22,
+      "last_duration_seconds": 2.61
+    },
+    {
+      "command": "uv run --locked pytest tests -q",
+      "status": "passed",
+      "tests": 45,
+      "duration_seconds": 0.15,
+      "reason": "Workspace/lock membership changed; foundation suite only, not all research suites"
+    },
+    {
+      "command": "uv run --locked --package scammind-research-alignment ruff check research/papers/making_sense_of_scams",
+      "status": "passed"
+    },
+    {
+      "command": "uv run --locked --package scammind-research-alignment ruff format --check research/papers/making_sense_of_scams",
+      "status": "passed"
+    },
+    {
+      "command": "uv run --locked --package scammind-research-alignment mypy research/papers/making_sense_of_scams/src research/papers/making_sense_of_scams/scripts research/papers/making_sense_of_scams/tests",
+      "status": "passed",
+      "source_files_checked": 21
+    },
+    {
+      "command": "uv run --locked --package scammind-research-alignment python -m scam_alignment_reproduction.cli demo",
+      "status": "passed",
+      "source_kind": "synthetic_fixture",
+      "rounds": 5
+    },
+    {
+      "command": "uv run --locked --package scammind-research-alignment python -m scam_alignment_reproduction.cli schemas",
+      "status": "passed",
+      "schemas_exported": 14
+    },
+    {
+      "command": "CLI ingest + annotation-template on local synthetic TXT",
+      "status": "passed",
+      "source_kind": "synthetic_fixture",
+      "messages": 82,
+      "text_logged": false
+    },
+    {
+      "command": "CLI experiment-1 --result-kind synthetic_verification --plots using controlled local fixtures",
+      "status": "passed",
+      "retained_conversations": 1,
+      "rounds": 40,
+      "outputs": [
+        "JSON",
+        "CSV",
+        "PNG"
+      ],
+      "run_id": "synthetic-cli-verification-final-20261128",
+      "scientific_reproduction": false
+    },
+    {
+      "command": "uv run --locked python scripts/offline_smoke.py",
+      "status": "passed"
+    },
+    {
+      "command": "uv lock --check",
+      "status": "passed",
+      "locked_packages": 42
+    },
+    {
+      "command": "uv run --locked python research/papers/making_sense_of_scams/scripts/acquire_lovefraud.py",
+      "status": "passed",
+      "files": 83,
+      "bytes": 5556226,
+      "sha256_matches": 83
+    },
+    {
+      "command": "SHA256 baseline preservation audit",
+      "status": "passed",
+      "files_checked": 318,
+      "changed_protected_files": []
+    },
+    {
+      "command": "Local Markdown target audit",
+      "status": "passed",
+      "documents_checked": 25,
+      "broken_links": 0
+    },
+    {
+      "command": "YAML/JSON/schema synchronization and AST import boundaries",
+      "status": "passed",
+      "cross_paper_imports": 0
+    },
+    {
+      "command": "Git-visible raw/source exclusion audit",
+      "status": "passed",
+      "raw_or_local_source_files_visible": 0
+    }
+  ],
+  "deferred": [
+    "original47cohort_Exp1",
+    "pretrained_spacy_and_sentence_encoder_inference",
+    "actual_human_study_Exp2",
+    "scientific_ablation_reproduction",
+    "LLM_API",
+    "training",
+    "large_benchmark",
+    "other_paper_research_suites"
+  ],
+  "overall": "offline_implementation_verified_original_experiments_not_run",
+  "paper_reported_results_separate": true,
+  "raw_conversations_ignored": true
+}

@@ -1,0 +1,101 @@
+{
+  "$defs": {
+    "MetricResult": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Name",
+          "type": "string"
+        },
+        "correct": {
+          "minimum": 0,
+          "title": "Correct",
+          "type": "integer"
+        },
+        "total": {
+          "exclusiveMinimum": 0,
+          "title": "Total",
+          "type": "integer"
+        },
+        "value": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "correct",
+        "total",
+        "value"
+      ],
+      "title": "MetricResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "result_kind": {
+      "enum": [
+        "synthetic_fixture_check",
+        "experimental_measurement"
+      ],
+      "title": "Result Kind",
+      "type": "string"
+    },
+    "dataset_origin": {
+      "enum": [
+        "synthetic_fixture",
+        "human_annotated"
+      ],
+      "title": "Dataset Origin",
+      "type": "string"
+    },
+    "prediction_origin": {
+      "enum": [
+        "fake_scripted",
+        "model_run"
+      ],
+      "title": "Prediction Origin",
+      "type": "string"
+    },
+    "invalid_count": {
+      "minimum": 0,
+      "title": "Invalid Count",
+      "type": "integer"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/MetricResult"
+      },
+      "title": "Metrics",
+      "type": "array"
+    },
+    "evidence_reference": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Evidence Reference",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "result_kind",
+    "dataset_origin",
+    "prediction_origin",
+    "invalid_count",
+    "metrics",
+    "evidence_reference"
+  ],
+  "title": "EvaluationReport",
+  "type": "object"
+}

@@ -1,0 +1,20 @@
+[project]
+name = "scammind-research-scriptmind"
+version = "0.1.0"
+description = "Independent offline SCRIPTMIND research reproduction"
+requires-python = ">=3.12,<3.13"
+dependencies = ["scammind-contracts", "scammind-llm-providers", "pydantic>=2.10,<3", "pyyaml>=6,<7"]
+
+[project.optional-dependencies]
+statistics = ["scipy>=1.14,<2"]
+
+[tool.uv.sources]
+scammind-contracts = { workspace = true }
+scammind-llm-providers = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scriptmind_reproduction"]

@@ -1,0 +1,9 @@
+mode: offline_mock
+provider:
+  provider_id: fake
+  model_id: prescam-neutral-fixture-v1
+prompt_version: defensive-0.1
+prompts: ../prompts
+fixture: ../data/fixtures/neutral.json
+boundary_threshold: 0.9
+reflection: true

@@ -1,0 +1,34 @@
+prompts:
+  generator:
+    file: generator.md
+    version: 0.1.0
+    provenance: EXTENSION
+    purpose: "Phỏng vấn để thu MO theo prompt architecture được công bố."
+    input_variables: [termination_token]
+    input_payload: "User-role JSON: conversation gồm role/content, không metadata tài khoản."
+    expected_output: "Interview text hoặc trailing configurable marker."
+    paper_reference: "§IV-C p.2, Fig.2 p.3; actual prompt/token UNDISCLOSED."
+    design_rationale: "Role, guidelines, success criteria và synthetic domain example; không fine-tune."
+    limitations: "Không original Google prompt, chưa semantic safety evaluation hoặc PII redaction."
+  safety_filter:
+    file: safety_filter.md
+    version: 0.1.0
+    provenance: EXTENSION
+    purpose: "Input classifier độc lập theo hai policy tiers."
+    input_variables: [output_schema_json]
+    input_payload: "User-role JSON: latest input và history."
+    expected_output: "SafetyAssessment với SAFE/HIGH_SEVERITY/CONTEXTUAL do dự án đặt."
+    paper_reference: "§IV-D pp.2–3; §V-B p.4."
+    design_rationale: "Structured flag cho deterministic decision logic, không dựa Generator."
+    limitations: "Policy/rubric chỉ approximated, không có Gemini base safeguards trong fake."
+  information_extractor:
+    file: information_extractor.md
+    version: 0.1.0
+    provenance: EXTENSION
+    purpose: "Schema-guided extraction từ transcript."
+    input_variables: [output_schema_json, examples_json]
+    input_payload: "User-role JSON: complete actual conversation."
+    expected_output: "CaseIntelligence published-subset-open profile."
+    paper_reference: "§IV-E p.3, Table I p.4, Fig.3 p.5."
+    design_rationale: "Role + schema + synthetic ICL theo architecture, giữ schema riêng."
+    limitations: "Không prompt/golden examples Google; full taxonomy/missing-value semantics thiếu."

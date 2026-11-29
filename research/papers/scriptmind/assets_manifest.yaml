@@ -1,0 +1,140 @@
+schema_version: 1
+review_date: '2026-11-28'
+assets:
+- asset_id: fraudulent_intention_interpretation
+  asset_type: related_public_sample
+  source_url: https://raw.githubusercontent.com/Heedou/policingai/3177abaa39d624227c01720134ba7fe57ce63d82/English%20Sample%20Data/FRAUDULENT_INTENTION_INTERPRETATION.json
+  local_path: data/raw/scriptmind/laworder/FRAUDULENT_INTENTION_INTERPRETATION.json
+  version: 3177abaa39d624227c01720134ba7fe57ce63d82
+  sha256: b03f22862576c803a0d0ce32a629ebe0562ce4964a4484033556c4d610148134
+  license: CC BY-NC 4.0 per Law&Order README; research/non-commercial only
+  download_status: downloaded
+  verification_status: verified
+  status: verified
+  purpose: Schema/source comparison, not a substitute for CSID splits
+  records: 3
+  case_id_coverage: 1
+  notes: Raw conversations ignored by Git and never logged. Commercial/competition
+    rights not established.
+- asset_id: fraudulent_scenario_completion
+  asset_type: related_public_sample
+  source_url: https://raw.githubusercontent.com/Heedou/policingai/3177abaa39d624227c01720134ba7fe57ce63d82/English%20Sample%20Data/FRAUDULENT_SCENARIO_COMPLETION.json
+  local_path: data/raw/scriptmind/laworder/FRAUDULENT_SCENARIO_COMPLETION.json
+  version: 3177abaa39d624227c01720134ba7fe57ce63d82
+  sha256: ab67778b5b399c407d71851e65952c5d5b95fc50ca27fd89f5766327f96f2877
+  license: CC BY-NC 4.0 per Law&Order README; research/non-commercial only
+  download_status: downloaded
+  verification_status: verified
+  status: verified
+  purpose: Schema/source comparison, not a substitute for CSID splits
+  records: 8
+  case_id_coverage: 8
+  notes: Raw conversations ignored by Git and never logged. Commercial/competition
+    rights not established.
+- asset_id: fraudulent_scenario_detection
+  asset_type: related_public_sample
+  source_url: https://raw.githubusercontent.com/Heedou/policingai/3177abaa39d624227c01720134ba7fe57ce63d82/English%20Sample%20Data/FRAUDULENT_SCENARIO_DETECTION.json
+  local_path: data/raw/scriptmind/laworder/FRAUDULENT_SCENARIO_DETECTION.json
+  version: 3177abaa39d624227c01720134ba7fe57ce63d82
+  sha256: 96ac330f97e71646b7443192b9a08af95eabb76f8618fed7641ca947350db577
+  license: CC BY-NC 4.0 per Law&Order README; research/non-commercial only
+  download_status: downloaded
+  verification_status: verified
+  status: verified
+  purpose: Schema/source comparison, not a substitute for CSID splits
+  records: 3
+  case_id_coverage: 0
+  notes: Raw conversations ignored by Git and never logged. Commercial/competition
+    rights not established.
+- asset_id: csid_archive
+  asset_type: dataset
+  source_url: https://drive.google.com/uc?export=download&id=1WGJId_BOp9b0q3-VYn5etlTP9gXu1lox
+  local_path: null
+  version: author README at 9c8e860e7f447a1b521700c03204153222ba689b
+  sha256: null
+  license: research and non-commercial only per ScriptMind README
+  download_status: restricted
+  verification_status: unavailable
+  status: restricted
+  purpose: Original task_SA train/dev/test
+  notes: Public download redirected to sign-in HTML; no dataset bytes saved and no
+    access controls bypassed. Actual counts/splits/schema/leakage unknown.
+- asset_id: publisher_pdf
+  asset_type: paper
+  source_url: https://aclanthology.org/2026.eacl-industry.2.pdf
+  local_path: D:/Projects/ScamMind/Papers/SCRIPTMIND Crime Script Inference and Cognitive
+    Evaluation for LLM-based Social Engineering Scam Detection System.pdf
+  version: EACL 2026 Industry pp.11-38
+  sha256: 2278c82e9a56a49bd4281acb9752d0b59fad8fd0bc1e2b42d6919a6a9d090c6c
+  license: Publisher copyright policy applies; paper citation retained
+  download_status: downloaded
+  verification_status: verified
+  status: verified
+  purpose: Primary research reference
+  notes: Supplied and publisher PDF hashes match; all 28 pages visually inspected.
+- asset_id: scriptmind_source
+  asset_type: git_snapshot
+  source_url: https://github.com/Heedou/ScriptMind
+  local_path: artifacts/upstream/scriptmind
+  version: 9c8e860e7f447a1b521700c03204153222ba689b
+  sha256: null
+  license: No LICENSE found; redistribution/reuse grant UNVERIFIED; no original code
+    copied into implementation
+  download_status: downloaded
+  verification_status: verified
+  status: verified
+  purpose: Read-only source comparison
+  notes: main, commit 2025-11-12T12:56:38+09:00; six Python files and README, missing
+    settings.yaml.
+- asset_id: policingai_metadata
+  asset_type: repository_reference
+  source_url: https://github.com/Heedou/policingai
+  local_path: artifacts/scriptmind_source_review/policingai/README.md
+  version: 3177abaa39d624227c01720134ba7fe57ce63d82
+  sha256: 78336cfc3f9169ddb8d27829a91ae8e6d14570925d9d3c8c701a10da3c88a068
+  license: README declares CC BY-NC 4.0
+  download_status: downloaded
+  verification_status: verified
+  status: partially_available
+  purpose: Selective dataset source review
+  notes: main, commit 2025-10-14T21:27:58Z; only README and related samples acquired,
+    not unrelated benchmarks.
+- asset_id: original_sbs
+  asset_type: research_resource
+  source_url: https://aclanthology.org/2026.eacl-industry.2/
+  local_path: null
+  version: EACL 2026
+  sha256: null
+  license: Not provided; no rights presumed
+  download_status: unavailable
+  verification_status: unavailable
+  status: unavailable
+  purpose: Utterance-level aligned annotations / original SR variance
+  notes: Not supplied in provided assets or pinned ScriptMind tree; no synthetic substitute
+    claimed.
+- asset_id: participant_measurements
+  asset_type: research_resource
+  source_url: https://aclanthology.org/2026.eacl-industry.2/
+  local_path: null
+  version: EACL 2026
+  sha256: null
+  license: Not provided; no rights presumed
+  download_status: unavailable
+  verification_status: unavailable
+  status: unavailable
+  purpose: Raw CSED observations, original hypothesis tests
+  notes: Not supplied in provided assets or pinned ScriptMind tree; no synthetic substitute
+    claimed.
+- asset_id: trained_weights
+  asset_type: research_resource
+  source_url: https://aclanthology.org/2026.eacl-industry.2/
+  local_path: null
+  version: EACL 2026
+  sha256: null
+  license: Not provided; no rights presumed
+  download_status: unavailable
+  verification_status: unavailable
+  status: unavailable
+  purpose: Original trained models, explicitly not released in Appendix F
+  notes: Not supplied in provided assets or pinned ScriptMind tree; no synthetic substitute
+    claimed.

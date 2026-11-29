@@ -1,0 +1,57 @@
+{
+  "result_status": "PAPER_REPORTED",
+  "locally_reproduced": false,
+  "source_version": "arxiv:2605.12243v1",
+  "source": "Table 8, p.18",
+  "columns": [
+    "Bucket",
+    "n",
+    "Agreement",
+    "Kappa"
+  ],
+  "rows": [
+    [
+      "GT actions = 1",
+      43,
+      0.884,
+      0.741
+    ],
+    [
+      "GT actions = 2-3",
+      103,
+      0.922,
+      0.761
+    ],
+    [
+      "GT actions = 4+",
+      53,
+      0.943,
+      0.822
+    ],
+    [
+      "Original=Hit, Reviewer=Hit",
+      145,
+      null,
+      null
+    ],
+    [
+      "Original=Hit, Reviewer=Miss",
+      6,
+      null,
+      null
+    ],
+    [
+      "Original=Miss, Reviewer=Hit",
+      10,
+      null,
+      null
+    ],
+    [
+      "Original=Miss, Reviewer=Miss",
+      38,
+      null,
+      null
+    ]
+  ],
+  "notes": "Confusion counts imply reported precision/recall orientation original=reference,reviewer=prediction; preserve labels."
+}

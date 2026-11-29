@@ -1,0 +1,109 @@
+schema_version: 1
+# Catalog xác minh metadata ngày 2026-11-28; CASE đã review full PDF v2 và implement offline.
+# CASE pin PDF v2; source_version của entries queued còn là bản tham chiếu intake ban đầu.
+papers:
+  - paper_id: fraudrecon
+    title: "Every Victim Tells a Dialogue: Reconstructing 80K Audio-Text Anti-Fraud Conversations from Case Narratives"
+    source_url: https://github.com/Henryhe09/FraudRecon
+    source_version: 2a7ce10509784661fa1f48a73c4761a7b77192b0
+    source_verified_on: "2026-11-29"
+    status: design_review
+    package_path: research/papers/fraudrecon
+    integration_status: independent_product_adaptation_unvalidated
+    notes: "Review T1–T5/source taxonomy; no benchmark/data generation; upstream license unspecified, excluded from submission."
+  - paper_id: case
+    title: "CASE: An Agentic AI Framework for Enhancing Scam Intelligence in Digital Payments"
+    source_url: https://arxiv.org/abs/2508.19932v2
+    source_version: arxiv-v2
+    source_verified_on: "2026-11-28"
+    status: implemented
+    package_path: research/papers/01_case
+    implementation_scope: offline_architectural_reproduction
+    experimental_reproduction: not_run
+    integration_status: not_assessed
+    notes: "Offline architecture/schema bằng fake đã implement; original resources/experimental reproduction còn thiếu, không production performance claim."
+  - paper_id: app_fast_payments
+    title: "Combating Authorized Push Payment Scams in Fast Payment Systems"
+    source_url: https://www.kansascityfed.org/research/payments-system-research-briefings/combating-authorized-push-payment-scams-in-fast-payment-systems/
+    source_version: publication-2024-11-15
+    source_verified_on: "2026-11-28"
+    status: queued
+    package_path: null
+    knowledge_review_status: documented
+    knowledge_documentation_path: docs/domain/README.md
+    reviewed_source_sha256: f0be29d306f2c5405293c52a203751b6658756e30147d683f07b9a92caa01261
+    integration_status: not_assessed
+    notes: "Đã review toàn bộ PDF cho domain documentation; policy briefing, không algorithm implementation. status queued không có nghĩa có method hoặc benchmark được reproduce."
+  - paper_id: scriptmind
+    title: "SCRIPTMIND: Crime Script Inference and Cognitive Evaluation for LLM-based Social Engineering Scam Detection System"
+    source_url: https://aclanthology.org/2026.eacl-industry.2/
+    source_version: eacl-2026-industry-final
+    source_verified_on: "2026-11-28"
+    publication_year: 2026
+    research_domain: conversational_social_engineering_and_cognitive_assistance
+    status: implemented
+    package_path: research/papers/scriptmind
+    official_repository: https://github.com/Heedou/ScriptMind
+    source_commit: 9c8e860e7f447a1b521700c03204153222ba689b
+    dataset_source: https://github.com/Heedou/policingai
+    license_restrictions: "Upstream no LICENSE; dataset research/noncommercial; competition/commercial permission unverified."
+    implementation_scope: independent_offline_research_reproduction
+    reproduction_status: IMPLEMENTED_NOT_BENCHMARKED
+    experimental_reproduction: not_run
+    evaluation_status: neutral_structural_tests_only
+    implemented_modules: [schemas, datasets, normalization, csit_adapter, judge_interface, metrics, sbs_statistics, cognitive_statistics, training_dry_run]
+    research_only_capabilities: [scam_dataset_loading, scam_intent_representation, scam_context_analysis, research_evaluation, cognitive_evaluation, statistical_analysis]
+    documentation_entrypoint: research/papers/scriptmind/README.md
+    shared_adapter_entrypoint: scriptmind_reproduction.inference.defensive_export
+    known_blockers: [restricted_full_csid, missing_actual_training_settings, missing_sbs_variance, missing_human_raw_data, unavailable_weights, unverified_reuse_rights]
+    integration_status: not_assessed
+    potential_integrations: [case_transcript_adapter, app_contextual_warning_research]
+    notes: "Full final PDF/source reviewed; 3 related public samples verified, not CSID splits. Fake-only demo, no original performance reproduced, no product/cross-paper integration."
+  - paper_id: prescam
+    title: "PreScam: A Benchmark for Predicting Scam Progression from Early Conversations"
+    source_url: https://arxiv.org/abs/2605.12243v1
+    source_version: arxiv-v1-primary-reproduction-profile
+    source_verified_on: "2026-11-28"
+    publication_status: COLM_2026_conference_paper
+    publication_year: 2026
+    conference_source_url: https://proceedings.colm.cc/paper_files/paper/2026/hash/ad15848baa3932c0d2deabf0e11d1dcd-Abstract-Conference.html
+    status: implementing
+    package_path: research/papers/prescam
+    implementation_status: PARTIALLY_IMPLEMENTED
+    implementation_scope: offline_defensive_reimplementation
+    offline_deliverables: verified
+    experimental_reproduction: not_run
+    official_repository: https://github.com/KiteFlyKid/PreScam
+    source_commit: 8fcb4a870255de568f10e8b81a5f5bd132db525d
+    resource_registry: research/papers/prescam/references/resources.yaml
+    documentation_entrypoint: research/papers/prescam/README.md
+    adapter_entrypoint: prescam_reproduction.adapters.shared_context
+    implemented_modules: [schemas, taxonomy, ingestion, privacy_gate, evidence_validation, reflection_audit, fake_pipeline, prefixes, boundary_selector, defensive_forecasting, offline_metrics]
+    partially_implemented_modules: [classical_training, neural_factories_and_training_scaffold, pretrained_adapters, text_similarity_metrics, local_hf_reader]
+    dataset_inventory: {official_demo: 100, conference_supplement_unreviewed: 12237, psyscam_related: 730, vietnamese_sms_related: 2991}
+    license_restrictions: "Official source repos no LICENSE file; author intended defensive/research use, no raw redistribution/re-identification. Vietnamese SMS CC BY4.0 per primary README. Competition/commercial rights need review."
+    known_blockers: [supplement_12237_vs_paper_11573, missing_exact_splits_and_boundary_labels, missing_trained_checkpoints, unverified_neural_runtime, rights_and_privacy_review]
+    integration_status: not_assessed
+    notes: "Offline fake pipeline/metrics tested; supplied v1 results separate from COLM final. No real model inference/training/full processing or original performance reproduction."
+
+  - paper_id: multi_level_alignment
+    title: "Making Sense of Scams: Understanding Scam Conversations Through Multi-Level Alignment"
+    source_url: https://arxiv.org/abs/2604.23973v1
+    source_version: arxiv-v1
+    source_verified_on: "2026-11-28"
+    status: implemented
+    package_path: research/papers/making_sense_of_scams
+    publication_year: 2026
+    conference_doi: 10.1109/COMPSAC69091.2026.00163
+    implementation_scope: independent_offline_algorithms_and_experiment_infrastructure
+    implementation_status: OFFLINE_IMPLEMENTED_ORIGINAL_EXPERIMENTS_BLOCKED
+    experimental_reproduction: not_run
+    documentation_entrypoint: research/papers/making_sense_of_scams/README.md
+    resource_manifest: research/papers/making_sense_of_scams/resources/manifest.json
+    adapter_entrypoint: scam_alignment_reproduction.ingestion.from_shared
+    dataset_inventory: {lovefraud02_v1_files: 83, bytes: 5556226, sha256_verified: 83}
+    implemented_modules: [native_reader, manual_annotation_contract, preprocessing, lexical, syntactic, semantic, situation_model, temporal_summaries, descriptive_hints, experiment_1_runner, human_evaluation, paired_statistics]
+    unverified_backends: [local_spacy, local_sentence_transformer]
+    known_blockers: [original_47_boundaries_and_cohort, original_encoder_parser_alpha_stoplist, original_hint_rules, original_20_stimuli, human_raw_data, exact_statistics_settings]
+    integration_status: not_assessed
+    notes: "Full6pagev1 and official source reviewed;83LoveFraud02 files acquired/hashverified. Mathematical/offline implementation tested with syntheticfeatures; original experiments/userstudy/modelinference not run. No product integration."

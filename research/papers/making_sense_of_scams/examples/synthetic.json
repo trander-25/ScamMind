@@ -1,0 +1,173 @@
+{
+  "source": "synthetic_fixture_not_LoveFraud02",
+  "version": "v1",
+  "generator": "five_fixed_rounds_cos_sin_vectors_no_model",
+  "conversation": {
+    "conversation_id": "synthetic-alignment-001",
+    "context": "PARTIAL",
+    "messages": [
+      {
+        "message_id": "synthetic-1-A",
+        "speaker": "A",
+        "text": "Our shared project round 1 speaker A."
+      },
+      {
+        "message_id": "synthetic-1-B",
+        "speaker": "B",
+        "text": "Our shared project round 1 speaker B."
+      },
+      {
+        "message_id": "synthetic-2-A",
+        "speaker": "A",
+        "text": "Our shared project round 2 speaker A."
+      },
+      {
+        "message_id": "synthetic-2-B",
+        "speaker": "B",
+        "text": "Our shared project round 2 speaker B."
+      },
+      {
+        "message_id": "synthetic-3-A",
+        "speaker": "A",
+        "text": "Our shared project round 3 speaker A."
+      },
+      {
+        "message_id": "synthetic-3-B",
+        "speaker": "B",
+        "text": "Our shared project round 3 speaker B."
+      },
+      {
+        "message_id": "synthetic-4-A",
+        "speaker": "A",
+        "text": "Our shared project round 4 speaker A."
+      },
+      {
+        "message_id": "synthetic-4-B",
+        "speaker": "B",
+        "text": "Our shared project round 4 speaker B."
+      },
+      {
+        "message_id": "synthetic-5-A",
+        "speaker": "A",
+        "text": "Our shared project round 5 speaker A."
+      },
+      {
+        "message_id": "synthetic-5-B",
+        "speaker": "B",
+        "text": "Our shared project round 5 speaker B."
+      }
+    ]
+  },
+  "features": {
+    "45a75b54ffc45eed2cde56b1777596793e2068407e597a5a0d5ba1c4ccf123b7": {
+      "embedding": [
+        1.0,
+        0.0
+      ],
+      "dependency_labels": [
+        "nsubj",
+        "ROOT",
+        "nsubj"
+      ]
+    },
+    "405984453372a49981345a131ecce7d3c3ac420719482b36ebdb10459c32febd": {
+      "embedding": [
+        1.0,
+        0.0
+      ],
+      "dependency_labels": [
+        "nsubj",
+        "ROOT",
+        "nsubj"
+      ]
+    },
+    "0d3830551195b418b8afd850fa8a49ac716c70fb479b1661a971481266c19019": {
+      "embedding": [
+        1.0,
+        0.0
+      ],
+      "dependency_labels": [
+        "nsubj",
+        "ROOT",
+        "nsubj"
+      ]
+    },
+    "e4db025249e742e39ca7d98a4362e47a26bfe90cefa82dcd8889bb7c4970d38c": {
+      "embedding": [
+        0.9393727128473789,
+        0.34289780745545134
+      ],
+      "dependency_labels": [
+        "nsubj",
+        "ROOT",
+        "nsubj"
+      ]
+    },
+    "999ba898e94c19d94c8f06fe9280f0142ad8005e69ddcdbe48012c85c7aba3b3": {
+      "embedding": [
+        1.0,
+        0.0
+      ],
+      "dependency_labels": [
+        "nsubj",
+        "ROOT",
+        "nsubj"
+      ]
+    },
+    "b3bc92387f3c0fee9a11c09a3e986e40f937426658f6a55c079e47de8e5d866c": {
+      "embedding": [
+        0.7648421872844885,
+        0.644217687237691
+      ],
+      "dependency_labels": [
+        "nsubj",
+        "ROOT",
+        "nsubj"
+      ]
+    },
+    "6ad7f7051929bdf5178cdb740d92eae077ae46b66283e578b4cc0f6a5fc9396c": {
+      "embedding": [
+        1.0,
+        0.0
+      ],
+      "dependency_labels": [
+        "nsubj",
+        "ROOT",
+        "nsubj"
+      ]
+    },
+    "05488393449b2d6cbb06da509d402e41c8276a31a3886ba0c9e5e3e5eeb23589": {
+      "embedding": [
+        0.4975710478917271,
+        0.8674232255940169
+      ],
+      "dependency_labels": [
+        "nsubj",
+        "ROOT",
+        "nsubj"
+      ]
+    },
+    "ef63c06c41edcd5088b1b71fb8e7e730f19930244b7bb87fb9a06914f07cf1dc": {
+      "embedding": [
+        1.0,
+        0.0
+      ],
+      "dependency_labels": [
+        "nsubj",
+        "ROOT",
+        "nsubj"
+      ]
+    },
+    "b6d47ce47c2441f62f06eaeffd90560a691301f32c295cad2c017c419c6b951f": {
+      "embedding": [
+        0.16996714290024104,
+        0.9854497299884601
+      ],
+      "dependency_labels": [
+        "nsubj",
+        "ROOT",
+        "nsubj"
+      ]
+    }
+  }
+}

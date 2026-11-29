@@ -1,0 +1,64 @@
+{
+  "$defs": {
+    "KnowledgeStatus": {
+      "enum": [
+        "observed",
+        "inferred",
+        "unknown"
+      ],
+      "title": "KnowledgeStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "summary": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Summary"
+    },
+    "scammed": {
+      "anyOf": [
+        {
+          "enum": [
+            0,
+            1
+          ],
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scammed"
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reason"
+    },
+    "status": {
+      "$ref": "#/$defs/KnowledgeStatus",
+      "default": "unknown"
+    }
+  },
+  "required": [
+    "summary"
+  ],
+  "title": "ScamOutcome",
+  "type": "object"
+}

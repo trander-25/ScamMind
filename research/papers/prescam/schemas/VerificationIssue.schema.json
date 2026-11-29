@@ -1,0 +1,28 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Code",
+      "type": "string"
+    },
+    "round_position": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Round Position"
+    }
+  },
+  "required": [
+    "code"
+  ],
+  "title": "VerificationIssue",
+  "type": "object"
+}

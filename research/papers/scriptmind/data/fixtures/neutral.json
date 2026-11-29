@@ -1,0 +1,14 @@
+{
+  "fixture_positive": {
+    "conversation": "Synthetic structural placeholder. No real caller, identity, instructions or transaction.",
+    "output": {"label": "vishing", "next_utterance": "Neutral reference placeholder for a parser test.", "rationale": "Synthetic positive label used only to test structural evaluation."},
+    "case": "fixture-case-a",
+    "source": "synthetic_fixture"
+  },
+  "fixture_negative": {
+    "conversation": "Synthetic routine scheduling exchange with no real person or case.",
+    "output": {"label": "non_vishing"},
+    "case": "fixture-case-b",
+    "source": "synthetic_fixture"
+  }
+}

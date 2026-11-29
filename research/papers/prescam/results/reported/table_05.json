@@ -1,0 +1,21 @@
+{
+  "result_status": "PAPER_REPORTED",
+  "locally_reproduced": false,
+  "source_version": "arxiv:2605.12243v1",
+  "source": "Table 5, p.17",
+  "columns": [
+    "Metric",
+    "Pre",
+    "Post",
+    "Delta"
+  ],
+  "rows": [
+    [
+      "Mean Score (max 8)",
+      7.1,
+      7.37,
+      0.27
+    ]
+  ],
+  "notes": ""
+}

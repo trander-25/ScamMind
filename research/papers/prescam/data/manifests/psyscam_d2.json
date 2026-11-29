@@ -1,0 +1,32 @@
+{
+  "dataset_id": "psyscam_d2",
+  "dataset_name": "psyscam_d2",
+  "source_url": "https://raw.githubusercontent.com/KiteFlyKid/PsyScam/0e9f00409adf827749b32da68c7a1523a372d90a/data/D2.csv",
+  "source_version": "0e9f00409adf827749b32da68c7a1523a372d90a",
+  "license": "Research/defensive restrictions; reuse grant otherwise unverified",
+  "access_date": "2026-11-28",
+  "checksum": "9253522e07c52ca8ae771cb64c6dd828d02d86dfbf65bc4f7f04b81c927159ac",
+  "record_count": 730,
+  "original_schema": {
+    "scam_id": "CSV string",
+    "description": "CSV string",
+    "dollars_lost": "CSV string",
+    "target_location": "CSV string",
+    "scammer_location": "CSV string",
+    "scammer_email": "CSV string",
+    "scammer_phone": "CSV string",
+    "scammer_website": "CSV string",
+    "date_reported": "CSV string",
+    "scam_type": "CSV string",
+    "business_name": "CSV string",
+    "PTs": "CSV string"
+  },
+  "normalized_schema": "RelatedAnnotatedReport",
+  "preprocessing_steps": [],
+  "privacy_status": "unreviewed; no automatic model processing",
+  "usage_restrictions": [
+    "private research storage",
+    "no redistribution",
+    "human privacy review before processing"
+  ]
+}

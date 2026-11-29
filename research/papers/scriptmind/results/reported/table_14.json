@@ -1,0 +1,36 @@
+{
+  "result_status": "REPORTED_BY_AUTHORS",
+  "locally_reproduced": false,
+  "source": "EACL 2026 paper Table 14, printed p.33 / PDF p.23",
+  "transcription": "Numeric/categorical table transcribed with HTML assistance, visually checked against provided final PDF. Text retained as strings, including inequality/rounding notation.",
+  "rows": [
+    [
+      "Pair",
+      "Correlation"
+    ],
+    [
+      "LLM-finetuning vs Human1-finetuning",
+      "0.850 ∗∗∗"
+    ],
+    [
+      "LLM-zeroshot vs Human1-zeroshot",
+      "0.830 ∗∗∗"
+    ],
+    [
+      "Human1-zeroshot vs Human2-zeroshot",
+      "0.826 ∗∗∗"
+    ],
+    [
+      "Human1-finetuning vs Human2-finetuning",
+      "0.819 ∗∗∗"
+    ],
+    [
+      "LLM-finetuning vs Human2-finetuning",
+      "0.810 ∗∗∗"
+    ],
+    [
+      "LLM-zeroshot vs Human2-zeroshot",
+      "0.782 ∗∗∗"
+    ]
+  ]
+}
