@@ -1,7 +1,11 @@
 # ScamMind product status
 
-Landing motion bổ sung theo yêu cầu: ambient/pointer, hover cards/icons/buttons và control chữ
-Tắt hiệu ứng, bỏ icon video. Chỉ build/screenshot, không test/inference. Native startup gặp SQL
+Product surface: hero dùng ảnh ribbon gốc, gỡ research chapter và manual motion control;
+phone tự fit viewport, nội dung cuộn bên trong. Đã build/xem screenshots, không test/inference.
+Backend không thay đổi hoặc khởi động lại trong lượt này. [Chi tiết](validation/PRODUCT_SURFACE.md).
+
+Đợt Landing motion trước: ambient/pointer, hover cards/icons/buttons và control chữ
+(control nay đã gỡ), bỏ icon video. Chỉ build/screenshot, không test/inference. Native startup gặp SQL
 timeout; visual xem bằng static preview, không thay backend. [Chi tiết](validation/LANDING_MOTION.md).
 
 Responsive/UX refinement: viewport hero, fixed navbar, scroll reveals một lần, history có khung,

@@ -47,11 +47,9 @@
   // Ambient decoration has its own lifecycle; it never drives navigation or feature state.
   const sections = [...document.querySelectorAll('[data-ambient]')];
   const hero = document.querySelector('.hero');
-  const toggle = document.getElementById('ambient-toggle');
-  if (!hero || !toggle || !sections.length) return;
+  if (!hero || !sections.length) return;
   const visible = new Set();
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  let paused = false;
   let pointerFrame = 0;
   let pointerX = 0;
   let pointerY = 0;
@@ -63,13 +61,9 @@
     hero.style.removeProperty('--hero-y');
   }
   function syncAmbient() {
-    const enabled = !paused && !preference.matches && !document.hidden &&
+    const enabled = !preference.matches && !document.hidden &&
       document.documentElement.dataset.view === 'home';
     for (const section of sections) section.toggleAttribute('data-ambient-active', enabled && visible.has(section));
-    toggle.hidden = preference.matches;
-    toggle.textContent = document.documentElement.lang === 'en'
-      ? (paused ? 'Resume effects' : 'Pause effects')
-      : (paused ? 'Bật hiệu ứng' : 'Tắt hiệu ứng');
     if (!enabled) resetPointer();
   }
   const ambientObserver = new IntersectionObserver(entries => {
@@ -81,7 +75,6 @@
     if (!visible.has(hero)) resetPointer();
   }, {threshold:0});
   for (const section of sections) ambientObserver.observe(section);
-  toggle.addEventListener('click', () => {paused = !paused;syncAmbient();});
   hero.addEventListener('pointermove', event => {
     if (event.pointerType === 'touch' || !finePointer.matches || !hero.hasAttribute('data-ambient-active')) return;
     pointerX = event.clientX;pointerY = event.clientY;

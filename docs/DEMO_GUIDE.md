@@ -6,7 +6,7 @@ Mở app native bằng `./scripts/start_product.ps1`, sau đó vào [ScamMind](h
 
 | Tab | Vai trò |
 | --- | --- |
-| Trang chủ | Giải thích bài toán, ba mức ngữ cảnh, Cognitive Defense Loop và nền tảng nghiên cứu. |
+| Trang chủ | Bài toán, ba mức ngữ cảnh và hai cách trải nghiệm; background hình ảnh riêng. |
 | Trợ lý AI | Kể tình huống hoặc dán hội thoại, xem đánh giá và mở lại lịch sử chat. |
 | Mô phỏng giao dịch | Chọn kịch bản trong một danh sách, đọc tình huống, thao tác trong ví và trả lời ScamMind. |
 | Tích hợp / Developers | Hướng dẫn nối ngân hàng/ví với API, streaming, quyết định và khôi phục request. |
@@ -64,3 +64,7 @@ Khi server busy, giữ nội dung để user gửi lại sau; không tự thêm 
 
 Giao diện mới giữ navbar cố định, hero theo viewport và scroll reveal một lần. History có khung;
 không còn mục Lịch sử và dữ liệu hoặc Nhật ký kỹ thuật. [Phạm vi visual](validation/UX_REFINEMENT.md).
+
+Phone demo vừa chiều cao còn lại dưới toolbar ở màn hình hiện tại, cuộn nội dung trong phone.
+Mobile đặt tình huống/assessment sau phone. Trang chủ không còn phần liệt kê paper hoặc nút
+Tắt hiệu ứng; hiệu ứng tự hoạt động theo visibility và giảm motion hệ điều hành.

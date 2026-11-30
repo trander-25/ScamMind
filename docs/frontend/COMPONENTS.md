@@ -74,7 +74,9 @@ Sửa component phải kiểm caller Personal lẫn Simulator, build lại, ki�
 
 Visual polish: button label nằm trong span.button-label; primary có SVG arrow trang trí.
 Simulator dùng một select thay cho danh sách scenario cards và dialog Cấu hình. Tình huống đặt
-trước phone trên mobile; assessment chỉ mở khi đã có kết quả thực. Không còn privacy dialog,
+sau phone trên mobile để phone chiếm vùng trải nghiệm đầu tiên; assessment chỉ mở khi có kết quả.
+PhoneFrame là flex column, screen scroll, chrome không shrink; toolbar ResizeObserver cung cấp
+--simulator-controls-height cho CSS tính chiều cao còn lại của viewport. Không còn privacy dialog,
 Intelligence Monitor hoặc tab Nhật ký trong UI. Session ownership/delete/restore giữ nguyên.
 
 motion.js dùng IntersectionObserver, bỏ observation sau lần xuất hiện, không có vòng lặp scroll.
@@ -84,6 +86,6 @@ Các kiểu rise/left/right/scale có delay nhóm 0/70/140ms. Transition entranc
 Landing interaction mở rộng trong cùng motion.js/landing.css: `data-ambient` đánh dấu ba
 background; observer riêng cấp `data-ambient-active` khi visible và route home. CSS pause qua
 custom property, không reset chu kỳ lúc ra/vào viewport. Pointermove chỉ queue một rAF cập nhật
-hai CSS variables ở hero; không có rAF loop hoặc network request. Control text `#ambient-toggle`
-giữ lựa chọn trong bộ nhớ trang, theo ngôn ngữ hiện tại; reduced-motion ẩn control và dừng motion.
-Không có icon video/play/pause. Card hover dùng pseudo-element/inner content, giữ target đứng yên.
+hai CSS variables ở hero; không có rAF loop hoặc network request. Hiệu ứng luôn tự bật, đã gỡ
+#ambient-toggle và manual pause state; reduced-motion dừng spatial motion. Không có icon
+video/play/pause. Card hover dùng pseudo-element/inner content, giữ target đứng yên.

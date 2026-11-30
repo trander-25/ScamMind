@@ -1,5 +1,8 @@
 # Product MVP ngày 2026-11-29
 
+Product surface đã cập nhật theo yêu cầu: ảnh nền hero gốc, bỏ research chapter/manual control,
+phone fit viewport. Chỉ build và visual preview; xem docs/validation/PRODUCT_SURFACE.md.
+
 Landing hover/ambient motion đã bổ sung; không icon video, không đổi business flow.
 Chỉ build/visual captures theo yêu cầu; native database timeout ghi tại docs/validation/LANDING_MOTION.md.
 

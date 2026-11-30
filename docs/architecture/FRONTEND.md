@@ -90,6 +90,8 @@ POST session/messages, Bearer ownership, SSE/status recovery, mapping decision v
 examples là tài liệu, không thực thi tự động hoặc giả lập partner production integration.
 [Phạm vi và bản render](../validation/UX_REFINEMENT.md).
 
-Landing có thêm ambient CSS và hover feedback theo yêu cầu. motion.js quản lý visibility/pause
-và pointer CSS variables, không tham gia state/transport. Control Tắt/Bật hiệu ứng chỉ ảnh hưởng
-decoration trong trang, không icon video. [Phạm vi visual](../validation/LANDING_MOTION.md).
+Landing có ambient CSS và hover feedback theo yêu cầu. motion.js quản lý visibility/reduced-motion
+và pointer CSS variables, không tham gia state/transport. Đã gỡ control Tắt/Bật, hiệu ứng tự bật.
+Hero có background ribbon gốc; bỏ chapter giới thiệu paper. PhoneFrame cao theo viewport trừ
+header và toolbar đã đo, screen cuộn bên trong; observer chỉ cập nhật CSS, không đổi simulator
+state machine. [Phạm vi mới](../validation/PRODUCT_SURFACE.md).

@@ -1,7 +1,8 @@
 # Product MVP
 
-[Landing motion](validation/LANDING_MOTION.md): ambient/pointer/hover, control chữ không icon
-video, scroll reveal750/900ms. Chỉ build và visual captures; native startup đang SQL timeout.
+[Product surface](validation/PRODUCT_SURFACE.md): background ảnh gốc, bỏ research chapter và
+nút Tắt hiệu ứng, phone fit viewport. Chỉ build/screenshot; chưa chạy lại test hoặc native backend.
+[Landing motion](validation/LANDING_MOTION.md) ghi đợt motion trước đó; reveal750/900ms giữ nguyên.
 
 [Responsive/UX refinement](validation/UX_REFINEMENT.md): hero theo viewport, navbar fixed,
 scroll reveal, history có khung, chọn scenario đơn giản và Developers hướng dẫn tích hợp.

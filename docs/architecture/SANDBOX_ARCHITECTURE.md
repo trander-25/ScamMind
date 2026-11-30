@@ -29,7 +29,9 @@ stateDiagram-v2
 
 Loading phản ánh request đang chạy. Assessment hiển thị kết quả API khi đã có; task timeline,
 raw API state và Intelligence Monitor không còn trong UI. Backend state/contract giữ nguyên.
-Chọn kịch bản qua một native select, không dialog Cấu hình. Tình huống đặt trước phone trên mobile.
+Chọn kịch bản qua một native select, không dialog Cấu hình. Mobile ưu tiên phone, sau đó tình huống
+và assessment. PhoneFrame dùng chiều cao còn lại sau header/toolbar, content scroll bên trong;
+ResizeObserver toolbar chỉ cập nhật CSS variable, không tác động trạng thái hoặc API.
 
 ## Fixture đầu vào
 

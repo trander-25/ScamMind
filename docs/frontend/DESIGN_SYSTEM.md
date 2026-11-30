@@ -81,7 +81,10 @@ navigation giữa route dài/ngắn. Hero tối thiểu calc(100svh - header); t
 mobile giữ hai dòng heading và landscape thấp thu gọn copy/actions. Không ép fixed height:
 khi zoom hoặc nội dung dài hơn, trang vẫn tăng chiều cao để không che nội dung.
 History có surface/border/radius riêng. Simulator dùng một select kịch bản và khung tình huống,
-không settings/monitor/guide banner. Developers là hướng dẫn tích hợp, không trang giới thiệu.
+không settings/monitor/guide banner. Phone cao theo phần còn lại của viewport sau header/toolbar,
+giới hạn46rem, content scroll bên trong. ResizeObserver đo toolbar thực khi đổi ngôn ngữ/font.
+Mobile ưu tiên phone trước tình huống/assessment; desktop phone sticky khi cuộn phần bên cạnh.
+Developers là hướng dẫn tích hợp, không trang giới thiệu.
 
 ## Motion và biểu tượng
 
@@ -93,8 +96,9 @@ qua IntersectionObserver với rise/left/right/scale, chỉ animate opacity/tran
 Theo yêu cầu tăng tương tác trang chủ, hero/context/defense có ambient gradient chuyển động
 18s, artwork float7s và pointer displacement tối đa12×8px trên fine pointer. Không di chuyển
 chữ hoặc khung bấm theo chuột. Background gradient được dựng tĩnh trên pseudo-element, chỉ
-animate transform/opacity. Dừng khi offscreen, hidden, route khác hoặc người dùng chọn
-**Tắt hiệu ứng**; control dạng chữ, không icon video/play/pause. Không có scroll-jacking,
+animate transform/opacity. Hiệu ứng tự bật, không có nút Tắt/Bật hoặc icon video/play/pause.
+Dừng khi offscreen, hidden hoặc route khác; vẫn tôn trọng reduced-motion của hệ điều hành.
+Không có scroll-jacking,
 particle, WebGL hoặc video background. Chat/Simulator/Developers không thêm ambient motion.
 Card giữ nguyên hitbox, hover tint/full border, heading/CTA dịch nhẹ, underline dưới chính CTA.
 Defense card có một glint khi hover; experience card đổi ánh sáng và icon, button có sweep/arrow.
@@ -104,6 +108,11 @@ và transition; nội dung vẫn hiển thị đầy đủ. Selection/caret/scro
 Lucide Static **1.84.0**, 11 glyphs được chọn, inline SVG symbols giữ IDs cũ. Không tải toàn bộ
 icon library hoặc dùng icon font. Giấy phép ISC/MIT upstream ở media/LICENSE-Lucide.txt.
 Favicon và hero illustration ScamMind được giữ; không dùng tài nguyên độc quyền MoMo.
+
+Hero có background gốc `media/hero-ribbon.webp` tạo mới bằng imagegen: dải kính/satin hồng,
+vùng trái tối cho HTML heading/CTA, cover theo viewport; artwork conversation vẫn là layer riêng.
+Không nhúng chữ hoặc nút vào ảnh. Đã bỏ chapter giới thiệu paper khỏi trang chủ.
+[Nguồn asset và phạm vi](../validation/PRODUCT_SURFACE.md).
 
 [Component API](COMPONENTS.md) · [Performance](PERFORMANCE.md) ·
 [Actual verification](../validation/UI_SYSTEM_REVIEW.md).

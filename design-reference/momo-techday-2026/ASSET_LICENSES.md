@@ -28,3 +28,7 @@ Momo Trust, sponsor logos hoặc ảnh nhân sự từ snapshot.
 - Nunito700 Latin/Vietnamese: tải từ official Google Fonts CSS, OFL tại media/OFL-Nunito.txt;
   upstream https://github.com/google/fonts/tree/main/ofl/nunito. Tổng22.188 bytes.
 - decision-shield.webp là artwork hero cũ, đã gỡ khỏi source/runtime; bản cũ còn trong Git history.
+
+- hero-ribbon.webp: background mới riêng cho ScamMind, built-in imagegen ngày30/11/2026;
+  không lấy từ MoMo. PNG gốc1817×866 được encode WebP quality82, 30.700 bytes. Prompt và
+  provenance tại docs/validation/PRODUCT_SURFACE.md; original giữ ngoài repo dưới generated_images.

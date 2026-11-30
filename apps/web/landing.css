@@ -1,5 +1,5 @@
 /* Reference-led composition. Original ScamMind artwork; no MoMo assets or proprietary fonts. */
-.hero { position: relative; isolation: isolate; overflow: clip; color: var(--hero-ink); background: var(--hero-background); }
+.hero { position: relative; isolation: isolate; overflow: clip; color: var(--hero-ink); background: var(--hero-background); background-color: var(--night); background-image: url("media/hero-ribbon.webp"); background-size: cover; background-position: center; }
 .hero::before { content: ""; position: absolute; z-index: -1; inset: -8%; pointer-events: none; background: radial-gradient(ellipse at 80% 25%, color-mix(in srgb, var(--color-brand-100) 24%, transparent), transparent 60%); animation: ambient-drift var(--duration-ambient) ease-in-out infinite alternate; animation-play-state: var(--ambient-play, paused); }
 .hero::after { content: ""; position: absolute; z-index: -1; width: 65vw; height: 65vw; right: -22vw; top: -15vw; border: 1px solid var(--color-brand-100); border-radius: 50%; opacity: .22; pointer-events: none; transform: translate3d(calc(var(--hero-x, 0px) * -1), calc(var(--hero-y, 0px) * -1), 0); transition: transform var(--duration-pointer) var(--ease); }
 .hero-panel { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: var(--space-4); min-height: calc(100svh - var(--header-height)); padding-block: clamp(1.5rem, 5svh, 4rem); }
@@ -22,8 +22,6 @@
 @keyframes ambient-drift { from { transform: translate3d(-3%, 2%, 0) scale(1); opacity: .45; } to { transform: translate3d(3%, -3%, 0) scale(1.08); opacity: .9; } }
 [data-ambient] { --ambient-play: paused; }
 [data-ambient-active] { --ambient-play: running; }
-.hero .ambient-toggle { position: absolute; z-index: 2; bottom: var(--space-3); right: var(--gutter); min-height: var(--control-height); padding: var(--space-2); border: 0; border-radius: var(--radius-sm); color: var(--hero-muted); background: transparent; font-size: var(--text-xs); text-underline-offset: .3em; }
-.hero .ambient-toggle:hover { color: var(--hero-ink); text-decoration: underline; }
 .product-section { position: relative; padding-block: var(--space-section); }
 .product-section h2 { max-width: 27ch; font-size: var(--text-2xl); line-height: 1.15; }
 .section-lead { max-width: 65ch; color: var(--muted); margin-top: var(--space-5); font-size: 1.05rem; }
@@ -78,8 +76,6 @@
 .experience-grid .button { margin-top: auto; }
 .experience-grid svg { width: var(--space-8); height: var(--space-8); color: var(--brand-dark); transition: transform var(--duration-normal) var(--ease); }
 .experience-grid article:first-child svg { color: var(--hero-ink); }
-.research-section { padding-top: 0; }
-.research-section .wrap { padding-top: var(--space-10); border-top: 1px solid var(--line); }
 /* Pointer targets stay in place; the material and inner elements acknowledge a hover. */
 [data-landing] .button { position: relative; isolation: isolate; overflow: hidden; }
 [data-landing] .button::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 20%, color-mix(in srgb, var(--surface) 35%, transparent) 48%, transparent 75%); transform: translateX(-110%); }
@@ -100,7 +96,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-art, .hero::after { transform: none; }
-  .hero .ambient-toggle { display: none; }
   .hero::before, .tinted::before, .loop-section::before { opacity: .45; }
   .context-card:hover h3, .context-card:hover strong, .problem-flow > div:hover svg,
   .defense-loop li:hover::before, .experience-grid article:hover > svg, [data-landing] .button:hover svg { transform: none; }
@@ -150,5 +145,4 @@
   .defense-loop li::before { font-size: 1.75rem; }
   .defense-loop strong, .defense-loop span { font-size: var(--text-sm); }
   .experience-grid article { padding: var(--space-6); }
-  .research-section { padding-top: 0; }
 }

@@ -1,5 +1,8 @@
 # Tương tác và chuyển động trang chủ — 30/11/2026
 
+Đây là đợt motion trước. User sau đó yêu cầu bỏ control Tắt/Bật hiệu ứng, để tự bật;
+implementation hiện hành và viewport phone tại [Product surface](PRODUCT_SURFACE.md).
+
 Yêu cầu: tăng hover/background động, chỉ sửa UI, không chạy test; cập nhật sau đó bỏ icon video.
 User tiếp tục yêu cầu reveal khi cuộn lâu hơn một chút: opacity600→750ms, transform700→900ms,
 easing riêng giảm độ lao nhanh lúc đầu; giữ hover/button140–220ms và group delay70/140ms.

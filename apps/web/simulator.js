@@ -427,6 +427,15 @@ window.ScamMindSimulator = (() => {
   function init(id) {
     if (!initialized) {
       initialized = true;
+      // Reserve the actual toolbar height, including translated labels and font loading.
+      const page = byId('simulator');
+      const heading = page.querySelector('.page-heading');
+      if ('ResizeObserver' in window && heading) {
+        new ResizeObserver(() => {
+          const height = heading.getBoundingClientRect().height;
+          if (height > 0) page.style.setProperty('--simulator-controls-height', `${height}px`);
+        }).observe(heading);
+      }
       byId('sim-replay').onclick = () => reset(scenario.id);
       byId('sim-mobile-scenario').onchange = () => reset(byId('sim-mobile-scenario').value);
       byId('sim-delete').onclick = () => void remove();
