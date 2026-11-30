@@ -66,7 +66,9 @@ Artifacts ở local/design-system-review; metrics đã đối chiếu ở báo c
 
 - Màu/type/spacing dùng tokens. Giữ CSS theo trách nhiệm, không thêm file override chung ở cuối.
 - Chỉ thêm dependency khi native platform không đáp ứng; đọc official docs/source/license trước.
-- Chuyển động ngắn bằng CSS, có reduced-motion; không dùng decorative loop/blur/WebGL.
+- Chuyển động bằng CSS, có reduced-motion; không blur/WebGL. Riêng Landing theo yêu cầu user
+  có ambient18s/float7s, dừng offscreen/hidden/route khác và có control tắt. Không có continuous
+  JavaScript animation loop; pointer updates coalesce một rAF, chỉ ở hero/fine pointer.
 - Ảnh có reserved dimensions/aspect ratio, dùng WebP/AVIF, không lazy LCP content.
 - Code nặng chỉ tải khi mở feature; Promise loader deduplicate và có error/retry.
 - Mọi benchmark phải cùng điều kiện, lưu failure và không xóa chức năng để tăng điểm.

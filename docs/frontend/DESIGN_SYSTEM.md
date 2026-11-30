@@ -85,10 +85,19 @@ không settings/monitor/guide banner. Developers là hướng dẫn tích hợp,
 
 ## Motion và biểu tượng
 
-Duration 140/220/480ms; scroll reveal dùng token 600/700ms, delay nhóm 70/140ms.
+Duration 140/220/480ms; scroll reveal dùng token opacity750ms/transform900ms, easing riêng
+cubic-bezier(.22,.75,.25,1), delay nhóm 70/140ms. Reveal được kéo dài nhẹ theo yêu cầu user,
+không kéo dài hover/button feedback.
 Hover dùng transform/background/border, hero vào một lần. Các nhóm dưới fold xuất hiện một lần
-qua IntersectionObserver với rise/left/right/scale, chỉ animate opacity/transform. Không có
-pointer-tracking, decorative loop, scroll-jacking, particle, WebGL hoặc video background.
+qua IntersectionObserver với rise/left/right/scale, chỉ animate opacity/transform.
+Theo yêu cầu tăng tương tác trang chủ, hero/context/defense có ambient gradient chuyển động
+18s, artwork float7s và pointer displacement tối đa12×8px trên fine pointer. Không di chuyển
+chữ hoặc khung bấm theo chuột. Background gradient được dựng tĩnh trên pseudo-element, chỉ
+animate transform/opacity. Dừng khi offscreen, hidden, route khác hoặc người dùng chọn
+**Tắt hiệu ứng**; control dạng chữ, không icon video/play/pause. Không có scroll-jacking,
+particle, WebGL hoặc video background. Chat/Simulator/Developers không thêm ambient motion.
+Card giữ nguyên hitbox, hover tint/full border, heading/CTA dịch nhẹ, underline dưới chính CTA.
+Defense card có một glint khi hover; experience card đổi ánh sáng và icon, button có sweep/arrow.
 Loading dots/ring chỉ xuất hiện khi đang làm việc. `prefers-reduced-motion` tắt toàn bộ animation
 và transition; nội dung vẫn hiển thị đầy đủ. Selection/caret/scrollbar cũng dùng palette chung.
 
@@ -105,3 +114,4 @@ bubble hồng. Các fixture và adapter/business logic giữ nguyên; presentati
 Không retest theo yêu cầu user; build và xem screenshot viewport/scroll/reduced-motion.
 [Source provenance và actual scope](../validation/SAVED_HTML_DESIGN_REVIEW.md).
 [Responsive/UX revision](../validation/UX_REFINEMENT.md).
+[Motion trang chủ](../validation/LANDING_MOTION.md).

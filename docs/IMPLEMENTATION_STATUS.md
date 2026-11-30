@@ -1,5 +1,9 @@
 # ScamMind product status
 
+Landing motion bổ sung theo yêu cầu: ambient/pointer, hover cards/icons/buttons và control chữ
+Tắt hiệu ứng, bỏ icon video. Chỉ build/screenshot, không test/inference. Native startup gặp SQL
+timeout; visual xem bằng static preview, không thay backend. [Chi tiết](validation/LANDING_MOTION.md).
+
 Responsive/UX refinement: viewport hero, fixed navbar, scroll reveals một lần, history có khung,
 Simulator một select, bỏ settings/monitor/privacy/task timeline, Developers thành integration guide.
 Build và visual review native đã thực hiện; không retest/live AI. [Phạm vi](validation/UX_REFINEMENT.md).

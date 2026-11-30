@@ -1,5 +1,8 @@
 # Product MVP
 
+[Landing motion](validation/LANDING_MOTION.md): ambient/pointer/hover, control chữ không icon
+video, scroll reveal750/900ms. Chỉ build và visual captures; native startup đang SQL timeout.
+
 [Responsive/UX refinement](validation/UX_REFINEMENT.md): hero theo viewport, navbar fixed,
 scroll reveal, history có khung, chọn scenario đơn giản và Developers hướng dẫn tích hợp.
 Đã build/xem screenshot, không chạy lại test theo yêu cầu.

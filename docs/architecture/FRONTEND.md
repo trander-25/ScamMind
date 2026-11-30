@@ -89,3 +89,7 @@ trigger/quyền chia sẻ/state machine/backend. Developers trình bày vị tr�
 POST session/messages, Bearer ownership, SSE/status recovery, mapping decision và lỗi. Request
 examples là tài liệu, không thực thi tự động hoặc giả lập partner production integration.
 [Phạm vi và bản render](../validation/UX_REFINEMENT.md).
+
+Landing có thêm ambient CSS và hover feedback theo yêu cầu. motion.js quản lý visibility/pause
+và pointer CSS variables, không tham gia state/transport. Control Tắt/Bật hiệu ứng chỉ ảnh hưởng
+decoration trong trang, không icon video. [Phạm vi visual](../validation/LANDING_MOTION.md).

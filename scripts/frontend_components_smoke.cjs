@@ -49,7 +49,7 @@ async function main() {
       if (width === 1440) {
         await page.emulateMedia({reducedMotion:'no-preference'});
         await page.locator('.context-card').first().hover();
-        await page.waitForFunction(()=>new DOMMatrix(getComputedStyle(document.querySelector('.context-card')).transform).m42 < -1.9);
+        await page.waitForFunction(()=>new DOMMatrix(getComputedStyle(document.querySelector('.context-card h3')).transform).m42 < -1.9);
       }
       assert.deepEqual(errors,[]);
       reports.push({width,passed:true,scenario_downloads:scenarios,simulator_attempts:simulator});

@@ -1,5 +1,8 @@
 # Product MVP ngày 2026-11-29
 
+Landing hover/ambient motion đã bổ sung; không icon video, không đổi business flow.
+Chỉ build/visual captures theo yêu cầu; native database timeout ghi tại docs/validation/LANDING_MOTION.md.
+
 30/11 responsive/UX refinement đã implement: viewport hero, fixed navbar, scroll reveal,
 history và scenario picker tinh gọn, Developers hướng dẫn tích hợp. Build/visual review,
 không retest theo yêu cầu. Xem docs/validation/UX_REFINEMENT.md.

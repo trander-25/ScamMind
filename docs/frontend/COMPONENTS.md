@@ -80,3 +80,10 @@ Intelligence Monitor hoặc tab Nhật ký trong UI. Session ownership/delete/re
 motion.js dùng IntersectionObserver, bỏ observation sau lần xuất hiện, không có vòng lặp scroll.
 Các kiểu rise/left/right/scale có delay nhóm 0/70/140ms. Transition entrance được gỡ khi xong
 để hover của card trở về timing riêng. Nội dung hiện mặc định khi thiếu JS/observer hoặc giảm motion.
+
+Landing interaction mở rộng trong cùng motion.js/landing.css: `data-ambient` đánh dấu ba
+background; observer riêng cấp `data-ambient-active` khi visible và route home. CSS pause qua
+custom property, không reset chu kỳ lúc ra/vào viewport. Pointermove chỉ queue một rAF cập nhật
+hai CSS variables ở hero; không có rAF loop hoặc network request. Control text `#ambient-toggle`
+giữ lựa chọn trong bộ nhớ trang, theo ngôn ngữ hiện tại; reduced-motion ẩn control và dừng motion.
+Không có icon video/play/pause. Card hover dùng pseudo-element/inner content, giữ target đứng yên.
