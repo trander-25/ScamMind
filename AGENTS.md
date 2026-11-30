@@ -13,14 +13,27 @@ Không commit secrets; SSH credentials ở ignored local/deploy/.env.vps, produc
 runtime env server /etc/scammind/runtime.env. Không in values hoặc đưa credentials vào Git URL/log.
 Xem docs/deployment/GIT_RELEASE_WORKFLOW.md và NATIVE_DEPLOYMENT.md.
 
-# Product refocus ngày 2026-11-30 — current scope
+# Demo UI refinement ngày 2026-11-30 — current source
+
+User yêu cầu bỏ checkbox/thông báo consent rườm rà trong demo. Personal gửi ngay; Simulator
+đi từ hành động kiểm tra sang AI khi entry yêu cầu, không còn AI_CONSENT screen. Client gửi
+consent=true theo API hiện hữu, partner_consent=false; không coi technical flag này là bằng
+chứng informed consent. Real partner vẫn chịu trách nhiệm consent theo contract. Giữ lựa chọn
+chia sẻ hội thoại/evidence, owner token, delete, server payment controls và ngân sách API.
+Integration ưu tiên B2B2C/partner ownership, technical reference thu gọn. Chat/Simulator fit
+visual viewport, nội dung dài cuộn bên trong; tình huống mobile mở dialog. Build/ESLint và
+static browser fixtures ở 11 kích thước, không API/SQL/inference/VPS hoặc test suite mới.
+Xem docs/validation/MOBILE_DEMO_REFINEMENT.md. Chưa commit/push/deploy thay đổi UI này;
+deployment live vẫn 7eaa876. Quy tắc Git/deployment bên trên tiếp tục áp dụng.
+
+# Product refocus ngày 2026-11-30 — previous scope
 
 Master Product Refocus + strict B2B2C addendum supersede các instruction visual-only cũ khi
 chúng mâu thuẫn. Theo ADR-0015: Mock Partner demo-only (server JSON fixtures, HMAC receipt),
 Integration API, ScamMind Core. Không financial database/fraud detector/payment engine.
 Payment status độc lập receiver status, partner hard block không bị AI/browser thay đổi.
-Hai UI chung Core/JointTurn. Normal/quick screen zero LLM, không mở AI session; consent rõ
-trước AI processing/storage, report sharing riêng. Không đưa role/hidden story/truth vào LLM.
+Hai UI chung Core/JointTurn. Normal/quick screen zero LLM, không mở AI session; API consent
+và report sharing riêng; demo UI mới được mô tả bên trên. Không đưa role/hidden story/truth vào LLM.
 Source docs: architecture/SYSTEM_ARCHITECTURE.md, SANDBOX_ARCHITECTURE.md và API_CONTRACT.md.
 Revision này chỉ frontend build, source lint/type checking và static authoring screenshots;
 không test suite mới/cũ, SQL/paid inference, benchmark, provisioning/reset, quota reset, đổi

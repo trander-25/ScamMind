@@ -66,12 +66,13 @@ primitive mới; giữ chúng trong feature stylesheet nếu chỉ có một tr�
 
 Surface thông thường dùng border. Overlay dùng shadow; không ghép nhiều halo và blur.
 Landing có hero tương phản và các section thoáng. Chat ưu tiên chiều cao hội thoại/composer.
-Không áp chiều cao một viewport cho các thao tác hoặc tài liệu đọc.
+Chat/Simulator vừa vùng nhìn thấy và cuộn trong panel; Home/Integration cuộn trang bình thường.
 
 ## Responsive và tương tác
 
-Breakpoints cùng convention cũ: 68rem xếp assessment xuống dưới; 55rem thu phone spacing;
-42rem chuyển mobile; 23rem navigation hai hàng để giữ nhãn rõ. Media queries dùng literal
+Breakpoints: <=68rem ẩn header CTA; <=55rem header hai hàng và thu phone spacing;
+<=42rem history drawer/mobile phone toàn chiều rộng. Landscape <=55rem và <=34rem height
+cũng dùng mobile phone. Visible height <460px thu header còn một hàng. Media queries dùng literal
 vì CSS custom properties không hoạt động trong điều kiện media query.
 
 Controls chính tối thiểu 44px. Links/chips/cards có hover; linked card nâng 2px, press button
@@ -79,15 +80,41 @@ dịch 1px. Focus ring luôn hiện khi dùng bàn phím, keyboard tabs giữ ro
 Native dialog giữ focus/Escape/focus restoration của browser. Các header được tách khỏi
 business state; không tạo nút trang trí không có action.
 
-Header dùng fixed và body offset theo --header-height; scrollbar-gutter:stable giữ cùng mép
-navigation giữa route dài/ngắn. Hero tối thiểu calc(100svh - header); tablet dọc stack artwork,
-mobile giữ hai dòng heading và landscape thấp thu gọn copy/actions. Không ép fixed height:
-khi zoom hoặc nội dung dài hơn, trang vẫn tăng chiều cao để không che nội dung.
-History có surface/border/radius riêng. Simulator dùng scenario cards desktop, native select mobile và khung tình huống,
-không settings/monitor/guide banner. Phone cao theo phần còn lại của viewport sau header/toolbar,
-giới hạn46rem, content scroll bên trong. ResizeObserver đo toolbar thực khi đổi ngôn ngữ/font.
-Mobile ưu tiên phone trước tình huống/assessment; desktop phone sticky khi cuộn phần bên cạnh.
-Tích hợp là hướng dẫn thay Mock Partner bằng real backend, không trang giới thiệu.
+Header fixed và body offset theo --header-height. Chat/Simulator dùng --app-height/--app-top từ
+visualViewport, một rAF cho resize/scroll; pinch zoom không reflow. Layout min-height:0 cho
+grid/flex để nội dung dài không đẩy composer/phone ra khỏi màn hình. History/messages/phone
+screen/sidebar cuộn nội bộ. Khi bàn phím giảm vùng nhìn thấy, app thu chiều cao tương ứng.
+Fallback innerHeight/100dvh; safe-area padding và viewport-fit=cover hỗ trợ thiết bị có notch.
+Hero giữ svh/fluid typography; trang đọc có scrollbar-gutter:stable, không khóa chiều cao.
+
+History có surface/border/radius riêng. Simulator dùng một radio grid hai cột trên mọi kích thước; mobile bỏ bezel/status island
+và chuyển bộ chọn/giải thích/assessment vào native dialog. Ví có header hồng nhạt, nền nhạt,
+biên nhận trắng và nút magenta trong action dock. Xanh/vàng/đỏ có nhãn chữ từ trạng thái ví.
+Phone desktop cao tối đa49rem. Mobile gộp tên màn và Tình huống trong một hàng. Hai nút
+ngắn xếp ngang ở đáy ví. Bố cục ngang tận dụng hai cột cho form và biên nhận. Màn kết quả
+dùng sắc xanh, vàng hoặc đỏ theo trạng thái và nhãn chữ.
+Personal desktop gồm history trái11rem, chat giữa và assessment bên phải17–20rem.
+<=68rem assessment qua dialog để giữ chiều rộng chat. Assessment theo nhóm heading/list, không accordion; source metadata có nhãn
+dễ hiểu. Không có consent notice/checkbox; assessment mobile qua nút Phân tích để tránh thêm
+hàng bên dưới chat. Ba gợi ý adaptive vẫn có trong thanh cuộn ngang; thu gọn khi height quá thấp.
+
+Tích hợp ưu tiên B2B2C, partner ownership và ba bước kết nối; technical reference trong details
+đóng mặc định. Footer nền plum gồm brand/Experience/Partners, mobile brand trên hai nhóm link;
+chỉ hiện trên Home/Integration. [Actual responsive review](../validation/MOBILE_DEMO_REFINEMENT.md).
+
+## Landing chapter refinement — 2026-11-30
+
+Problem flow dùng cùng padding/border box cho cả ba hàng; SVG ở cột1, heading/body cố định
+cột2 để cùng mép chữ. Contribution dùng nền white–blush chuyển nhẹ, heading/lead hai cột, hai vùng
+responsibility cùng tông (partner nền trắng, human defense nền blush), dấu cộng ở giữa và ba
+ý ngắn mỗi bên. Mobile <=42rem xếp dọc; <=55rem heading/lead xếp dọc. Dùng icon sprite và
+conversation-glass.webp hiện hữu, không thêm assets/library. Reveal engine/reduced-motion
+hiện có; hover nâng3px/icon xoay nhẹ, glint chỉ fine pointer và tắt khi reduced-motion.
+Problem/contribution có data-ambient: nền drift nhẹ và connector pulse, chỉ chạy khi section
+đang thấy/route Home/tab visible. Section spacing clamp4.5rem–7.5rem, mobile3.5rem–4.5rem;
+comparison gap64–112px, Experience gap40px. Hai Experience cards cũng dùng trắng/hồng sáng.
+[Motion/spacing hiện hành](../validation/MOTION_AND_SPACING_REFINEMENT.md).
+[Review](../validation/LANDING_CHAPTER_REFINEMENT.md).
 
 ## Motion và biểu tượng
 

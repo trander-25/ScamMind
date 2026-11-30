@@ -1,108 +1,61 @@
-# Transaction Simulator và Mock Partner
+# Luồng giao dịch và Mock Partner
 
-Current boundary configuration: `DEMO_ENABLED=false` không đăng ký /v1/demo/* và không
-import/khởi tạo Mock Partner module; Personal/partner REST + Core vẫn được đăng ký độc lập.
-Default true cho website demo hiện tại. Không đổi `.env`; restart process để áp cấu hình.
-Đây là source separation, chưa thực hiện runtime acceptance của chế độ tắt demo.
-SSE draft nay lọc explicit payment guarantee/authorize/unblock bằng cùng regex reconciliation;
-partner blocked có prefix giữ block. Guardrail heuristic, không bảo đảm ngữ nghĩa mọi câu.
+ScamMind cung cấp phòng vệ nhận thức cho ứng dụng đối tác. Mock Partner trong bản demo sở hữu tài khoản, số dư, phí, nhãn người nhận, tín hiệu giao dịch, trạng thái rà soát và kết quả thực thi mô phỏng. Các dữ liệu này đến từ `apps/api/mock_partner_scenarios.json`. Không có cơ sở dữ liệu tài chính. Điện thoại là client của API, còn hội thoại dùng chung session, JointTurn, Safety Validation, DeepSeek và SQL với Trợ lý AI.
 
-2026-11-30, theo [ADR-0015](../decisions/0015-cognitive-defense-partner-boundary.md).
-Source implemented; revision này chưa được runtime-validate với API/SQL/AI.
+`DEMO_ENABLED=false` bỏ đăng ký `/v1/demo/*` và khởi tạo adapter. Tích hợp thật dùng `/v1/partner/entry`, `/v1/partner/sessions` và session API. Đối tác cung cấp ngữ cảnh đã kiểm chứng, giữ API key ở backend, quản lý consent và quyết định thanh toán cuối cùng. [ADR-0015](../decisions/0015-cognitive-defense-partner-boundary.md) · [API contract](../api/API_CONTRACT.md)
 
-## Boundary
+## Các trạng thái và chủ sở hữu
 
-Phone là client của API, không gọi agent và không có AI Engine riêng. Mock Partner Adapter nhỏ
-nằm trong FastAPI, JSON fixtures server-side, không financial DB. Accounts, balance, recipient
-intelligence, blacklist, history, behavioral/risk signals, fraud detection, payment authorization,
-blocking/execution/outcomes đều synthetic trong Sandbox. Không nối hệ thống thanh toán thật.
-
-```mermaid
-flowchart LR
-    Phone[Phone Simulator] --> Mock[Mock Partner Adapter / synthetic fixtures]
-    Mock --> Entry[Integration entry policy / zero LLM]
-    Real[External partner backend] --> Partner[Authenticated Partner API]
-    Partner --> Entry
-    Entry -->|needed and consented| Session[Shared session and turn API]
-    Partner --> Session
-    Personal[Personal Protection] --> Session
-    Session --> Core[ScamMind Core / JointTurn / evidence / advisory policy]
-    Core --> Provider[Existing DeepSeek provider]
-    Core --> SQL[Existing SQL sessions / usage]
-    Core --> Guidance[Structured cognitive intervention]
-    Guidance --> Phone
-    Guidance --> Real
-    Phone --> Outcome[Mock Partner outcome guard]
-    Real --> Payment[Partner-owned payment controls and execution]
-```
-
-Thay demo bằng đối tác thật: thay UI/nguồn context/adapter, gọi `/v1/partner/entry`, rồi
-`/v1/partner/sessions` sau consent khi cần AI. Messages/SSE/Core không đổi. Shared key chỉ
-giữ backend; tenant isolation và delegated auth còn cần trước production.
-
-## Entry semantics
-
-| Input | Status | Calls / phiên |
+| Trạng thái | Nguồn | Ý nghĩa |
 | --- | --- | --- |
-| Normal không sàng lọc | NOT_REQUIRED | Zero LLM, không phiên AI |
-| Preventive chưa purpose | QUICK_SCREEN | Một câu hỏi tùy chọn, zero LLM |
-| Routine choice chưa free text/purpose hoặc optional skip | SCREEN_COMPLETE | Zero LLM, không safety verdict |
-| Context cần làm rõ / partner warning/control | AI_INTERVENTION_REQUIRED | Xin consent trước phiên/call |
-| User xin hỗ trợ | USER_REQUESTED_HELP | Xin consent trước phiên/call |
-| Partner blocked | PARTNER_BLOCKED | Không AI tự động; có thể xin hỗ trợ, vẫn blocked |
+| Receiver Risk | Fixture phía server | `green`, `yellow`, `red`, `unknown`. Dùng cho nhãn người nhận. |
+| Transaction Risk | Fixture phía server | `normal`, `suspicious`, `high_risk`, `unknown`. Ví có thể rà soát giao dịch dù nhãn xanh. |
+| Partner Payment Status | Mock Partner | `allowed`, `review_required`, `temporarily_held`, `blocked`. Cổng quyết định có nhận xác nhận thanh toán hay không. |
+| Context Level | ScamMind Core | `LIMITED_CONTEXT`, `PARTIAL_CONTEXT`, `FULL_CONTEXT`. Mô tả thông tin người dùng đã cung cấp, độc lập với rủi ro và mức can thiệp. |
+| Recommendation | ScamMind Core | `Decision.action` và hướng dẫn dựa trên bằng chứng. `PAUSE_AND_VERIFY` có thể khiến chính sách ví mô phỏng tạm hoãn bước cuối. |
+| Outcome | Mock Partner | Thành công, thất bại, tạm hoãn, đã dừng hoặc bị chặn. Lưu kèm phiên AI nếu phiên có thể ghi thêm outcome. |
 
-Block/mandatory được xét trước skip/routine choices. `recipient_status=unknown` không hủy block;
-`known` không chứng minh an toàn. Browser gửi scenario ID, editable amount/purpose, user actions;
-không được thay server flags. Signed receipt gắn context/reference, hạn một giờ; không payment token.
-
-`/v1/demo/payment-outcome` kiểm receipt và owner nếu có session, flush/reload durable state trước
-guard. Mandatory không có bypass. PAUSE_AND_VERIFY được demo partner tạm hoãn. User có thể pause,
-cancel hoặc decline assistance, nhưng partner control giữ nguyên. Outcome session đi qua task lưu
-hiện có; UI theo dõi persistence, không coi pending là đã lưu. Fast-path outcome không tạo SQL session.
-
-## State flow
+## State machine
 
 ```mermaid
 stateDiagram-v2
-    [*] --> SELECT_RECIPIENT
-    SELECT_RECIPIENT --> TRANSFER_FORM
-    TRANSFER_FORM --> TRANSFER_REVIEW
-    TRANSFER_REVIEW --> TRANSFER_OUTCOME: normal / server confirms mock outcome
-    TRANSFER_REVIEW --> QUICK_SCREEN: optional preventive screen
-    TRANSFER_REVIEW --> PARTNER_WARNING: partner warning / hard block
-    TRANSFER_REVIEW --> AI_CONSENT: requested help
-    QUICK_SCREEN --> DECISION: routine / optional skip
-    QUICK_SCREEN --> AI_CONSENT: material context or user request
-    PARTNER_WARNING --> AI_CONSENT: request explanation
-    AI_CONSENT --> AI_PROCESSING: explicit consent
-    AI_CONSENT --> TRANSFER_OUTCOME: decline assistance
-    AI_PROCESSING --> COGNITIVE_INTERVENTION: purposeful question
+    [*] --> TRANSFER_FORM: scenario prefills recipient and amount
+    TRANSFER_FORM --> RECIPIENT_PICKER: change recipient
+    RECIPIENT_PICKER --> TRANSFER_FORM: wallet or bank recipient
+    TRANSFER_FORM --> TRANSFER_REVIEW: positive VND within demo balance
+    TRANSFER_REVIEW --> TRANSFER_OUTCOME: confirm and partner records mock outcome
+    TRANSFER_REVIEW --> QUICK_SCREEN: preventive policy
+    TRANSFER_REVIEW --> PARTNER_WARNING: review, hold or block
+    TRANSFER_REVIEW --> AI_PROCESSING: explicit request for guidance
+    QUICK_SCREEN --> TRANSFER_OUTCOME: routine choice or allowed skip
+    QUICK_SCREEN --> AI_PROCESSING: context needs clarification
+    PARTNER_WARNING --> SECURITY_REVIEW: server offers mock review
+    PARTNER_WARNING --> AI_PROCESSING: optional help
+    PARTNER_WARNING --> TRANSFER_OUTCOME: user cancels
+    SECURITY_REVIEW --> AUTHORIZATION_PENDING: server allows and no AI needed
+    SECURITY_REVIEW --> DECISION: server allows and guidance exists
+    AI_PROCESSING --> COGNITIVE_INTERVENTION: question and optional replies
+    COGNITIVE_INTERVENTION --> AI_PROCESSING: reply, evidence, or decline
     AI_PROCESSING --> DECISION: advisory guidance
-    AI_PROCESSING --> ERROR: retain input / recover
-    COGNITIVE_INTERVENTION --> EVIDENCE_UPLOAD: optional text
-    EVIDENCE_UPLOAD --> AI_PROCESSING: share
-    COGNITIVE_INTERVENTION --> AI_PROCESSING: answer / decline
-    DECISION --> COGNITIVE_INTERVENTION: optional follow-up / new context
-    DECISION --> TRANSFER_OUTCOME: partner confirms outcome
+    AI_PROCESSING --> ERROR: failure or timeout
+    ERROR --> AUTHORIZATION_PENDING: optional assistance ends with server approval
+    DECISION --> SECURITY_REVIEW: partner control still pending
+    DECISION --> AUTHORIZATION_PENDING: eligible to return to wallet
+    AUTHORIZATION_PENDING --> TRANSFER_OUTCOME: explicit confirmation and partner result
 ```
 
-WALLET_HOME còn renderer compatibility; phiên mới bắt đầu chọn người nhận. ERROR/RATE_LIMITED
-dùng request-status recovery, không tự inference retry. Draft SSE không kích hoạt payment action.
+Nhãn người nhận mở một bottom sheet chỉ đọc. Người dùng có thể tìm mẫu theo tên/mã rút gọn và chọn ví hoặc ngân hàng. Đổi người nhận hay số tiền buộc entry mới. Form nhập số nguyên VND dương và so tổng tiền với số dư mẫu. Thanh nút tách khỏi vùng cuộn. Hỗ trợ hiện tối đa ba câu trả lời từ API cùng ô tự nhập. Bước hỏi nhanh cố định có sáu mục đích và ô tự viết.
 
-## Fixtures và UX
+Danh sách hai cột ưu tiên sáu tình huống có tên và một câu mô tả. Các tình huống còn lại nằm dưới **Xem thêm tình huống**. Mobile dùng cùng danh sách trong dialog. Phần giải thích hiển thị vai người dùng, ba tín hiệu từ ví và bước ScamMind đang thực hiện. Với giao dịch thông thường, xác nhận ở màn xem lại là thao tác cuối. Với hold/review, ví mô phỏng trả kết quả rà soát từ fixture và người dùng phải xác nhận lại. Hard block giữ nguyên, kể cả sau hội thoại. Rà soát bảo mật trong demo dùng hướng dẫn ngắn và một thao tác lấy kết quả, không có PIN, OTP hoặc video.
 
-Source: `apps/api/mock_partner_scenarios.json`, server cached; frontend lazy GET `/v1/demo/scenarios`.
-Nine inputs: cold, routine_screen, blocked, partial, full, risk, legitimate, insufficient, custom.
-Role, scenario name, sample answers, knowledge labels (computed from transaction/status) chỉ để nhập vai; không gửi cho LLM.
-Không hardcode AI verdict. Conversation/evidence chỉ gửi khi user chọn chia sẻ; sample answer chỉ
-điền ô nhập, không submit. Form purpose đã được user xem/xác nhận là user-provided context.
+## Bảo vệ trạng thái
 
-Desktop phone trái, cards/role/partner knowledge/current contribution phải. Mobile native selector
-trên, phone trước phần giải thích. Phone fit viewport trừ fixed header và measured toolbar;
-nội dung dài cuộn bên trong. Native HTML components, không screenshot/iframe làm UI. Không sao chép
-PII, logo, tài nguyên proprietary hoặc số liệu từ ảnh MoMo. Balance hiển thị là constant synthetic.
+Attempt token HMAC là tham chiếu tới một lần thử trong bộ nhớ của API worker. Server giữ fixture, số tiền, mục đích đã che dữ liệu, session ID, quyền thanh toán và terminal outcome. Một lần thử chỉ bind một phiên AI. Outcome yêu cầu owner token khi có phiên AI và sử dụng request ID ổn định cho việc ghi phiên. Replay cùng action nhận lại cùng outcome. Action khác sau khi chốt bị từ chối. Fast path không tạo phiên AI hoặc bản ghi tài chính. Việc xem nhãn, chọn mẫu và khôi phục trạng thái chỉ đọc không tạo inference.
 
-Consent AI processing/storage riêng optional report sharing, cả hai default unchecked. History dùng
-session owner token; receipt demo ở local metadata. Session cũ thiếu receipt cần Replay cho outcome.
+Attempt hết hạn sau một giờ hoặc khi tiến trình restart, tối đa 4.096 lần thử chưa hết hạn trong một worker. Nếu thiếu attempt hoặc quyền thanh toán chưa xác minh được, UI yêu cầu làm lại. History có thể tiếp tục hiển thị outcome đã nhận. Nhiều worker và sổ giao dịch bền vững nằm ngoài phạm vi Mock Partner. Phiên AI vẫn dùng storage của ScamMind. Demo gửi consent flag khi người dùng chọn hỗ trợ, với `partner_consent=false`. Hội thoại mẫu chỉ được gửi khi người dùng chọn chia sẻ.
 
-Judge knowledge panel lấy amount, recipient_status, entered purpose và server/fixture payment_status thực tại thời điểm render; không suy ra hóa đơn, conversation hoặc truth chưa được chia sẻ. Các metadata description/known/observe/initialContext không dùng đã bỏ khỏi fixtures.
+Lịch sử ví dùng namespace trình duyệt riêng. Simulator chuyển metadata phiên sandbox cũ từ
+namespace dùng chung khi khởi tạo. Biên nhận nhanh chỉ lưu trên trình duyệt. Phiên có AI mở
+lại bằng owner token. Mã outcome được lưu riêng với bằng chứng và hiển thị bằng nội dung VI/EN.
+
+[Source audit, ma trận tình huống và phạm vi kiểm chứng](../validation/TRANSACTION_FLOW_AUDIT.md)

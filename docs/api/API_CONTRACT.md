@@ -11,14 +11,22 @@ Schema nguồn: `pipelines/scammind/schemas.py`, `entry.py`, `apps/api/mock_part
 Giữ messages/status/SSE/revision/idempotency/retention contracts bên dưới. Source implemented,
 chưa runtime acceptance revision này. OpenAPI được FastAPI sinh khi app chạy, không snapshot mới.
 
+Demo UI simplification 2026-11-30 không đổi schema/validation phía server. Personal gửi trực
+tiếp, Simulator bỏ AI_CONSENT interstitial; cả hai gửi consent=true khi tạo phiên sau hành động
+kiểm tra, partner_consent=false. Flag kỹ thuật không chứng minh informed consent và không cấp
+quyền report/payment. Real partner vẫn phải quản lý consent trước /v1/partner/sessions. Optional
+conversation/evidence sharing không tự bật. [UI review](../validation/MOBILE_DEMO_REFINEMENT.md).
+
 | Method/path | Input / auth | Output / semantics |
 | --- | --- | --- |
 | POST /v1/partner/entry | EntryInput + X-Partner-Key backend-only | EntryResult, zero LLM/no AI session |
 | POST /v1/partner/sessions | SessionInput + partner_context + X-Partner-Key, consent | Existing state/access_token; mode forced partner |
 | GET /v1/demo/scenarios | Public | Synthetic fixture metadata, không AI truth |
-| POST /v1/demo/entry | DemoEntryInput | entry, signed attempt_token, server partner_context |
-| POST /v1/demo/sessions | attempt_token, consent, partner_consent=false | Existing session response, common Core |
-| POST /v1/demo/payment-outcome | attempt_token, action, optional session_id + owner token | Mock outcome/source/payment_owner/status, optional outcome_status_url |
+| POST /v1/demo/entry | DemoEntryInput | entry, signed attempt_token, server partner_context, payment |
+| POST /v1/demo/sessions | attempt_token, consent, partner_consent=false | Một phiên Core cho mỗi attempt đã yêu cầu AI |
+| POST /v1/demo/payment-status | attempt_token | Chỉ đọc payment và outcome hiện tại, không tạo lượt AI |
+| POST /v1/demo/payment-review | attempt_token, action; session_id và Bearer owner token nếu kết thúc hỗ trợ đã mở phiên | Mock Partner trả payment mới; `partner_review` hoặc `end_optional_assistance` |
+| POST /v1/demo/payment-outcome | attempt_token, action; session_id và Bearer owner token nếu đã mở phiên | Mock outcome, attempt_reference, source, payment_owner, payment; có thể kèm outcome_status_url |
 
 X-Partner-Key so sánh constant-time với PARTNER_API_KEY; rỗng =>503 integration not configured,
 sai =>401. Không thay `.env` hoặc lộ key browser. Đây là integration boundary tối thiểu,
@@ -38,16 +46,33 @@ payment_status allowed|warning|blocked, mandatory_control none|verify_with_partn
 warning_message<=500, screening_requested=false. Độc lập transaction.recipient_status.
 Block/mandatory xét trước purpose/skip. Hard block chỉ mở AI khi user xin giúp, vẫn blocked.
 
-DemoEntryInput: scenario_id, attempt_token optional, editable amount>=0 / purpose<=2000 và
-user screening fields như trên. Unknown flags extra-forbid. Receipt HMAC domain-separated,
-expiry1h, gắn reference/context, không URL/log; không phải credential ngân hàng.
-DemoOutcomeInput.action complete|pause|cancel|decline|end. Trước outcome có session: flush/reload
-durable state, kiểm owner/reference/source và processing/final result. complete có thể trả
-partner_blocked, partner_verification_required, paused_by_demo_partner_policy hoặc completed_in_demo.
-User choices trả user_paused/user_cancelled/user_declined_assistance/assistance_ended.
-source=mock_partner, payment_owner=partner; đây là demo outcome, không AI effectiveness.
-Receipt/context invalid422, outcome guard409. Legacy /outcome vẫn là user-reported note,
-không là payment authority. Fast-path outcomes không tạo session hoặc SQL financial data.
+DemoEntryInput nhận scenario_id, attempt_token tùy chọn, amount là số nguyên VND dương,
+purpose tối đa 2.000 ký tự và các screening fields nêu trên. Tổng amount cộng fee không vượt
+balance từ fixture. Browser không được gửi risk/policy flags. HMAC token tham chiếu attempt trong
+bộ nhớ một worker và hết hạn sau một giờ. V2 yêu cầu tạo attempt mới với token từ bản cũ.
+
+`payment` giữ riêng `receiver_risk` (green/yellow/red/unknown), `transaction_risk`
+(normal/suspicious/high_risk/unknown), `status` (allowed/review_required/temporarily_held/blocked),
+`review_available`, `can_end_optional_assistance` và `confirmation_ready`.
+Demo entry thêm PARTNER_REVIEW_REQUIRED và PARTNER_HELD. PartnerContext legacy vẫn dùng
+`warning` để diễn đạt review hoặc hold với Core. Trạng thái lịch sử trong session lưu tín hiệu
+tại thời điểm tạo phiên. Trạng thái hiện hành đọc từ `payment`.
+
+`payment-review` dùng kết quả rà soát synthetic phía server. Chỉ attempt được yêu cầu rà soát
+hoặc đang hold mới dùng được `partner_review`. `end_optional_assistance` đòi quyền allowed,
+hỗ trợ tự nguyện, owner nếu có phiên và không có xử lý đang chạy hoặc khuyến nghị PAUSE_AND_VERIFY.
+Một lần rà soát được ghi nhận. Gửi lại cùng action lấy trạng thái đã xác nhận.
+
+`payment-outcome` nhận complete/pause/cancel/decline/end. Server kiểm attempt và owner khi
+có phiên, rồi flush và đọc lại state. `complete` trả completed_in_demo hoặc failed_in_demo
+khi đủ điều kiện. Trạng thái có cổng bảo vệ trả partner_blocked, partner_verification_required
+hoặc paused_by_demo_partner_policy khi phù hợp. Hành động người dùng trả user_paused,
+user_cancelled, user_declined_assistance hoặc assistance_ended. Terminal outcome được ghi một lần
+trong attempt. Lặp lại action trả cùng outcome và attempt_reference. Entry/session lỗi 422,
+status/review/outcome bị từ chối 409, owner không hợp lệ trả 404. Fast path không tạo session AI.
+Outcome demo lưu mã trạng thái trong `State.outcome`. Kết quả thanh toán không được đưa vào
+evidence hoặc tin nhắn ngữ cảnh. Simulator hiển thị biên nhận từ mã, kể cả khi mở phiên cũ
+đã lưu JSON outcome.
 
 State additions optional/default: input.partner_context; Intelligence.cognitive_context,
 clarification_needed=false, clarification_reason; Decision.policy_version=2.0,

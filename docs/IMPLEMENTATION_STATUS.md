@@ -1,3 +1,45 @@
+Ví demo có lịch sử riêng trên desktop và mobile. Biên nhận hiển thị theo ngôn ngữ giao diện,
+kể cả với outcome JSON từ phiên cũ. Đã xác minh trên Chrome local và kiểm tra bốn test
+interactive cùng flow outcome cô lập dùng SQLite, không gọi DeepSeek.
+
+Luồng giao dịch mô phỏng đã tách nhãn người nhận, rủi ro giao dịch và quyền do ví cấp.
+Mock Partner có rà soát, tạm giữ, chặn và biên nhận idempotent. Đã build và xem bản preview
+Chrome tại năm kích thước với fixture cục bộ. Các luồng AI dùng response mẫu để kiểm giao diện.
+[Báo cáo audit](validation/TRANSACTION_FLOW_AUDIT.md)
+
+Ví demo mobile đã gộp thanh điều khiển, vào thẳng màn số tiền và thêm biên nhận kết quả. Kiểm tra 5 kích thước và trạng thái qua API demo local. [Rà soát](validation/DEMO_WALLET_FLOW.md#mobile-và-màn-kết-quả).
+
+Ví demo local đã dùng ba màn giao dịch với dock hành động, ba trạng thái ví và bộ chọn tình huống hai cột. Luồng vàng/đỏ đã kiểm tra controller thực tại localhost. [Kiểm tra giao diện](validation/DEMO_WALLET_FLOW.md).
+
+Motion/spacing follow-up implemented: ambient nền nhẹ, glint/icon hover, nới khoảng cách
+section và comparison/Experience; palette trắng–hồng dịu hơn. Build + visual4 kích thước và
+reduced-motion; không test suite/inference/SQL/VPS mới.
+[Actual review](validation/MOTION_AND_SPACING_REFINEMENT.md). Chưa push/deploy.
+
+Landing chapter polish implemented: căn thẳng ba hàng Outside/Inside/ScamMind; chapter
+responsibility nền trắng/hồng nhẹ, hai vùng cùng tông và list ngắn. Build + visual VI/EN tại4 widths,
+không test suite/live inference. [Review](validation/LANDING_CHAPTER_REFINEMENT.md). Chưa push/deploy.
+
+Personal assessment sidebar đã implement: desktop history trái/chat giữa/đánh giá bên phải;
+<=68rem assessment qua dialog. Bỏ accordion evidence, chia nhóm nội dung và dịch nhãn nguồn. Build/ESLint,
+static screenshots 5 viewports; /protect local8080 HTTP200 phục vụ markup mới.
+[Review](validation/ASSESSMENT_SIDEBAR.md). Chưa push/deploy.
+
+UI copy follow-up implemented: một selector, tên tình huống dễ hiểu VI/EN, giải thích
+hover/click/touch, wallet facts từng dòng, bỏ CTA cuối Home bị trùng. Chỉ build/scoped lint và
+static screenshot review 1440/390/320, không live/test suite mới.
+[Chi tiết](validation/DEMO_COPY_CLARITY.md).
+
+# Current local UI refinement — 2026-11-30
+
+Implemented: Personal gửi trực tiếp, Simulator bỏ consent screen; API consent flag giữ nguyên,
+new demo partner_consent=false. Integration ưu tiên B2B2C/ownership, technical details thu gọn;
+footer brand/Experience/Partners. Chat/phone vừa visible viewport, sidebar mobile qua dialog.
+Build/ESLint và static browser review 11 kích thước đạt, không tràn ngang hoặc composer/phone
+ra khỏi viewport trong các states đã xem. Chưa kiểm physical keyboard/Safari thật; không live
+API/SQL/AI mới. Chưa commit/push/deploy; live main vẫn 7eaa876.
+[Evidence và giới hạn](validation/MOBILE_DEMO_REFINEMENT.md).
+
 # Current native deployment — 2026-11-30
 
 https://scammind.pacevant.live đang hoạt động, main clone trên VPS, one-worker systemd/user

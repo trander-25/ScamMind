@@ -1,10 +1,4 @@
 .developers-page { max-width: 76rem; padding-bottom: var(--space-16); }
-.developers-page .page-heading { align-items: center; }
-.developers-page .page-heading h1 { max-width: 22ch; }
-.developers-page .page-heading p { max-width: 66ch; font-size: var(--text-base); }
-.integration-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
-.integration-nav a { display: flex; align-items: center; min-height: var(--control-height); color: var(--muted); font-size: var(--text-sm); text-decoration: none; }
-.integration-nav a:hover { color: var(--brand-dark); text-decoration: underline; }
 .developer-section { padding-block: var(--space-10); border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--header-height) + var(--space-5)); }
 .developer-section:last-child { border-bottom: 0; }
 .developer-section h2 { font-size: clamp(1.55rem, 2.5vw, 2rem); margin-bottom: var(--space-4); }
@@ -13,10 +7,6 @@
 .developer-section-heading h2 { margin-bottom: 0; }
 .developer-section-heading p { margin-top: var(--space-3); }
 .endpoint-badge { flex-shrink: 0; font: var(--text-xs)/1.5 var(--font-mono); padding: var(--space-2) var(--space-3); color: var(--brand-dark); background: var(--pink-light); border-radius: var(--radius-sm); }
-.integration-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); padding: 0; margin: var(--space-6) 0; list-style: none; }
-.integration-flow li { position: relative; display: grid; place-items: center; padding: var(--space-4) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-control); text-align: center; font-size: var(--text-sm); background: var(--surface); }
-.integration-flow li + li::before { content: "→"; position: absolute; left: calc(-1 * var(--space-4)); width: var(--space-4); color: var(--brand-dark); }
-.integration-flow li.integration-active { color: var(--surface); border-color: transparent; background: var(--brand-dark); font-weight: var(--weight-semibold); }
 .code-panel { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface-muted); }
 .code-toolbar { display: flex; justify-content: space-between; align-items: center; padding-inline: var(--space-5) var(--space-3); border-bottom: 1px solid var(--line); font-size: var(--text-xs); color: var(--muted); }
 .code-panel pre { margin: 0; padding: var(--space-5); overflow: auto; font: var(--text-sm)/1.75 var(--font-mono); color: var(--ink); tab-size: 2; }
@@ -32,14 +22,35 @@
 .integration-links { display: flex; gap: var(--space-6); align-items: center; flex-wrap: wrap; margin-top: var(--space-6); }
 @media (max-width: 55rem) {
   .developer-section-heading { flex-direction: column; gap: var(--space-3); }
-  .developers-page .page-heading { align-items: flex-start; }
 }
 @media (max-width: 42rem) {
   .developer-section table { min-width: 36rem; }
-  .integration-nav { gap: var(--space-1) var(--space-4); }
-  .integration-flow { grid-template-columns: 1fr; gap: var(--space-3); }
-  .integration-flow li + li::before { content: "↓"; top: calc(-1 * var(--space-3)); left: calc(50% - var(--space-2)); width: var(--space-4); height: var(--space-3); line-height: .7; }
   .stream-events { grid-template-columns: 1fr; gap: var(--space-3); }
   .code-panel pre { padding: var(--space-4); font-size: var(--text-xs); }
   .integration-errors > div { grid-template-columns: 5.5rem 1fr; }
 }
+
+.integration-intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(18rem, .8fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(2.5rem, 7vw, 5.5rem); }
+.integration-intro h1 { font-size: clamp(2rem, 4vw, 3.5rem); max-width: 20ch; }
+.integration-intro > div > p { margin-top: var(--space-5); color: var(--muted); max-width: 54ch; }
+.partner-chain { list-style: none; margin: 0; padding: 0; }
+.partner-chain li { padding: var(--space-4) var(--space-5); }
+.partner-chain li + li { border-top: 1px solid var(--line); }
+.partner-chain span { font-size: var(--text-xs); color: var(--muted); }
+.partner-chain strong { display: block; margin-top: var(--space-1); font-size: var(--text-base); }
+.partner-chain p { font-size: var(--text-xs); color: var(--muted); margin-top: var(--space-2); }
+.partner-chain .partner-engine { border: 0; border-radius: var(--radius-card); background: var(--brand-dark); color: var(--surface); margin-block: var(--space-2); padding-block: var(--space-5); }
+.partner-engine span, .partner-engine p { color: var(--hero-muted); }
+.partner-responsibilities { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+.partner-responsibilities article { padding-top: var(--space-4); }
+.partner-responsibilities h3 { font-size: var(--text-lg); }
+.partner-responsibilities article:last-child h3 { color: var(--brand-dark); }
+.partner-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); padding: 0; list-style: none; counter-reset: partner-step; margin-block: var(--space-6); }
+.partner-steps li { counter-increment: partner-step; padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.partner-steps li::before { content: "0" counter(partner-step); display: block; color: var(--brand-dark); margin-bottom: var(--space-3); font-size: var(--text-sm); }
+.partner-steps p { font-size: var(--text-sm); }
+.integration-reference { margin-top: var(--space-6); scroll-margin-top: calc(var(--header-height) + var(--space-4)); }
+.integration-reference > summary { padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-control); color: var(--brand-dark); font-weight: var(--weight-semibold); }
+.integration-reference[open] > summary { background: var(--pink-light); }
+@media (max-width: 55rem) { .integration-intro { grid-template-columns: 1fr; gap: var(--space-8); } .partner-chain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .partner-chain li + li { border-top: 0; } .partner-chain .partner-engine { margin: 0; } }
+@media (max-width: 42rem) { .partner-chain, .partner-responsibilities, .partner-steps { display: grid; grid-template-columns: 1fr; gap: var(--space-4); } .integration-intro { padding-block: var(--space-8); } .integration-intro h1 { font-size: 2rem; } .developer-section { padding-block: var(--space-8); } }

@@ -216,18 +216,18 @@ def test_replay_after_cache_restart_uses_durable_record_and_rejects_modified_inp
         original = await engine.turn(state, turn)
         interactive = InteractiveSessions(database, engine, settings)
         restored = database.load(state.session_id, token)
-        await interactive.submit(restored, token, turn, outcome=False)
+        await interactive.submit(restored, token, turn)
         status = interactive.status(state.session_id, turn.request_id)
         assert status["result"] == original
         assert status["persistence"] == "saved"
         assert provider.calls == 2
         with pytest.raises(Conflict):
             await interactive.submit(
-                restored, token, turn.model_copy(update={"text": "Changed input"}), outcome=False
+                restored, token, turn.model_copy(update={"text": "Changed input"})
             )
         with pytest.raises(Conflict):
             await interactive.submit(
-                restored, token, TurnInput(revision=1, request_id="empty-async-turn"), outcome=False
+                restored, token, TurnInput(revision=1, request_id="empty-async-turn")
             )
         assert provider.calls == 2
         # Cache activity must never extend the database retention deadline.

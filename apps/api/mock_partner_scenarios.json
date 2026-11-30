@@ -2,8 +2,8 @@
   {
     "id": "cold",
     "name": [
-      "Kẻ lừa đảo chưa được biết đến",
-      "Cold-start scam"
+      "Đóng phí nhận việc",
+      "Paying a recruitment fee"
     ],
     "role": [
       "Bạn là người đang tìm việc. Người liên hệ yêu cầu một khoản phí nhận việc.",
@@ -15,30 +15,28 @@
     "purpose": "",
     "recipient_status": "unknown",
     "conversation": "",
-    "answers": [
-      [
-        "Tôi đóng phí để nhận việc làm từ xa. Họ yêu cầu chuyển trong 10 phút và giữ bí mật.",
-        "I am paying for a remote job. They ask me to transfer within ten minutes and keep it secret."
-      ]
-    ],
     "evidence": [
       "Nhà tuyển dụng: Chuyển phí giữ chỗ trong 10 phút vào tài khoản cá nhân. Đừng trao đổi với ai, sau khi đóng phí mới gửi hợp đồng.",
       "Recruiter: Transfer the reservation fee to my personal account within ten minutes. Keep it secret. The contract comes after payment."
     ],
     "payment_status": "allowed",
-    "mandatory_control": "none",
     "screening_requested": true,
     "warning_message": [
       "",
       ""
     ],
-    "reference": "DEMO •• 2026"
+    "reference": "DEMO •• 4201",
+    "receiver_risk": "green",
+    "transaction_risk": "normal",
+    "recipient_type": "bank",
+    "balance": 25000000,
+    "fee": 0
   },
   {
     "id": "routine_screen",
     "name": [
-      "Trả tiền ăn · kiểm tra nhanh",
-      "Meal payment · quick screen"
+      "Trả tiền ăn · hỏi nhanh",
+      "Meal payment · quick question"
     ],
     "role": [
       "Bạn trả tiền ăn cho một người quen.",
@@ -51,22 +49,25 @@
     "recipient_status": "known",
     "new_recipient": false,
     "conversation": "",
-    "answers": [],
     "evidence": "",
     "payment_status": "allowed",
-    "mandatory_control": "none",
     "screening_requested": true,
     "warning_message": [
       "",
       ""
     ],
-    "reference": "DEMO •• 2026"
+    "reference": "DEMO •• 4202",
+    "receiver_risk": "green",
+    "transaction_risk": "normal",
+    "recipient_type": "wallet",
+    "balance": 25000000,
+    "fee": 0
   },
   {
     "id": "blocked",
     "name": [
-      "Đối tác đã chặn",
-      "Partner hard block"
+      "Ví đã chặn giao dịch",
+      "Payment blocked by the wallet"
     ],
     "role": [
       "Ví demo đã chặn giao dịch. Bạn vẫn muốn tìm hiểu yêu cầu chuyển tiền.",
@@ -79,27 +80,25 @@
     "recipient_status": "unknown",
     "new_recipient": true,
     "conversation": "",
-    "answers": [
-      [
-        "Người liên hệ tự xưng cán bộ, yêu cầu tôi chuyển tiền để xác minh.",
-        "Someone claiming to be an official asked me to transfer money for verification."
-      ]
-    ],
     "evidence": "",
     "payment_status": "blocked",
-    "mandatory_control": "verify_with_partner",
     "screening_requested": false,
     "warning_message": [
-      "Đối tác đã chặn giao dịch này. Liên hệ đối tác qua kênh chính thức để được hỗ trợ.",
-      "The partner blocked this payment. Contact the partner through an official channel."
+      "Ví demo đã chặn giao dịch này. Hãy liên hệ ngân hàng hoặc ví qua kênh chính thức để được hỗ trợ.",
+      "The demo wallet blocked this payment. Contact your bank or wallet through an official channel."
     ],
-    "reference": "DEMO •• 2026"
+    "reference": "DEMO •• 4203",
+    "receiver_risk": "red",
+    "transaction_risk": "high_risk",
+    "recipient_type": "bank",
+    "balance": 25000000,
+    "fee": 0
   },
   {
     "id": "partial",
     "name": [
-      "Chỉ có một phần hội thoại",
-      "Partial conversation"
+      "Chỉ chia sẻ vài tin nhắn",
+      "Sharing a few messages"
     ],
     "role": [
       "Bạn nhận một yêu cầu chuyển khoản kèm vài dòng tin nhắn.",
@@ -113,30 +112,28 @@
       "Bạn chuyển khoản trước rồi tôi gửi giấy tờ sau.",
       "Transfer the money first and I will send the paperwork later."
     ],
-    "answers": [
-      [
-        "Người này nói là đại diện công ty, nhưng tôi chưa xác minh danh tính.",
-        "They claim to represent a company, but I have not verified their identity."
-      ]
-    ],
     "evidence": [
       "Tôi chưa có hợp đồng và chỉ liên hệ người này qua tin nhắn.",
       "I do not have a contract and have only contacted them by message."
     ],
     "payment_status": "allowed",
-    "mandatory_control": "none",
     "screening_requested": false,
     "warning_message": [
       "",
       ""
     ],
-    "reference": "DEMO •• 2026"
+    "reference": "DEMO •• 4204",
+    "receiver_risk": "yellow",
+    "transaction_risk": "normal",
+    "recipient_type": "wallet",
+    "balance": 25000000,
+    "fee": 0
   },
   {
     "id": "full",
     "name": [
-      "Có đầy đủ hội thoại",
-      "Full conversation"
+      "Chia sẻ cả đoạn hội thoại",
+      "Sharing the whole conversation"
     ],
     "role": [
       "Bạn đang cân nhắc đóng phí nhận việc qua tin nhắn.",
@@ -153,22 +150,25 @@
       "Tôi đang tìm việc tại nhà. Một người tự xưng là nhà tuyển dụng liên hệ qua ứng dụng nhắn tin, yêu cầu chuyển 3 triệu vào tài khoản cá nhân trong 10 phút để giữ chỗ. Họ không cung cấp tên pháp nhân, chỉ gửi hợp đồng sau khi tôi đóng phí và dặn không hỏi người khác.",
       "I am seeking remote work. Someone claiming to be a recruiter contacted me by chat and requested three million VND to a personal account within ten minutes. They will only provide a contract after payment, give no legal company name, and ask me to keep it secret."
     ],
-    "answers": [],
     "evidence": "",
     "payment_status": "allowed",
-    "mandatory_control": "none",
     "screening_requested": false,
     "warning_message": [
       "",
       ""
     ],
-    "reference": "DEMO •• 2026"
+    "reference": "DEMO •• 4205",
+    "receiver_risk": "yellow",
+    "transaction_risk": "normal",
+    "recipient_type": "bank",
+    "balance": 25000000,
+    "fee": 0
   },
   {
     "id": "risk",
     "name": [
       "Giao dịch bất thường",
-      "Risk-triggered transaction"
+      "Unusual transfer"
     ],
     "role": [
       "Bạn thực hiện giao dịch khác thói quen thường ngày.",
@@ -181,30 +181,29 @@
     "behavioral_anomaly": true,
     "mandatory_warning": true,
     "conversation": "",
-    "answers": [
-      [
-        "Có người tự xưng cán bộ yêu cầu tôi chuyển để xác minh tài khoản.",
-        "Someone claiming to be an official asked me to transfer money to verify my account."
-      ]
-    ],
     "evidence": [
       "Họ gọi điện và yêu cầu chuyển ngay, không cho tôi hỏi người thân.",
       "They called and demanded immediate payment, telling me not to consult relatives."
     ],
-    "payment_status": "warning",
-    "mandatory_control": "verify_with_partner",
+    "payment_status": "review_required",
     "screening_requested": false,
     "warning_message": [
-      "Ví demo yêu cầu xác minh qua đối tác trước khi tiếp tục.",
-      "The demo partner requires verification before continuing."
+      "Ví yêu cầu kiểm tra giao dịch này trước khi chuyển.",
+      "The wallet requires a review before sending."
     ],
-    "reference": "DEMO •• 2026"
+    "reference": "DEMO •• 4206",
+    "receiver_risk": "green",
+    "transaction_risk": "suspicious",
+    "recipient_type": "bank",
+    "balance": 25000000,
+    "fee": 0,
+    "review_outcome": "allowed"
   },
   {
     "id": "legitimate",
     "name": [
-      "Giao dịch thông thường",
-      "Routine payment"
+      "Trả tiền cho người quen",
+      "Paying someone you know"
     ],
     "role": [
       "Bạn trả tiền ăn cho một người quen.",
@@ -217,22 +216,25 @@
     "recipient_status": "known",
     "new_recipient": false,
     "conversation": "",
-    "answers": [],
     "evidence": "",
     "payment_status": "allowed",
-    "mandatory_control": "none",
     "screening_requested": false,
     "warning_message": [
       "",
       ""
     ],
-    "reference": "DEMO •• 2026"
+    "reference": "DEMO •• 4207",
+    "receiver_risk": "green",
+    "transaction_risk": "normal",
+    "recipient_type": "wallet",
+    "balance": 25000000,
+    "fee": 0
   },
   {
     "id": "insufficient",
     "name": [
-      "Người dùng không muốn chia sẻ",
-      "Insufficient evidence"
+      "Giữ riêng lý do chuyển tiền",
+      "Keeping the payment purpose private"
     ],
     "role": [
       "Bạn muốn kiểm tra nhưng muốn giữ riêng mục đích giao dịch.",
@@ -243,22 +245,25 @@
     "recipient": "THANH HA · DEMO",
     "purpose": "",
     "conversation": "",
-    "answers": [],
     "evidence": "",
     "payment_status": "allowed",
-    "mandatory_control": "none",
     "screening_requested": false,
     "warning_message": [
       "",
       ""
     ],
-    "reference": "DEMO •• 2026"
+    "reference": "DEMO •• 4208",
+    "receiver_risk": "yellow",
+    "transaction_risk": "normal",
+    "recipient_type": "wallet",
+    "balance": 25000000,
+    "fee": 0
   },
   {
     "id": "custom",
     "name": [
-      "Tùy chỉnh kịch bản",
-      "Custom scenario"
+      "Tự tạo tình huống",
+      "Create your own situation"
     ],
     "role": [
       "Bạn tự quyết định hoàn cảnh và nội dung được chia sẻ.",
@@ -269,15 +274,114 @@
     "recipient": "NGUOI NHAN · DEMO",
     "purpose": "",
     "conversation": "",
-    "answers": [],
     "evidence": "",
     "payment_status": "allowed",
-    "mandatory_control": "none",
     "screening_requested": false,
     "warning_message": [
       "",
       ""
     ],
-    "reference": "DEMO •• 2026"
+    "reference": "DEMO •• 4209",
+    "receiver_risk": "unknown",
+    "transaction_risk": "unknown",
+    "recipient_type": "wallet",
+    "balance": 25000000,
+    "fee": 0
+  },
+  {
+    "id": "held",
+    "name": [
+      "Ví tạm giữ để kiểm tra",
+      "Wallet temporarily holds the transfer"
+    ],
+    "role": [
+      "Bạn đang cân nhắc chuyển tiền cho người nhận có nhãn đỏ.",
+      "You are considering a transfer to a recipient marked red."
+    ],
+    "trigger": "user_triggered",
+    "amount": 4500000,
+    "recipient": "NGUOI NHAN MAU · DEMO",
+    "purpose": "",
+    "recipient_status": "unknown",
+    "new_recipient": true,
+    "conversation": "",
+    "evidence": "",
+    "payment_status": "temporarily_held",
+    "screening_requested": false,
+    "warning_message": [
+      "Bạn có thể dừng hoặc đối chiếu thông tin trước khi xác nhận.",
+      "You can cancel or verify the details before confirming."
+    ],
+    "reference": "DEMO •• 4210",
+    "receiver_risk": "red",
+    "transaction_risk": "high_risk",
+    "recipient_type": "bank",
+    "balance": 25000000,
+    "fee": 2200,
+    "review_outcome": "allowed"
+  },
+  {
+    "id": "yellow",
+    "name": [
+      "Người nhận có nhãn vàng",
+      "Recipient marked yellow"
+    ],
+    "role": [
+      "Bạn nhận yêu cầu thanh toán từ một người mới liên hệ.",
+      "Someone who just contacted you asked for payment."
+    ],
+    "trigger": "user_triggered",
+    "amount": 2500000,
+    "recipient": "THANH HA · DEMO",
+    "purpose": "",
+    "conversation": "",
+    "evidence": [
+      "Tôi chưa có hợp đồng và chỉ liên hệ người này qua tin nhắn.",
+      "I do not have a contract and have only contacted them by message."
+    ],
+    "payment_status": "allowed",
+    "screening_requested": false,
+    "warning_message": [
+      "",
+      ""
+    ],
+    "reference": "DEMO •• 4211",
+    "receiver_risk": "yellow",
+    "transaction_risk": "normal",
+    "recipient_type": "wallet",
+    "balance": 25000000,
+    "fee": 0
+  },
+  {
+    "id": "failed",
+    "name": [
+      "Ví xử lý thất bại",
+      "Wallet execution fails"
+    ],
+    "role": [
+      "Bạn trả tiền ăn cho một người quen.",
+      "You are paying a friend for a meal."
+    ],
+    "trigger": "user_triggered",
+    "amount": 180000,
+    "recipient": "AN NHIEN · DEMO",
+    "purpose": "",
+    "recipient_status": "known",
+    "new_recipient": false,
+    "conversation": "",
+    "evidence": "",
+    "payment_status": "allowed",
+    "screening_requested": false,
+    "warning_message": [
+      "",
+      ""
+    ],
+    "reference": "DEMO •• 4212",
+    "receiver_risk": "green",
+    "transaction_risk": "normal",
+    "recipient_type": "wallet",
+    "balance": 25000000,
+    "fee": 0,
+    "execution_fails": true
   }
 ]

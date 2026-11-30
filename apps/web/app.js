@@ -4,7 +4,7 @@ const UI = window.ScamMindUI;
 const historyPrefix = 'scammind.history.v2.';
 const activeKey = 'scammind.active.v2';
 const legacyKey = 'scammind-session';
-const views = ['personal', 'sandbox', 'report'];
+const views = ['personal', 'report'];
 const paths = {home: '/', personal: '/protect', sandbox: '/sandbox', developers: '/developers', report: '/protect?view=report'};
 const contextKeys = {FULL_CONTEXT: 'full', PARTIAL_CONTEXT: 'partial', LIMITED_CONTEXT: 'limited'};
 const records = new Map();
@@ -17,6 +17,27 @@ let state = null;
 let busy = false;
 let echo = '';
 let chatPinned = true;
+let viewportFrame = 0;
+function queueViewportSync() {
+  if (viewportFrame) return;
+  viewportFrame = requestAnimationFrame(() => {
+    viewportFrame = 0;
+    const viewport = window.visualViewport;
+    // Do not reflow the application as the user pinch-zooms.
+    const normalScale = !viewport || Math.abs(viewport.scale - 1) < .05;
+    const height = normalScale && viewport ? viewport.height : window.innerHeight;
+    const top = normalScale && viewport ? viewport.offsetTop : 0;
+    document.documentElement.style.setProperty('--app-height', height + 'px');
+    document.documentElement.style.setProperty('--app-top', top + 'px');
+    document.documentElement.toggleAttribute('data-compact-viewport', height < 640);
+    document.documentElement.toggleAttribute('data-short-viewport', height < 460);
+  });
+}
+window.addEventListener('resize', queueViewportSync, {passive:true});
+window.visualViewport?.addEventListener('resize', queueViewportSync, {passive:true});
+window.visualViewport?.addEventListener('scroll', queueViewportSync, {passive:true});
+queueViewportSync();
+
 $('messages').addEventListener('scroll', () => {
   const list = $('messages');
   chatPinned = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
@@ -344,6 +365,12 @@ async function activateSimulator() {
 
 function render() {
   document.documentElement.dataset.view = view;
+  queueViewportSync();
+  if (view !== 'sandbox') {
+    for (const id of ['sim-scenario-dialog', 'sim-risk-dialog', 'sim-history-dialog']) {
+      if ($(id).open) $(id).close();
+    }
+  }
   document.title = 'ScamMind · ' + (view === 'home' ? t('heroKicker') : view === 'developers' ? (language === 'en' ? 'Integration' : 'Tích hợp') : t(view));
   const landing = view === 'home';
   for (const section of document.querySelectorAll('[data-landing]')) section.hidden = !landing;
@@ -358,7 +385,6 @@ function render() {
   }
   if (view === 'sandbox') void activateSimulator();
   if (!personal) return;
-  $('personal-consent-label').hidden = Boolean(current);
   $('workspace-title').textContent = t(view);
   $('analysis-open').hidden = view === 'report';
   $('session-status').textContent = state?.outcome ? t('reportState')
@@ -398,7 +424,6 @@ function navigate(next, push = true) {
 function newSession(next = view) {
   current = null;
   state = null;
-  $('personal-consent').checked = false;
   writeValue(sessionStorage, activeKey, null);
   resetComposer();
   navigate(next);
@@ -406,12 +431,6 @@ function newSession(next = view) {
 
 async function openSession(entry, push = true) {
   if (busy) return;
-  if (entry.view === 'sandbox') {
-    navigate('sandbox', push);
-    await ensureSimulator();
-    await window.ScamMindSimulator.open(entry);
-    return;
-  }
   current = entry;
   state = null;
   resetComposer();
@@ -481,11 +500,6 @@ async function checkPending() {
 
 async function submit(ending = false) {
   if (busy || state?.status === 'completed' && !current?.pending) return;
-  if (!current && !$('personal-consent').checked) {
-    flash('error', 'consentRequired');
-    $('personal-consent').focus();
-    return;
-  }
   const text = $('message').value.trim();
   if (!text && !ending && !current?.pending) {
     flash('error', 'enterText');
@@ -547,7 +561,7 @@ async function deleteSession() {
 
 function locationView() {
   const value = new URLSearchParams(location.search).get('view') || location.hash.slice(1);
-  if ([...views, 'developers'].includes(value)) return value;
+  if ([...views, 'sandbox', 'developers'].includes(value)) return value;
   return {'/protect': 'personal', '/sandbox': 'sandbox', '/developers': 'developers'}[location.pathname] || 'home';
 }
 
@@ -630,11 +644,6 @@ window.addEventListener('storage', event => {
   else records.delete(id);
   renderHistory();
 });
-window.addEventListener('scammind-history', () => {
-  records.clear();
-  loadHistory();
-  renderHistory();
-});
 window.addEventListener('scammind-persistence-failed', () => {
   $('sync-error').textContent = language === 'en'
     ? 'A session has not synced to history yet. Keep this page open and check again later.'
@@ -653,10 +662,6 @@ window.addEventListener('scammind-text', event => {
   $('messages').scrollTop = $('messages').scrollHeight;
 });
 
-try {
-  const stored = JSON.parse(localStorage.getItem('scammind.simulator.v1'));
-  window.scamSimulatorRestore = stored?.id ? readRecord(localStorage.getItem(historyPrefix + stored.id)) : null;
-} catch { window.scamSimulatorRestore = null; }
 loadHistory();
 view = locationView();
 const scenario = new URLSearchParams(location.search).get('scenario');

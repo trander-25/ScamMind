@@ -35,7 +35,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--brand); width:
 .alert.error, .alert[data-tone="error"] { background: var(--danger-surface); color: var(--danger); }
 .alert.success, .alert[data-tone="success"] { background: var(--success-surface); color: var(--success); }
 .alert[data-tone="warning"] { background: var(--warning-surface); color: var(--warning); }
-.sheet { width: min(32rem, calc(100% - var(--space-8))); max-height: calc(100dvh - var(--space-8)); padding: 0; border: 0; border-radius: var(--radius-card); color: var(--ink); background: var(--surface); box-shadow: var(--shadow-overlay); }
+.sheet { width: min(32rem, calc(100% - var(--space-8))); max-height: calc(var(--app-height, 100dvh) - var(--space-8)); padding: 0; border: 0; border-radius: var(--radius-card); color: var(--ink); background: var(--surface); box-shadow: var(--shadow-overlay); }
 .sheet[open] { animation: enter var(--duration-normal) var(--ease-enter); }
 .sheet::backdrop { background: var(--scrim); }
 .sheet-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--space-5); border-bottom: 1px solid var(--line); }
@@ -76,3 +76,15 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--brand); width:
 .message-content strong { display: inline; color: inherit; font-size: inherit; font-weight: var(--weight-semibold); }
 blockquote { margin: var(--space-3) 0; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm); overflow-wrap: anywhere; }
 blockquote small { display: block; margin-top: var(--space-2); color: var(--muted); font-size: var(--text-xs); }
+
+/* Assessment is a readable summary, shared by the chat sidebar and Simulator. */
+.assessment-overview { display: grid; justify-items: start; gap: var(--space-2); }
+.assessment-overview .risk-card { width: 100%; font-weight: var(--weight-semibold); }
+.assessment-overview .context-badge { margin: 0; }
+.assessment-group { padding-top: var(--space-4); margin-top: var(--space-4); border-top: 1px solid var(--line); }
+.assessment-group h3 { margin: 0 0 var(--space-2); font-size: var(--text-sm); color: var(--ink); }
+.assessment-group p, .assessment-group li { font-size: var(--text-sm); line-height: 1.65; overflow-wrap: anywhere; }
+.assessment-group ul { margin: 0; padding-left: 1.25rem; }
+.assessment-group li + li { margin-top: var(--space-2); }
+.assessment-group blockquote { margin: var(--space-2) 0 0; padding: var(--space-3); font-size: var(--text-sm); }
+.assessment-group small { font-size: var(--text-xs); }

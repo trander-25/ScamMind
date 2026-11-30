@@ -17,15 +17,29 @@ window.ScamMindAssessment = (() => {
       unknown: text('Chưa kết luận rủi ro', 'Risk not established')
     }[value] || text('Chưa phân tích', 'Not assessed');
   }
+  function sourceName(value) {
+    return ({user_reported: text('Bạn cung cấp', 'Provided by you'),
+      external_conversation: text('Đoạn hội thoại', 'Conversation excerpt'),
+      partner_provided: text('Ngân hàng hoặc ví cung cấp', 'Provided by the bank or wallet')})[value]
+      || text('Nội dung được cung cấp', 'Submitted information');
+  }
   function render(target, state, evolution = []) {
     target.replaceChildren();
     if (!state) {
       target.append(element('p', text('Đánh giá xuất hiện sau khi bạn yêu cầu kiểm tra.', 'Your assessment appears after you request a check.'), 'muted'));
       return;
     }
+    const group = title => {
+      const section = element('section', '', 'assessment-group');
+      section.append(element('h3', title));
+      target.append(section);
+      return section;
+    };
+    const overview = element('div', '', 'assessment-overview');
     const badge = element('div', risk(state.decision?.risk_level), 'risk-card');
     badge.dataset.risk = state.decision?.risk_level || 'unknown';
-    target.append(badge, window.ScamMindUI.badge(context(state.context_level), 'brand', 'context-badge'));
+    overview.append(badge, window.ScamMindUI.badge(context(state.context_level), 'brand', 'context-badge'));
+    target.append(overview);
     if (evolution.length > 1) target.append(element('p', evolution.map(context).join(' → '), 'context-evolution'));
     if (state.decision) {
       const descriptions = {
@@ -36,13 +50,13 @@ window.ScamMindAssessment = (() => {
         END_SESSION: 'Further questions have ended according to your choice or the session limit.'
       };
       const description = window.scamLocale === 'en' ? descriptions[state.decision.action] : state.decision.summary;
-      if (description) target.append(element('p', description));
+      if (description) group(text('Việc nên làm', 'What to do')).append(element('p', description));
     }
     if (state.response?.verification_checklist?.length) {
-      target.append(element('h3', text('Hướng dẫn xác minh', 'Verification guidance')));
+      const guidance = group(text('Cách kiểm chứng', 'How to verify'));
       const list = element('ul');
       for (const value of state.response.verification_checklist) list.append(element('li', value));
-      target.append(list);
+      guidance.append(list);
     }
     const report = state.intelligence;
     if (report) {
@@ -51,26 +65,29 @@ window.ScamMindAssessment = (() => {
         [text('Dấu hiệu có căn cứ', 'Grounded indicators'), report.risk_signals]
       ]) {
         if (!values?.length) continue;
-        target.append(element('h3', title));
+        const findings = group(title);
         for (const finding of values) {
           const source = state.evidence.find(item => item.evidence_id === finding.evidence_id);
           const block = element('blockquote', finding.excerpt);
-          if (source) block.append(element('small', source.source_type + ' · ' + text('Chưa xác minh độc lập', 'Not independently verified')));
-          target.append(block);
+          if (source) block.append(element('small', sourceName(source.source_type) + ' · ' + text('Chưa xác minh độc lập', 'Not independently verified')));
+          findings.append(block);
         }
       }
       if (report.missing_information?.length) {
-        target.append(element('h3', text('Thông tin còn thiếu', 'Missing information')), element('p', report.missing_information.join(' · ')));
+        const missing = element('ul');
+        for (const value of report.missing_information) missing.append(element('li', value));
+        group(text('Điều cần làm rõ', 'What needs clarification')).append(missing);
       }
       const uncertainties = {high: text('Cao', 'High'), moderate: text('Vừa', 'Moderate'), low: text('Thấp', 'Low')};
       target.append(element('p', text('Độ bất định của đánh giá', 'Assessment uncertainty') + ' · ' + (uncertainties[report.uncertainty] || '—'), 'muted'));
     }
     if (state.evidence?.length) {
-      const details = element('details');
-      details.append(element('summary', text('Bằng chứng đã cung cấp', 'Submitted evidence')));
-      for (const source of state.evidence) details.append(element('blockquote', source.content),
-        element('small', source.source_type + ' · ' + text('Chưa xác minh độc lập', 'Not independently verified')));
-      target.append(details);
+      const sources = group(text('Nội dung đã cung cấp', 'Submitted information'));
+      for (const source of state.evidence) {
+        const quote = element('blockquote', source.content);
+        quote.append(element('small', sourceName(source.source_type) + ' · ' + text('Chưa xác minh độc lập', 'Not independently verified')));
+        sources.append(quote);
+      }
     }
   }
   return {element, context, risk, render, text, renderMessage, suggestions};

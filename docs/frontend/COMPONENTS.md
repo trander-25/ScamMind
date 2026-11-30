@@ -1,8 +1,17 @@
+Landing responsibility comparison: .boundary-grid có hai article semantic và dấu cộng
+aria-hidden. Icon sprite hiện hữu; heading/ul thể hiện hai trách nhiệm song song, không là
+controls hoặc payment actions. .problem-flow cố định grid cell cho SVG/h3/p và cùng inset.
+
+Demo wallet: #sim-scenario-options là radio grid hai cột cho sáu tình huống chính với mô tả
+VI/EN. #sim-scenario-more hiển thị phần còn lại khi người dùng chọn xem thêm. #sim-wallet-summary
+hiện ba tín hiệu của ví bên dưới tình huống đang chọn.
+
 # Component catalog
 
-Refocus2026-11-30 giữ primitives; native consent checkbox, recipient-card, payment-receipt,
-purpose choices, scenario cards và phone actions do Simulator sở hữu, không payment policy local.
-Personal consent và assessment details do app/workspace sở hữu. Entry/scenario API đọc server,
+Refocus2026-11-30 giữ primitives; recipient-card, payment-receipt,
+purpose choices và phone actions do Simulator sở hữu, không payment policy local.
+Demo đã bỏ consent checkbox/screen; technical consent flag vẫn theo API, report false.
+Personal assessment sidebar/dialog do app/workspace sở hữu. Entry/scenario API đọc server,
 không fixtures AI trong components. Core/partner contracts theo ADR-0015.
 
 API tại `apps/web/components.js`, tên runtime `window.ScamMindUI`. Source có JSDoc và được
@@ -56,9 +65,13 @@ Không truyền model HTML vào DOM. `renderMessage` chỉ nhận cú pháp nh�
 | DataTable | .table-scroll + native table | Header/body, horizontal scroll, focusable region |
 | Loading | .dots / .loading-ring + role status | Chỉ dùng lúc request/module thực đang chạy |
 | EmptyState | .chat-empty, .empty-icon | Personal truyền copy/gợi ý; không chứa inference giả |
-| Header / Footer | .site-header/nav/footer, .wrap | Một shell cho bốn route, current-page indicator |
+| Header / Footer | .site-header/nav/footer, .wrap | Header bốn route; footer brand/Experience/Partners ở Home/Integration |
 | Sidebar / Drawer | .history-panel + history-open | Lịch sử và mobile overlay; state thuộc app.js |
-| ScenarioPicker | native select #sim-mobile-scenario | Một bộ chọn cho mọi viewport; đổi fixture, không gọi AI |
+| ScenarioPicker | native radios #sim-scenario-options | Một lưới hai cột cho mọi viewport; đổi fixture, không gọi AI |
+| WalletSignal / WalletActions | .wallet-signal / #sim-actions | Nhãn receiver_risk mở sheet chi tiết. Nút chính cố định dưới vùng cuộn. |
+| WalletResult | .wallet-result | Biên nhận có số tiền, người nhận và trạng thái từ API demo |
+| ScenarioDialog | #sim-scenario-dialog + #sim-info | Mobile chuyển cùng #sim-sidebar vào native dialog; đóng khi đổi route/breakpoint |
+| IntegrationOverview | .integration-intro, .partner-chain, .partner-steps | Mô hình B2B2C, ownership, hành trình tích hợp; reference trong details |
 | IntegrationCode | .code-panel + data-copy-code | Mẫu request từ contract hiện có; sao chép bằng integration.js |
 | StoryReveal | data-reveal + motion.js/motion.css | Một lần khi vào viewport, transform/opacity, reduced-motion và print |
 
@@ -78,10 +91,15 @@ nhiều lần mới trích xuất. Không biến một layout chỉ dùng một 
 Sửa component phải kiểm caller Personal lẫn Simulator, build lại, kiểm bàn phím và các trạng thái.
 
 Visual polish: button label nằm trong span.button-label; primary có SVG arrow trang trí.
-Simulator dùng một select thay cho danh sách scenario cards và dialog Cấu hình. Tình huống đặt
-sau phone trên mobile để phone chiếm vùng trải nghiệm đầu tiên; assessment chỉ mở khi có kết quả.
-PhoneFrame là flex column, screen scroll, chrome không shrink; toolbar ResizeObserver cung cấp
---simulator-controls-height cho CSS tính chiều cao còn lại của viewport. Không còn privacy dialog,
+Simulator có radio grid hai cột. Mobile đặt nút Tình huống ngay trong header ví và nút Làm
+lại trong dialog. PhoneFrame là flex column với action dock riêng, các nút ngắn xếp ngang trên
+mobile. Màn chuyển tiền bắt đầu ở số tiền với người nhận đi kèm tình huống. Viewport thấp và đủ
+rộng xếp người nhận, form và biên nhận thành cột. app.js queueViewportSync cập nhật --app-height/--app-top
+và compact/short viewport attributes bằng một rAF; không reflow khi pinch zoom. Composer giữ đáy
+vùng nhìn thấy; Personal desktop history trái, chat giữa, assessment trực tiếp bên phải. <=68rem
+assessment qua dialog, history drawer nằm trong workspace. Shared assessment render theo section
+heading/list, không details/summary; source types dịch thành tên dễ đọc.
+Không còn consent interstitial, privacy dialog,
 Intelligence Monitor hoặc tab Nhật ký trong UI. Session ownership/delete/restore giữ nguyên.
 
 motion.js dùng IntersectionObserver, bỏ observation sau lần xuất hiện, không có vòng lặp scroll.

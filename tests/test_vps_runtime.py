@@ -164,7 +164,6 @@ def test_old_cached_results_are_trimmed_but_replay_remains_durable():
                 TurnInput(
                     revision=i, request_id=f"prune-request-{i}", text=f"Synthetic follow-up {i}"
                 ),
-                False,
             )
             await registry.flush(state.session_id)
         assert len(registry.sessions[state.session_id].jobs) <= 2
@@ -198,7 +197,6 @@ def test_full_queue_rejects_before_claiming_or_calling_model():
                 first,
                 owner,
                 TurnInput(revision=0, request_id="first-queue-test", text="Synthetic input"),
-                False,
             )
             await asyncio.wait_for(started.wait(), 2)
             with pytest.raises(InteractiveBusy):
@@ -206,7 +204,6 @@ def test_full_queue_rejects_before_claiming_or_calling_model():
                     second,
                     other,
                     TurnInput(revision=0, request_id="second-queue-test", text="Synthetic input"),
-                    False,
                 )
             await registry.sessions[second.session_id].creation
             assert store.load(second.session_id, other).revision == 0

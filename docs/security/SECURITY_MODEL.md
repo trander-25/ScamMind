@@ -2,14 +2,20 @@
 
 Partner controls được server gắn: authenticated partner endpoint hoặc HMAC demo receipt
 domain-separated với visitor cookie. Public creation từ chối trusted partner context/mode partner.
-Mock receipt signed, không encrypted, hạn1h; chỉ user-confirmed redacted context và reference,
-không role/hidden story. Không log/URL. Không payment authorization token hoặc chống double-spend.
+Mock receipt v2 ký HMAC, chứa tham chiếu opaque tới attempt trong bộ nhớ một worker, hạn một giờ.
+Server giữ context đã redaction và quyết định mock. Không đưa biến role hay câu chuyện mẫu vào token,
+log hoặc URL. Terminal outcome của mỗi attempt được chốt một lần và trả lại khi lặp cùng action.
+Ứng dụng đối tác vẫn sở hữu payment authorization và chống double-spend thật.
 Partner key mặc định disabled; không browser storage. Chưa tenant isolation/key rotation/delegated
 authorization, cần security acceptance trước real partner rollout.
 
-Explicit checkbox trước phiên Personal/Sandbox mới. AI processing/storage và report sharing
-tách riêng, default unchecked; report consent không là quyền thanh toán. Existing response
-filter còn áp dụng cho mode partner. Fast-path không lưu transcript hoặc AI session. Signed
+Demo UX mới theo yêu cầu user đã bỏ checkbox/notice và AI_CONSENT screen. Khi user bắt đầu
+kiểm tra, client gửi consent=true theo session contract; không coi flag này là bằng chứng
+informed consent. Demo mới gửi partner_consent=false, không tự cấp report-sharing. Real partner
+vẫn chịu trách nhiệm consent phù hợp trước session; backend validation/ownership/report filtering
+giữ nguyên, report consent không là quyền thanh toán. Conversation/evidence sharing vẫn do user
+lựa chọn. [Phạm vi source/static review](../validation/MOBILE_DEMO_REFINEMENT.md).
+Existing response filter còn áp dụng cho mode partner. Fast-path không lưu transcript hoặc AI session. Signed
 entry receipt tạm nằm ở browser; lịch sử phiên AI có receipt và owner token nhạy cảm như trước.
 Partner status và receiver status độc lập. Outcome server kiểm owner + signed reference + durable
 state; không tin nút browser hoặc câu trả lời model. Core không authorize/execute/unblock payment.

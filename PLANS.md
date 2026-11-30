@@ -1,3 +1,9 @@
+# Current local UI milestone — 2026-11-30
+
+Demo UI đã tinh gọn consent, Integration B2B2C, footer và responsive chat/phone. Build/lint và
+static browser review 11 kích thước, không live run mới. Source develop chưa push/deploy;
+deployment hiện tại vẫn main 7eaa876. Xem docs/validation/MOBILE_DEMO_REFINEMENT.md.
+
 # Current deployment milestone — 2026-11-30
 
 Native deployment main lên scammind.pacevant.live hoàn tất và bounded HTTP/browser/real AI/SQL

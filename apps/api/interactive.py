@@ -176,7 +176,9 @@ class InteractiveSessions:
         self.sessions[state.session_id] = live
         return live
 
-    async def submit(self, state: State, token: str, turn: TurnInput, outcome: bool) -> None:
+    async def submit(
+        self, state: State, token: str, turn: TurnInput, outcome_text: str | None = None
+    ) -> None:
         live = await self.register(state, token)
         fingerprint = request_fingerprint(turn)
         previous = live.jobs.get(turn.request_id)
@@ -213,7 +215,7 @@ class InteractiveSessions:
         previous_task = live.tail
         live.jobs[turn.request_id] = job
         job.task = asyncio.create_task(
-            self._run(live, job, turn.model_copy(deep=True), previous_task, outcome)
+            self._run(live, job, turn.model_copy(deep=True), previous_task, outcome_text)
         )
         live.tail = job.task
         self.tasks.add(job.task)
@@ -225,7 +227,7 @@ class InteractiveSessions:
         job: TurnJob,
         turn: TurnInput,
         previous: asyncio.Task[None] | None,
-        outcome: bool,
+        outcome_text: str | None,
     ) -> None:
         acquired = False
 
@@ -257,8 +259,8 @@ class InteractiveSessions:
                 job.persistence = "not_started"
                 return
             state = live.state.model_copy(deep=True)
-            if outcome:
-                state.outcome = redact(turn.text)
+            if outcome_text is not None:
+                state.outcome = redact(outcome_text)
             live.state = state
             await self.engine.turn(
                 state,

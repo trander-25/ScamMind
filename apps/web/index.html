@@ -2,7 +2,7 @@
 <html lang="vi" data-type="software">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Kể lại yêu cầu chuyển tiền đáng ngờ để tìm những điều cần xác minh.">
   <meta name="theme-color" content="#fff9fc">
   <title>ScamMind · Trợ lý kiểm tra giao dịch</title>
@@ -83,7 +83,7 @@
         </div>
       </div>
     </section>
-    <section class="product-section problem-section" data-landing aria-labelledby="entry-heading">
+    <section class="product-section problem-section" data-landing data-ambient aria-labelledby="entry-heading">
       <div class="wrap">
         <h2 id="entry-heading" data-reveal="left" tabindex="-1" data-vi="Khi giao dịch đúng, nhưng quyết định có thể sai." data-en="A valid payment can follow a manipulated decision."></h2>
         <p class="section-lead" data-vi="Giao dịch có thể hợp lệ về kỹ thuật trong khi người chuyển đang chịu áp lực bên ngoài ứng dụng." data-en="A technically valid transfer can still follow manipulation outside the payment app."></p>
@@ -96,20 +96,29 @@
         </div>
       </div>
     </section>
-    <section class="product-section contribution-section" data-landing>
-      <div class="wrap"><h2 data-vi="Bổ sung một lớp phòng vệ cho con người." data-en="An additional layer of defense for human decisions."></h2>
-        <p class="section-lead" data-vi="ScamMind bổ sung cho hệ thống bảo vệ sẵn có của ngân hàng và ví điện tử. Giá trị cốt lõi là phòng vệ nhận thức thích ứng với chính hoàn cảnh người dùng." data-en="ScamMind complements the protections already provided by payment partners. Its focus is cognitive defense adapted to the person's circumstances."></p>
-        <div class="boundary-grid"><article><h3 data-vi="Đối tác bảo vệ hạ tầng thanh toán" data-en="The partner protects payment infrastructure"></h3><p data-vi="Dữ liệu tài khoản, tín hiệu người nhận, phát hiện gian lận, xác thực và quyết định thanh toán cuối cùng." data-en="Accounts, recipient intelligence, fraud detection, authentication and final payment decisions."></p></article>
-          <article><h3 data-vi="ScamMind hỗ trợ quyết định của con người" data-en="ScamMind supports human decisions"></h3><p data-vi="Hiểu hoàn cảnh, nhận diện dấu hiệu thao túng, gợi mở suy nghĩ và hướng dẫn kiểm chứng độc lập." data-en="Understand circumstances, explain manipulation cues, prompt reflection and guide independent verification."></p></article></div>
+    <section class="product-section contribution-section" data-landing data-ambient aria-labelledby="contribution-heading">
+      <div class="wrap">
+        <div class="contribution-heading" data-reveal="rise"><h2 id="contribution-heading" data-vi="Bổ sung một lớp phòng vệ cho con người." data-en="An additional layer of defense for human decisions."></h2>
+          <p class="section-lead" data-vi="ScamMind bổ sung cho hệ thống bảo vệ sẵn có của ngân hàng và ví điện tử. Giá trị cốt lõi là phòng vệ nhận thức thích ứng với chính hoàn cảnh người dùng." data-en="ScamMind complements the protections already provided by payment partners. Its focus is cognitive defense adapted to the person's circumstances."></p>
+        </div>
+        <div class="boundary-grid">
+          <article class="boundary-partner" data-reveal="left"><div class="boundary-icon" aria-hidden="true"><svg><use href="#i-shield"/></svg></div><h3 data-vi="Đối tác bảo vệ hạ tầng thanh toán" data-en="The partner protects payment infrastructure"></h3>
+            <ul><li data-vi="Dữ liệu tài khoản và tín hiệu người nhận" data-en="Accounts and recipient intelligence"></li><li data-vi="Phát hiện gian lận và xác thực" data-en="Fraud detection and authentication"></li><li data-vi="Quyết định thanh toán cuối cùng" data-en="Final payment decisions"></li></ul>
+          </article>
+          <span class="boundary-join" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+          <article class="boundary-human" data-reveal="right"><div class="boundary-icon" aria-hidden="true"><svg><use href="#i-chat"/></svg></div><h3 data-vi="ScamMind hỗ trợ quyết định của con người" data-en="ScamMind supports human decisions"></h3>
+            <ul><li data-vi="Hiểu hoàn cảnh của người dùng" data-en="Understand the person's circumstances"></li><li data-vi="Nhận diện thao túng và gợi mở suy nghĩ" data-en="Explain manipulation and prompt reflection"></li><li data-vi="Hướng dẫn kiểm chứng độc lập" data-en="Guide independent verification"></li></ul>
+          </article>
+        </div>
       </div>
     </section>
     <section class="product-section tinted" data-landing data-ambient>
       <div class="wrap">
         <h2 data-reveal="rise"><span data-vi="Hiểu nhiều hơn. Hỏi ít hơn." data-en="Understand more. Ask less.">Hiểu nhiều hơn. Hỏi ít hơn.</span> <em class="display-accent" data-vi="Bảo vệ tốt hơn." data-en="Protect better.">Bảo vệ tốt hơn.</em></h2>
         <div class="context-grid">
-          <a href="/sandbox?scenario=cold" class="context-card" data-reveal="scale" data-reveal-delay="0"><span>Limited Context</span><h3 data-vi="Chỉ có giao dịch" data-en="Only a transaction"></h3><p data-vi="Người nhận mới, chưa biết lý do chuyển tiền." data-en="A new recipient, with no known payment purpose."></p><strong data-vi="Thử Cold-start →" data-en="Try cold-start →"></strong></a>
-          <a href="/sandbox?scenario=partial" class="context-card" data-reveal="scale" data-reveal-delay="1"><span>Partial Context</span><h3 data-vi="Có một phần hội thoại" data-en="A conversation fragment"></h3><p data-vi="Biết yêu cầu chuyển, còn thiếu danh tính hoặc mục đích." data-en="A request is known, but identity or purpose is missing."></p><strong data-vi="Thử một phần bối cảnh →" data-en="Try partial context →"></strong></a>
-          <a href="/sandbox?scenario=full" class="context-card" data-reveal="scale" data-reveal-delay="2"><span>Full Context</span><h3 data-vi="Có hoàn cảnh liên quan" data-en="Relevant circumstances"></h3><p data-vi="Đủ dữ liệu để phân tích và dẫn nguồn bằng chứng." data-en="Enough input to analyse and cite evidence."></p><strong data-vi="Thử đầy đủ bối cảnh →" data-en="Try full context →"></strong></a>
+          <a href="/sandbox?scenario=cold" class="context-card" data-reveal="scale" data-reveal-delay="0"><span data-vi="Chưa có lời kể" data-en="No description yet"></span><h3 data-vi="Chỉ có giao dịch" data-en="Only a transaction"></h3><p data-vi="Người nhận mới, chưa biết lý do chuyển tiền." data-en="A new recipient, with no known payment purpose."></p><strong data-vi="Xem tình huống →" data-en="Explore this situation →"></strong></a>
+          <a href="/sandbox?scenario=partial" class="context-card" data-reveal="scale" data-reveal-delay="1"><span data-vi="Có vài tin nhắn" data-en="A few messages"></span><h3 data-vi="Có một phần hội thoại" data-en="A conversation fragment"></h3><p data-vi="Biết yêu cầu chuyển, còn thiếu danh tính hoặc mục đích." data-en="A request is known, but identity or purpose is missing."></p><strong data-vi="Xem tình huống →" data-en="Explore this situation →"></strong></a>
+          <a href="/sandbox?scenario=full" class="context-card" data-reveal="scale" data-reveal-delay="2"><span data-vi="Có đoạn hội thoại" data-en="A conversation to share"></span><h3 data-vi="Có cả đoạn hội thoại" data-en="The whole conversation"></h3><p data-vi="Đọc yêu cầu chuyển tiền cùng các tin nhắn liên quan." data-en="Review the payment request together with the related messages."></p><strong data-vi="Xem tình huống →" data-en="Explore this situation →"></strong></a>
         </div>
       </div>
     </section>
@@ -129,14 +138,13 @@
         <article data-reveal="left"><svg aria-hidden="true"><use href="#i-flask"/></svg><h3 data-i18n="sandbox">Mô phỏng giao dịch</h3><p data-vi="Đóng vai người chuyển tiền trong ví demo. Trải nghiệm ScamMind can thiệp ngay trước bước xác nhận." data-en="Use a demo wallet and experience ScamMind before confirming a payment."></p><a class="button solid" href="/sandbox" data-page="sandbox" data-i18n="tryDemo"></a></article>
         <article data-reveal="right"><svg aria-hidden="true"><use href="#i-chat"/></svg><h3 data-i18n="personal">Trợ lý AI</h3><p data-vi="Chủ động kể tình huống hoặc dán hội thoại để nhận câu hỏi và hướng dẫn xác minh." data-en="Describe a situation or paste a conversation to receive adaptive questions and verification guidance."></p><a class="button outline" href="/protect" data-page="personal" data-i18n="startChat"></a></article>
       </div></div>
-      <div class="final-invitation wrap"><h2 data-vi="Hãy thử đặt mình vào tình huống." data-en="Put yourself in the situation."></h2><a class="button solid" href="/sandbox" data-page="sandbox" data-vi="Trải nghiệm mô phỏng giao dịch" data-en="Try the payment simulation"></a></div>
     </section>
 
     <section id="simulator" class="simulator-page wrap" hidden aria-labelledby="sim-title">
       <div class="page-heading">
         <h1 id="sim-title" data-i18n="sandbox">Mô phỏng giao dịch</h1>
-        <div class="scenario-toolbar">
-          <label class="field scenario-picker"><span data-vi="Chọn kịch bản" data-en="Choose a scenario">Chọn kịch bản</span><select id="sim-mobile-scenario"></select></label>
+        <div class="scenario-toolbar" id="sim-desktop-tools">
+          <button id="sim-history-open" class="button outline" type="button" aria-haspopup="dialog" aria-controls="sim-history-dialog" data-vi="Lịch sử giao dịch" data-en="Transfer history">Lịch sử giao dịch</button>
           <button id="sim-replay" class="button outline" data-vi="Làm lại" data-en="Replay">Làm lại</button>
         </div>
       </div>
@@ -144,15 +152,34 @@
         <div class="phone-stage">
           <div class="phone-frame">
             <div class="phone-status"><span>9:41</span><span class="phone-island" aria-hidden="true"></span><span aria-hidden="true">▰ ▰</span></div>
-            <div class="phone-brand"><span data-vi="Ví demo" data-en="Demo wallet">Ví demo</span><span>ScamMind</span></div>
+            <div class="phone-brand">
+              <div class="wallet-nav"><button id="sim-back" class="icon-button" type="button" hidden><svg aria-hidden="true"><use href="#i-arrow"/></svg></button><span class="wallet-mark" id="sim-wallet-mark"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span id="sim-wallet-title" data-vi="Chuyển tiền" data-en="Send money">Chuyển tiền</span></div>
+              <span class="wallet-name" data-vi="Ví demo" data-en="Demo wallet">Ví demo</span>
+              <div class="wallet-tools">
+                <button id="sim-history-mobile" class="icon-button" type="button" aria-haspopup="dialog" aria-controls="sim-history-dialog" data-i18n-aria="transferHistory"><svg aria-hidden="true"><use href="#i-note"/></svg></button>
+                <button id="sim-info" class="button outline" type="button" aria-haspopup="dialog" aria-controls="sim-scenario-dialog"><svg aria-hidden="true"><use href="#i-menu"/></svg><span data-vi="Tình huống" data-en="Situations">Tình huống</span></button>
+              </div>
+            </div>
             <div id="phone-screen" class="phone-screen" tabindex="-1" aria-live="polite"></div>
+            <div id="sim-actions" class="wallet-actions" hidden></div>
             <div class="home-indicator" aria-hidden="true"></div>
           </div>
         </div>
-        <aside class="scenario-selector" aria-labelledby="scenario-heading">
-          <h2 data-vi="Chọn tình huống" data-en="Choose a situation"></h2><div id="sim-scenarios" class="scenario-list"></div>
-          <section class="scenario-brief"><h2 id="scenario-heading" data-vi="Tình huống của bạn" data-en="Your situation">Tình huống của bạn</h2><p id="sim-role"></p><div id="sim-suggestions" class="sim-suggestions"></div></section>
-          <section class="demo-contribution"><h3 data-vi="Hệ thống thanh toán đang biết gì?" data-en="What does the payment system know?"></h3><p id="sim-known"></p><h3 data-vi="ScamMind đang đóng góp gì?" data-en="What is ScamMind adding?"></h3><p id="sim-contribution" aria-live="polite"></p></section>
+        <aside id="sim-sidebar" class="scenario-selector" aria-labelledby="scenario-heading">
+          <fieldset class="scenario-fieldset">
+            <legend id="scenario-heading" data-vi="Chọn tình huống" data-en="Choose a situation">Chọn tình huống</legend>
+            <div id="sim-scenario-options" class="scenario-options"></div>
+            <button id="sim-scenario-toggle" class="subtle-button scenario-more-toggle" type="button" aria-controls="sim-scenario-more" aria-expanded="false" hidden></button>
+            <div id="sim-scenario-more" class="scenario-options" hidden></div>
+          </fieldset>
+          <section class="scenario-brief" aria-labelledby="sim-brief-heading">
+            <h2 id="sim-brief-heading"></h2>
+            <p id="sim-role" aria-live="polite"></p>
+            <h3 data-vi="Ví đang thấy gì?" data-en="What does the wallet see?">Ví đang thấy gì?</h3>
+            <div id="sim-wallet-summary"></div>
+            <h3 data-vi="ScamMind đang hỗ trợ gì?" data-en="What is ScamMind doing?">ScamMind đang hỗ trợ gì?</h3>
+            <p id="sim-contribution" aria-live="polite"></p>
+          </section>
           <section id="sim-assessment-panel" class="scenario-assessment" hidden><h2 data-i18n="assessment">Đánh giá</h2><div id="sim-assessment"></div></section>
           <button id="sim-delete" class="subtle-button" data-i18n="delete" hidden>Xóa phiên</button>
         </aside>
@@ -160,20 +187,32 @@
     </section>
 
     <section id="developers" class="developers-page wrap" hidden aria-labelledby="developers-title">
-      <div class="page-heading"><div><h1 id="developers-title" data-vi="Tích hợp vào luồng chuyển tiền" data-en="Integrate into your payment flow">Tích hợp vào luồng chuyển tiền</h1><p data-vi="Kết nối ứng dụng ngân hàng hoặc ví với ScamMind để hỏi thêm ngữ cảnh và nhận hướng dẫn xác minh trước bước xác nhận." data-en="Connect your banking or wallet app to ScamMind for context gathering and verification before confirmation."></p></div><a class="button solid" href="/docs" target="_blank" rel="noopener">API Reference <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-      <nav class="integration-nav" aria-label="Integration guide"><a href="#integration-flow" data-vi="Vị trí tích hợp" data-en="Placement">Vị trí tích hợp</a><a href="#integration-session" data-vi="Tạo phiên" data-en="Create a session">Tạo phiên</a><a href="#integration-stream" data-vi="Nhận phản hồi" data-en="Read responses">Nhận phản hồi</a><a href="#integration-decision" data-vi="Xử lý kết quả" data-en="Handle decisions">Xử lý kết quả</a></nav>
-      <section id="integration-flow" class="developer-section"><h2 data-vi="Thêm một bước trước khi xác nhận" data-en="Add a step before confirmation"></h2>
-        <ol class="integration-flow"><li data-vi="Ngân hàng / Ví" data-en="Bank / Wallet">Ngân hàng / Ví</li><li data-vi="Kiểm tra rủi ro hiện có" data-en="Existing risk checks">Kiểm tra rủi ro hiện có</li><li class="integration-active">ScamMind</li><li data-vi="Người dùng xác minh" data-en="User verification">Người dùng xác minh</li><li data-vi="Ứng dụng quyết định" data-en="App decision">Ứng dụng quyết định</li></ol>
-        <p data-vi="Gọi ScamMind khi ứng dụng cần làm rõ một yêu cầu chuyển tiền. Hiển thị câu hỏi và khuyến nghị cho người dùng; ứng dụng ngân hàng hoặc ví vẫn quyết định có tiếp tục giao dịch." data-en="Call ScamMind when a payment request needs clarification. Show its questions and guidance to the user; your bank or wallet app retains the payment decision."></p>
+      <div class="integration-intro">
+        <div><h1 id="developers-title" data-vi="Phòng vệ nhận thức, ngay trong ứng dụng của bạn." data-en="Cognitive defense, inside your own app."></h1>
+          <p data-vi="ScamMind cung cấp AI Engine và REST API cho ngân hàng, ví điện tử và nền tảng thanh toán theo mô hình B2B2C. Người dùng nhận hỗ trợ ngay trong ứng dụng họ đang sử dụng." data-en="ScamMind provides an AI Engine and REST API for banks, wallets and payment platforms through a B2B2C model. People get support inside the app they already use."></p>
+          <div class="integration-links"><a class="button solid" href="/sandbox" data-page="sandbox" data-vi="Trải nghiệm tích hợp" data-en="Explore the experience"></a><a class="text-link" href="#integration-reference" data-vi="Dành cho đội kỹ thuật ↓" data-en="For engineering teams ↓"></a></div>
+        </div>
+        <ol class="partner-chain" aria-label="B2B2C">
+          <li><span data-vi="Đối tác" data-en="Partner"></span><strong data-vi="Ngân hàng · Ví điện tử" data-en="Bank · Digital wallet"></strong><p data-vi="Ứng dụng và hạ tầng thanh toán hiện có" data-en="Your existing app and payment infrastructure"></p></li>
+          <li class="partner-engine"><span>ScamMind</span><strong data-vi="Phòng vệ nhận thức thích ứng" data-en="Adaptive cognitive defense"></strong><p data-vi="Hiểu bối cảnh · Nhận diện thao túng · Gợi mở kiểm chứng" data-en="Understand context · Recognize manipulation · Guide verification"></p></li>
+          <li><span data-vi="Người dùng cuối" data-en="End user"></span><strong data-vi="Tự tin hơn khi quyết định" data-en="A more informed decision"></strong><p data-vi="Được hỗ trợ ngay trong trải nghiệm của đối tác" data-en="Support embedded in the partner experience"></p></li>
+        </ol>
+      </div>
+      <section class="developer-section" id="integration-overview"><h2 data-vi="Bổ sung vào hệ thống của đối tác." data-en="Extend the system you already have."></h2>
+        <div class="partner-responsibilities">
+          <article><h3 data-vi="Đối tác giữ quyền kiểm soát thanh toán" data-en="You keep control of payments"></h3><p data-vi="Tài khoản, dữ liệu người nhận, hệ thống phát hiện gian lận, xác thực và quyết định giao dịch cuối cùng vẫn thuộc về đối tác." data-en="Accounts, recipient data, fraud detection, authorization and final payment decisions remain yours."></p></article>
+          <article><h3 data-vi="ScamMind hỗ trợ quyết định của con người" data-en="ScamMind supports human decisions"></h3><p data-vi="Từ bối cảnh được cung cấp, AI làm rõ yêu cầu, giải thích dấu hiệu thao túng và hướng dẫn người dùng xác minh độc lập trước khi quyết định." data-en="Using the context provided, AI clarifies the request, explains manipulation cues and helps the user verify independently before deciding."></p></article>
+        </div>
       </section>
-      <section class="developer-section"><h2 data-vi="Thay ví demo bằng hệ thống của bạn" data-en="Replace the demo wallet with your system"></h2>
-        <p data-vi="Mock Partner trong Sandbox chỉ tạo dữ liệu mẫu. Đối tác thật gửi tín hiệu của mình từ backend qua Integration API; hai trải nghiệm dùng cùng ScamMind Core. Không cần viết lại nghiệp vụ AI." data-en="The Sandbox Mock Partner supplies synthetic inputs. A real partner sends its own signals from its backend through the Integration API. Both surfaces use the same ScamMind Core; its AI workflow is reused."></p>
-        <ol class="integration-flow"><li data-vi="Backend đối tác: giao dịch và kiểm soát thanh toán" data-en="Partner backend: payment context and controls"></li><li>ScamMind Integration API</li><li data-vi="ScamMind Core: phòng vệ nhận thức" data-en="ScamMind Core: cognitive defense"></li><li data-vi="Ứng dụng đối tác: hướng dẫn người dùng và quyết định thanh toán" data-en="Partner app: user guidance and payment decisions"></li></ol>
-        <p data-vi="Đối tác vẫn sở hữu tài khoản, phát hiện gian lận, xác thực và quyết định cuối cùng. ScamMind không thực hiện hoặc mở chặn giao dịch." data-en="The partner retains accounts, fraud detection, authorization and final decisions. ScamMind does not execute or unblock payments."></p>
+      <section class="developer-section" id="integration-experience"><h2 data-vi="Một luồng hỗ trợ, trong hành trình sẵn có." data-en="One defense workflow, within your existing journey."></h2>
+        <ol class="partner-steps">
+          <li><strong data-vi="Kết nối bối cảnh" data-en="Connect the context"></strong><p data-vi="Backend đối tác gửi thông tin giao dịch và tín hiệu bảo vệ qua API. Không cần chuyển quyền quản lý thanh toán cho ScamMind." data-en="Your backend sends transaction context and protection signals through the API, while retaining payment ownership."></p></li>
+          <li><strong data-vi="Hỗ trợ đúng lúc" data-en="Help when it matters"></strong><p data-vi="Giao dịch thông thường đi tiếp. Khi cần làm rõ, người dùng nhận câu hỏi và hướng dẫn phù hợp ngay trong ứng dụng đối tác." data-en="Ordinary payments keep moving. When clarification is useful, users see relevant questions and guidance inside your app."></p></li>
+          <li><strong data-vi="Trả về thông tin hữu ích" data-en="Return useful guidance"></strong><p data-vi="API trả phản hồi có cấu trúc để đối tác hiển thị và xử lý theo chính sách của mình. Các quyết định chặn bắt buộc được giữ nguyên." data-en="Structured API responses fit your interface and policies. Mandatory payment blocks remain in force."></p></li>
+        </ol>
+        <p data-vi="Phone Simulator minh họa một đối tác thanh toán bằng dữ liệu mẫu. Đối tác thực tế thay adapter và giao diện, sử dụng cùng ScamMind Core." data-en="The Phone Simulator demonstrates a payment partner with sample data. Real partners replace the adapter and interface while reusing the same ScamMind Core."></p>
       </section>
-      <section class="developer-section"><h2 data-vi="Chỉ mở phiên AI khi cần" data-en="Start AI assistance only when useful"></h2>
-        <p data-vi="POST /v1/partner/entry nhận transaction, partner_context và lựa chọn sàng lọc. NOT_REQUIRED, QUICK_SCREEN và SCREEN_COMPLETE không gọi AI hoặc tạo phiên AI. Khi cần hỗ trợ, xin consent rồi tạo phiên. Mã X-Partner-Key chỉ được giữ ở backend; endpoint tích hợp đóng khi chưa cấu hình mã." data-en="POST /v1/partner/entry accepts transaction, partner_context and screening choices. NOT_REQUIRED, QUICK_SCREEN and SCREEN_COMPLETE do not call AI or create an AI session. Request consent before creating an assistance session. Keep X-Partner-Key on the backend; partner endpoints are disabled until configured."></p>
-      </section>
+      <details id="integration-reference" class="integration-reference"><summary data-vi="Tài liệu tích hợp cho đội ngũ kỹ thuật" data-en="Integration reference for engineering teams"></summary><div>
       <section id="integration-session" class="developer-section"><div class="developer-section-heading"><div><h2 data-vi="Tạo phiên cùng ngữ cảnh giao dịch" data-en="Create a session with transaction context"></h2><p data-vi="Gửi từ backend đã xác thực của đối tác sau consent. Lưu session_id và access_token để tiếp tục đúng phiên; không đặt token vào URL." data-en="Call from the authenticated partner backend after consent. Store session_id and access_token; never put the token in a URL."></p></div><span class="endpoint-badge">POST /v1/partner/sessions</span></div>
         <div class="code-panel"><div class="code-toolbar"><span>cURL</span><button class="subtle-button" data-copy-code="integration-create" data-vi="Sao chép" data-en="Copy">Sao chép</button></div><pre id="integration-create"><code>curl "$SCAMMIND_BASE_URL/v1/partner/sessions" \
   -H "X-Partner-Key: $PARTNER_API_KEY" \
@@ -231,6 +270,7 @@ curl -N "$SCAMMIND_BASE_URL$STATUS_URL" \
       <section class="developer-section"><h2 data-vi="Khôi phục khi yêu cầu chưa hoàn tất" data-en="Recover an unfinished request"></h2><dl class="integration-errors"><div><dt>409</dt><dd data-vi="Đọc lại phiên để lấy revision hiện tại." data-en="Reload the session for its current revision."></dd></div><div><dt>429</dt><dd data-vi="Chờ theo Retry-After rồi thử lại có chủ đích." data-en="Wait for Retry-After before a deliberate retry."></dd></div><div><dt>503 / 504</dt><dd data-vi="Kiểm tra request cũ trước khi gửi lại; giữ nội dung người dùng." data-en="Check the existing request before resubmitting and preserve user input."></dd></div><div><dt>200 + error</dt><dd data-vi="Dùng mã error/error_code để hiển thị trạng thái cần thử lại; không coi là kết luận an toàn." data-en="Use error/error_code to show recovery guidance; do not treat it as a safety verdict."></dd></div></dl>
         <div class="integration-links"><a class="button outline" href="/openapi.json" target="_blank" rel="noopener">OpenAPI JSON</a><a class="text-link" href="/docs" target="_blank" rel="noopener" data-vi="Tra cứu toàn bộ endpoint →" data-en="Browse all endpoints →"></a></div>
       </section>
+      </div></details>
     </section>
 
     <section id="workspace" class="workspace wrap" hidden aria-labelledby="workspace-title">
@@ -257,7 +297,6 @@ curl -N "$SCAMMIND_BASE_URL$STATUS_URL" \
         <div id="messages" class="messages" role="log" aria-live="polite" data-i18n-aria="conversation"></div>
         <div id="working" class="working" role="status" hidden><span class="dots"><i></i><i></i><i></i></span><span data-i18n="working">Đang xử lý</span></div>
         <div class="composer-region">
-          <label id="personal-consent-label" class="share-permission personal-consent"><input type="checkbox" id="personal-consent"><span data-vi="Đồng ý dùng AI xử lý nội dung và lưu phiên để xem lại. Tôi có thể xóa trong lịch sử. Không gửi mật khẩu hoặc mã xác thực." data-en="Allow AI processing and session storage for later review. I can delete it from history. Do not share passwords or security codes."></span></label>
           <div id="quick-replies" class="quick-replies"></div>
           <p id="error" class="alert error" role="alert" hidden></p>
           <p id="success" class="alert success" role="status" hidden></p>
@@ -276,10 +315,30 @@ curl -N "$SCAMMIND_BASE_URL$STATUS_URL" \
             <button id="delete" class="subtle-button" type="button" data-i18n="delete" hidden>Xóa phiên</button>
           </div>
         </div>
+
       </article>
-      <details class="assessment-panel"><summary id="personal-assessment-heading" data-i18n="assessment">Đánh giá</summary><div id="personal-assessment"></div></details>
+        <section class="assessment-panel" aria-labelledby="personal-assessment-heading"><h2 id="personal-assessment-heading" data-i18n="assessment">Đánh giá</h2><div id="personal-assessment"></div></section>
     </section>
   </main>
+  <dialog id="sim-scenario-dialog" class="sheet" aria-labelledby="sim-scenario-title">
+    <div class="sheet-heading"><h2 id="sim-scenario-title" data-vi="Tình huống mô phỏng" data-en="Demo situations"></h2><button class="icon-button" type="button" data-close-dialog data-i18n-aria="close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><div id="sim-scenario-content" class="sheet-content"></div>
+    <div id="sim-dialog-tools" class="wallet-actions scenario-dialog-actions"><button class="button solid" type="button" data-close-dialog data-vi="Vào ví demo" data-en="Open demo wallet">Vào ví demo</button></div>
+  </dialog>
+  <dialog id="sim-history-dialog" class="sheet" aria-labelledby="sim-history-title">
+    <div class="sheet-heading">
+      <h2 id="sim-history-title" data-i18n="transferHistory">Lịch sử giao dịch</h2>
+      <button class="icon-button" type="button" data-close-dialog data-i18n-aria="close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="sim-history-list" class="sheet-content history-list"></div>
+  </dialog>
+  <dialog id="sim-risk-dialog" class="sheet wallet-risk-sheet" aria-labelledby="sim-risk-title">
+    <div class="sheet-heading">
+      <h2 id="sim-risk-title" data-vi="Thông tin người nhận" data-en="Recipient information">Thông tin người nhận</h2>
+      <button class="icon-button" type="button" data-close-dialog data-i18n-aria="close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="sim-risk-content" class="sheet-content"></div>
+    <div id="sim-risk-actions" class="wallet-actions"></div>
+  </dialog>
   <dialog id="analysis-dialog" class="sheet" aria-labelledby="analysis-title">
     <div class="sheet-heading"><h2 id="analysis-title" data-i18n="analysis">Phân tích</h2>
       <button type="button" class="icon-button" data-close-dialog data-i18n-aria="close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
@@ -292,10 +351,12 @@ curl -N "$SCAMMIND_BASE_URL$STATUS_URL" \
     <div id="analysis-evidence" class="sheet-content" role="tabpanel" aria-labelledby="tab-evidence" tabindex="0" hidden><div id="evidence"></div></div>
   </dialog>
   <footer class="site-footer">
-    <div class="footer-inner wrap">
-      <strong>ScamMind</strong><span data-i18n="footer">Dự án độc lập · MoMo TechDay 2026</span>
-      <a href="/docs" data-i18n="api">Tài liệu API ↗</a>
+    <div class="footer-main wrap">
+      <div class="footer-brand"><a href="/" data-page="home" class="brand"><span class="brand-mark"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>ScamMind</a><p data-vi="Phòng vệ nhận thức thích ứng, giúp mỗi quyết định tài chính được cân nhắc rõ ràng hơn." data-en="Adaptive cognitive defense for more informed financial decisions."></p></div>
+      <nav class="footer-nav" aria-label="Experiences"><h2 data-vi="Trải nghiệm" data-en="Experience"></h2><a href="/protect" data-page="personal" data-i18n="personal"></a><a href="/sandbox" data-page="sandbox" data-i18n="sandbox"></a></nav>
+      <nav class="footer-nav" aria-label="Partners"><h2 data-vi="Dành cho đối tác" data-en="For partners"></h2><a href="/developers" data-page="developers" data-vi="Mô hình tích hợp" data-en="Integration model"></a><a href="/docs" data-vi="Tài liệu API ↗" data-en="API documentation ↗"></a></nav>
     </div>
+    <div class="footer-bottom wrap"><span>© 2026 ScamMind</span><p data-vi="Bảo vệ quyết định, không chỉ giao dịch." data-en="Protect decisions, beyond transactions."></p></div>
   </footer>
 </body>
 </html>

@@ -1,3 +1,8 @@
+Motion bổ sung ở problem/contribution dùng CSS transform/opacity, data-ambient và observer
+hiện có để pause khi section ngoài màn hình/tab hidden/route khác; reduced-motion tắt animation.
+Không thêm pointer handler, animation library, timer hoặc assets. Không đo lại FPS/INP/CPU;
+[visual review](../validation/MOTION_AND_SPACING_REFINEMENT.md) không là performance benchmark.
+
 # Frontend performance policy
 
 Refocus2026-11-30: normal/quick screen zero LLM/no AI session, lazy scenario loader chỉ GET
@@ -7,6 +12,13 @@ Lighthouse/load/API hoặc dùng scores cũ cho refactor. Xem COGNITIVE_DEFENSE_
 
 Không dùng hiệu ứng để đổi lấy độ trễ. Backend/LLM latency được đo riêng với page rendering;
 điểm Lighthouse không đại diện thời gian trả lời AI hoặc production concurrency.
+
+Demo responsive refinement: visualViewport resize/scroll và window resize dùng chung một
+requestAnimationFrame để cập nhật chiều cao/offset; không timer loop, không thêm dependency
+hoặc network/inference. Sidebar mobile di chuyển cùng DOM node vào dialog, không dựng bản sao.
+Min-height:0/grid minmax(0,1fr) cho phép phone/messages cuộn bên trong, không ép trang dài.
+Đợt này chỉ build, scoped ESLint và static browser fixtures, không đo lại Lighthouse/field SLO.
+Kích thước build và giới hạn kiểm tra ở [review](../validation/MOBILE_DEMO_REFINEMENT.md).
 
 ## Budget và cách diễn giải
 

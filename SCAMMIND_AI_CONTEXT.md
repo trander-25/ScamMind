@@ -1,3 +1,30 @@
+Landing visual follow-up: ba hàng Ngoài ứng dụng/Trong ứng dụng/ScamMind cùng mép chữ.
+Phần Bổ sung một lớp phòng vệ cho con người dùng nền trắng/hồng chuyển nhẹ, panel partner
+trắng và ScamMind blush, dấu cộng nối, mỗi bên ba ý; mobile xếp dọc. Nền drift nhẹ, connector
+pulse và glint/icon hover theo ambient lifecycle/reduced-motion. Section/Experience spacing
+được nới, các cards Experience dùng tông trắng/hồng thay hai mảng tối/sáng sát nhau. Giữ nội dung trách nhiệm và API/Core hiện có.
+Build local đã cập nhật; chưa push/deploy.
+
+Demo clarity bổ sung: một selector tình huống, tên plain VI/EN; “Đối tác đã chặn” đổi thành
+“Ví đã chặn giao dịch”. Help giải thích đối tác=ngân hàng/ví, ý nghĩa chặn và thông tin AI nhận;
+hover/click/keyboard/touch. Wallet facts chia từng dòng. Home bỏ final-invitation trùng.
+
+# Current local UI source — 2026-11-30
+
+Revision mới trên develop, chưa commit/push/deploy; live vẫn main 7eaa876. Personal gửi ngay,
+không consent checkbox/notice. Simulator bỏ AI_CONSENT screen và đi trực tiếp sang xử lý nếu
+entry cần AI sau hành động kiểm tra. Client gửi consent=true, partner_consent=false theo API
+hiện hữu; không coi technical flag là informed consent. Real partner vẫn quản lý consent theo
+contract. Conversation/evidence sharing, owner/delete, entry/payment guards và Core giữ nguyên.
+
+Chat/Simulator vừa visual viewport, nội dung dài cuộn trong panel. Header compact trên tablet/
+mobile, một hàng khi visible height thấp; mobile phone toàn chiều rộng, Situation dialog giữ
+cùng sidebar. Integration ưu tiên B2B2C/partner ownership/ba bước kết nối; technical reference
+đóng mặc định. Footer tổ chức brand/Experience/Partners và chỉ hiện trên trang đọc.
+Build/ESLint và 11 kích thước browser static fixtures, không live API/SQL/AI mới. Chi tiết:
+[MOBILE_DEMO_REFINEMENT](docs/validation/MOBILE_DEMO_REFINEMENT.md). Deployment report bên
+dưới là bằng chứng lịch sử cho version live, không xác minh revision UI mới này.
+
 # Current public deployment — context update 2026-11-30
 
 Live https://scammind.pacevant.live, VPS103.77.243.59, native one-worker systemd/user scammind +
@@ -87,10 +114,12 @@ Không liệt kê paper hoặc score giả. Context completeness không là mụ
 
 ### Kiểm tra an toàn `/protect` (Personal Protection)
 
-User chủ động kể/paste text, kiểm tình huống/hội thoại/áp lực/verification. Explicit checkbox
-processing/storage trước session đầu, không report sharing mặc định. One composer: Enter gửi,
+User chủ động kể/paste text, kiểm tình huống/hội thoại/áp lực/verification rồi gửi trực tiếp,
+không checkbox/notice consent trong demo, không report sharing mặc định. One composer: Enter gửi,
 Shift+Enter xuống dòng, IME không gửi sớm. Bốn starter chips chỉ điền draft, không tự gọi AI.
-History trái desktop/drawer mobile, chat chính, assessment details/analysis dialog mở khi cần.
+Desktop: history trái, chat giữa, assessment hiện sẵn bên phải. <=68rem assessment qua dialog;
+mobile dùng history drawer và analysis dialog mở khi cần. Assessment chia nhóm rõ, evidence hiện trực tiếp thay
+vì details xổ xuống. Nhãn nguồn được dịch, không lộ enum kỹ thuật.
 Warnings/actions chính nằm trong message; không phải đọc assessment để hiểu. Follow-ups từ response
 thực, không hardcode mọi lượt. Intent redirect bằng prompt cùng call, không classifier call riêng.
 Blacklist lookup/customer service/dispute/report/recovery không là module sản phẩm; đã gửi tiền
@@ -98,23 +127,27 @@ thì hướng dẫn khẩn cấp cơ bản liên hệ payment partner qua kênh 
 
 ### Mô phỏng giao dịch `/sandbox`
 
-Phone là client API cùng Core. Desktop phone trái, scenario cards/role/partner knowledge/current
-contribution phải. Mobile select trên, phone trước phần giải thích. Fixed navbar, phone cao theo
-viewport trừ header/measured toolbar; nội dung dài scroll trong screen, không scale screenshot.
+Phone là client API cùng Core. Desktop ví trái và một radio grid hai cột bên phải, mô tả ngắn
+và tín hiệu ví ở dưới. Mobile mở cùng bộ chọn qua dialog. Nút chính ghim đáy ví, nội dung dài
+cuộn trong screen. Nhãn xanh/vàng/đỏ từ receiver_risk. Transaction Risk và Partner Payment
+Status có giá trị riêng từ Mock Partner. Câu hỏi AI hiển thị tối đa
+ba quick_replies từ API và ô tự viết.
 
-Screen flow: select recipient → amount/note → receipt/payment source → server entry → optional
-quick screen hoặc partner warning → explicit AI consent nếu cần → adaptive conversation/optional
+Screen flow: người nhận từ tình huống + amount/note → receipt → server entry → optional
+quick screen hoặc partner warning → xử lý trực tiếp khi entry cần AI → adaptive conversation/optional
 text evidence → grounded explanation/guidance → user choice → server-confirmed **mock** outcome.
 Có thể follow-up/new context ở phiên active sau final advisory. Không mandatory video/scam category.
 
-Nine fixtures: cold, routine_screen, blocked, partial, full, risk, legitimate, insufficient, custom.
-Scenario role/name/known/sample answers không gửi LLM. Sample answer chỉ fill, conversation chỉ gửi
+12 fixtures: cold, routine_screen, blocked, partial, full, risk, legitimate, insufficient, custom, held, yellow, failed.
+Scenario role/name không gửi LLM. Quick replies điền ô để user xác nhận, conversation chỉ gửi
 sau user chọn share; không hidden story/ground truth đi trước. Synthetic balance/recipient/policies
 không database tài chính. Không hardcode AI output theo scenario.
 
 ### Tích hợp `/developers`
 
-Minh họa thay Mock Adapter bằng backend đối tác: context/controls → authenticated entry API →
+Trang ưu tiên mô hình B2B2C (đối tác → ScamMind → người dùng), ownership và ba bước kết nối.
+API reference đóng mặc định trong details. Minh họa thay Mock Adapter bằng backend đối tác:
+context/controls → authenticated entry API →
 consented session → common messages/SSE → structured advisory → partner-owned payment decision.
 cURL chỉ placeholders, key backend-only. Xem OpenAPI/Swagger khi backend hoạt động. Endpoint
 partner disabled nếu chưa PARTNER_API_KEY. Shared key chưa thay multi-tenant/delegated production auth.
@@ -129,8 +162,8 @@ request work; app startup/readiness hoặc optional database rate limiter vẫn 
 | NOT_REQUIRED | Normal không cần check, không AI/session |
 | QUICK_SCREEN | Một câu hỏi optional, không AI |
 | SCREEN_COMPLETE | Routine choice (chưa free text/purpose) hoặc skip optional, không safety verdict |
-| AI_INTERVENTION_REQUIRED | Context cần assessment hoặc partner warning/mandatory; consent trước call |
-| USER_REQUESTED_HELP | User chủ động xin hỗ trợ; consent trước call |
+| AI_INTERVENTION_REQUIRED | Context cần assessment hoặc partner warning/mandatory; demo gửi technical consent flag khi tạo phiên |
+| USER_REQUESTED_HELP | User chủ động xin hỗ trợ; demo gửi technical consent flag khi tạo phiên |
 | PARTNER_BLOCKED | Block giữ nguyên, AI chỉ khi user xin giải thích |
 
 Block/mandatory được xét trước routine choices/skip. Không whitelist bằng keyword. Ordinary
@@ -182,8 +215,10 @@ failure giữ error/revision, không giả lập thành công hoặc tự sửa 
 | POST /v1/partner/entry | EntryInput -> EntryResult, backend X-Partner-Key |
 | POST /v1/partner/sessions | Consented trusted context, mode forced partner, backend key |
 | GET /v1/demo/scenarios | Public synthetic metadata, no AI |
-| POST /v1/demo/entry | Scenario/user input -> entry + signed attempt_token + partner_context |
+| POST /v1/demo/entry | Scenario/user input -> entry + signed attempt_token + partner_context + payment |
 | POST /v1/demo/sessions | Signed receipt + consent -> common session/token |
+| POST /v1/demo/payment-status | Đọc lại trạng thái và kết quả của attempt |
+| POST /v1/demo/payment-review | Mock Partner rà soát hoặc kết thúc hỗ trợ tự nguyện |
 | POST /v1/demo/payment-outcome | Signed receipt/action + optional owned session -> guarded mock outcome |
 | GET /v1/sessions/{id} | Owner-scoped state |
 | POST /v1/sessions/{id}/messages or /evidence | revision/request_id/text/external_conversation/decline/end_session/language |
@@ -219,7 +254,8 @@ user_paused/user_cancelled/user_declined_assistance/assistance_ended không veri
 
 LocalStorage scammind.history.v2.<id> giữ owner token + metadata/receipt; sessionStorage active pointer.
 Đây là browser profile, không identity người dùng/máy/cross-device. Người dùng chung profile có thể
-đọc. Transcript/evidence lấy API owner-scoped. Consent checkbox trước new session, report riêng.
+đọc. Transcript/evidence lấy API owner-scoped. Demo bỏ consent checkbox, gửi consent=true khi
+khởi tạo theo hành động user; partner_consent=false. Real partner vẫn theo consent contract.
 Personal public state bỏ intelligence; sandbox/partner chỉ trả report khi partner_consent.
 
 Retention mặc định7 ngày logical; purge batch100/phút. Delete xóa state/replay, usage anonymizes

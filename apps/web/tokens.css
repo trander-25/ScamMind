@@ -73,7 +73,7 @@
   --space-10: 2.5rem;
   --space-12: 3rem;
   --space-16: 4rem;
-  --space-section: clamp(3.5rem, 7vw, 6rem);
+  --space-section: clamp(4.5rem, 8vw, 7.5rem);
   --radius-sm: .5rem;
   --radius-control: .625rem;
   --radius-card: 1.25rem;
@@ -106,7 +106,6 @@
   --header-height: 4rem;
 }
 
-/* Breakpoints: compact <=42rem; tablet <=55rem; workspace stack <=68rem.
+/* Breakpoints: compact <=42rem; two-row navigation <=55rem; header CTA hidden <=68rem.
    CSS variables cannot be used inside media query conditions. */
-@media (max-width: 42rem) { :root { --header-height: 6.4rem; } }
-@media (max-width: 23rem) { :root { --header-height: 9rem; } }
+@media (max-width: 55rem) { :root { --header-height: 6.4rem; } }

@@ -23,7 +23,14 @@ from pipelines.scammind.engine import Engine
 from pipelines.scammind.entry import EntryInput, EntryResult, resolve_entry
 from pipelines.scammind.gateway import DeepSeekGateway
 from pipelines.scammind.safety import redact
-from pipelines.scammind.schemas import AnalyzeInput, Evidence, SessionInput, State, TurnInput
+from pipelines.scammind.schemas import (
+    AnalyzeInput,
+    Evidence,
+    SessionInput,
+    State,
+    TurnInput,
+    identifier,
+)
 from pipelines.scammind.storage import Conflict, QuotaExceeded, Store
 
 from .interactive import InteractiveBusy, InteractiveSessions
@@ -244,14 +251,14 @@ def create_app(
         202: {"description": "Accepted with Prefer: respond-async; processing pending"}
     }
 
-    async def start_session(payload: SessionInput, prefer: str) -> Any:
+    async def start_session(payload: SessionInput, prefer: str, session_id: str = "") -> Any:
         if not payload.consent:
             raise HTTPException(422, "ai_processing_consent_required")
         if payload.mode == "personal" and (
             payload.transaction.mandatory_warning or payload.transaction.behavioral_anomaly
         ):
             raise HTTPException(422, "partner_fields_require_sandbox")
-        state = State(input=payload)
+        state = State(input=payload, session_id=session_id) if session_id else State(input=payload)
         if payload.transaction.purpose:
             state.input.transaction.purpose = redact(payload.transaction.purpose)
             state.evidence.append(
@@ -308,6 +315,8 @@ def create_app(
         from .mock_partner import (
             DemoEntryInput,
             DemoOutcomeInput,
+            DemoPaymentInput,
+            DemoReviewInput,
             DemoSessionInput,
             MockPartnerAdapter,
             scenarios,
@@ -328,11 +337,38 @@ def create_app(
 
         @app.post("/v1/demo/sessions", status_code=201, responses=async_response)
         async def demo_session(payload: DemoSessionInput, prefer: str = Header(default="")) -> Any:
+            session_id = identifier()
             try:
-                value = mock_partner.session(payload)
+                value = mock_partner.reserve_session(payload, session_id)
             except ValueError as exc:
                 raise HTTPException(422, "invalid_demo_consent_or_receipt") from exc
-            return await start_session(value, prefer)
+            try:
+                return await start_session(value, prefer, session_id)
+            except Exception:
+                mock_partner.release_session(payload, session_id)
+                raise
+
+        @app.post("/v1/demo/payment-status")
+        async def demo_payment_status(payload: DemoPaymentInput) -> Any:
+            try:
+                return mock_partner.status(payload)
+            except ValueError as exc:
+                raise HTTPException(409, "invalid_or_expired_demo_receipt") from exc
+
+        @app.post("/v1/demo/payment-review")
+        async def demo_payment_review(
+            payload: DemoReviewInput, authorization: str = Header(default="")
+        ) -> Any:
+            state = None
+            if payload.action == "end_optional_assistance" and payload.session_id:
+                state = await owned(payload.session_id, authorization)
+                state = await interactive.durable_state(
+                    state, authorization.removeprefix("Bearer ")
+                )
+            try:
+                return mock_partner.review(payload, state)
+            except ValueError as exc:
+                raise HTTPException(409, "demo_payment_control_not_satisfied") from exc
 
         @app.post("/v1/demo/payment-outcome")
         async def demo_outcome(
@@ -347,8 +383,12 @@ def create_app(
                 result = mock_partner.outcome(payload, state)
             except ValueError as exc:
                 raise HTTPException(409, "demo_payment_control_not_satisfied") from exc
-            if state is not None and state.status == "active":
-                request_id = "demo-outcome-" + secrets.token_hex(12)
+            if (
+                state is not None
+                and state.status == "active"
+                and result["outcome"] not in {"partner_blocked", "partner_verification_required"}
+            ):
+                request_id = "outcome-" + result["attempt_reference"]
                 await interactive.submit(
                     state,
                     authorization.removeprefix("Bearer "),
@@ -356,9 +396,8 @@ def create_app(
                         revision=state.revision,
                         request_id=request_id,
                         end_session=True,
-                        text=json.dumps(result, ensure_ascii=False),
                     ),
-                    outcome=True,
+                    outcome_text=result["outcome"],
                 )
                 result["outcome_status_url"] = (
                     f"/v1/sessions/{state.session_id}/requests/{request_id}"
@@ -394,7 +433,7 @@ def create_app(
             )
         token = authorization.removeprefix("Bearer ")
         if prefer == "respond-async":
-            await interactive.submit(state, token, payload, outcome=False)
+            await interactive.submit(state, token, payload)
             return accepted(state.session_id, payload.request_id)
         state = await interactive.durable_state(state, token)
         result = await engine.turn(state, payload)
@@ -473,7 +512,7 @@ def create_app(
         payload.end_session = True
         token = authorization.removeprefix("Bearer ")
         if prefer == "respond-async":
-            await interactive.submit(state, token, payload, outcome=True)
+            await interactive.submit(state, token, payload, outcome_text=payload.text)
             return accepted(state.session_id, payload.request_id)
         state = await interactive.durable_state(state, token)
         state.outcome = redact(payload.text)

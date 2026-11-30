@@ -1,5 +1,8 @@
 # ScamMind public demo
 
+UI refinement mới ở local develop: gửi chat trực tiếp, Integration B2B2C và chat/phone fit
+mobile viewport; chưa push/deploy. [Review](docs/validation/MOBILE_DEMO_REFINEMENT.md).
+
 **https://scammind.pacevant.live** — native/systemd + Nginx HTTPS, deploy từ `main`.
 Real DeepSeek/SQL/SSE và bounded browser/API smoke đã xác minh; partner payment dữ liệu synthetic
 theo strict Mock boundary, không real payment execution. [Deployment report](docs/validation/VPS_DEPLOYMENT_2026-11-30.md).

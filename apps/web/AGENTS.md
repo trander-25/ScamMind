@@ -1,10 +1,26 @@
+Personal assessment layout: desktop history trái, chat giữa, assessment trực tiếp bên phải.
+<=68rem assessment qua analysis dialog; <=42rem history drawer. Shared render
+assessment.js dùng sections/list, evidence inline, không details/summary. Không thay API/quyền.
+
+Simulator refinement: #sim-scenario-options là một radio grid hai cột. Mobile đưa cùng sidebar
+vào dialog. Màn đầu gắn người nhận từ tình huống với form số tiền, REVIEW giữ xác nhận rõ.
+Wallet screens có action dock ngoài vùng cuộn. Biên nhận và cảnh báo dùng trạng thái từ API.
+Receiver Risk, Transaction Risk và Partner Payment Status độc lập. Nhãn xanh/vàng/đỏ từ
+receiver_risk. payment-review và payment-outcome kiểm quyền tại Mock Partner.
+Quick screen có sáu mục đích và ô tự viết. ScamMind dùng tối đa ba quick_replies thật khi có.
+
 # Product refocus 2026-11-30
 
 Bốn tab: Trang chủ / Kiểm tra an toàn / Mô phỏng giao dịch / Tích hợp, VI/EN.
 Simulator fetch server fixtures, đi qua /v1/demo/entry + signed receipt rồi /v1/demo/sessions
-khi user consent. Không dựng verdict/AI pipeline local, không gửi role/story/sample answer
-tự động. Payment outcome phải qua server Mock Partner guard. Personal consent checkbox trước
-phiên đầu, history giữ owner token; không nhầm consent report với consent xử lý.
+khi user yêu cầu kiểm tra và entry cần AI. Không dựng verdict/AI pipeline local, không gửi
+role/story/sample answer tự động. Payment outcome phải qua server Mock Partner guard. Không
+checkbox/notice consent hoặc AI_CONSENT screen trong demo; client gửi consent=true khi tạo
+phiên, partner_consent=false. Không coi flag là informed consent. History giữ owner token.
+Chat/Simulator fit visual viewport; dài thì scroll nội bộ, mobile Situation dialog dùng cùng
+sidebar node. Header compact <=55rem; dưới460px visible height thu còn một hàng. Integration
+ưu tiên B2B2C, API examples trong details; footer chỉ hiện trên Home/Integration. Review:
+docs/validation/MOBILE_DEMO_REFINEMENT.md. Không tự push/deploy thay đổi giao diện.
 Theo master hiện tại chỉ build/source checking/static screenshots; không suite/API/SQL/LLM run.
 Style authority/tokens/artwork và native architecture bên dưới vẫn áp dụng.
 

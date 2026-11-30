@@ -1,3 +1,26 @@
+[Audit luồng giao dịch](validation/TRANSACTION_FLOW_AUDIT.md) — nhãn người nhận, quyền ví,
+điểm kích hoạt ScamMind và ma trận kiểm chứng trên bản preview.
+
+[Ví demo và cảnh báo ba mức](validation/DEMO_WALLET_FLOW.md) — luồng chuyển tiền, bộ chọn hai cột và câu trả lời nhanh.
+
+[Motion và spacing](validation/MOTION_AND_SPACING_REFINEMENT.md): hover/background mới,
+section thoáng hơn và các mảng trắng–hồng giảm chênh lệch màu.
+
+[Landing chapters](validation/LANDING_CHAPTER_REFINEMENT.md): fix alignment problem-flow,
+chapter responsibility cùng tông; responsive VI/EN và reduced-motion visual review.
+
+[Assessment sidebar](validation/ASSESSMENT_SIDEBAR.md): đánh giá trực tiếp bên phải khi chat,
+nhóm nội dung gọn, bỏ accordion evidence; mobile giữ dialog và history drawer.
+
+[Demo copy clarity](validation/DEMO_COPY_CLARITY.md): một selector, plain-language scenario
+names, giải thích ví/đối tác/block, wallet facts rõ hơn và bỏ CTA cuối Home bị lặp.
+
+# Current local UI refinement — 2026-11-30
+
+[Mobile demo refinement](validation/MOBILE_DEMO_REFINEMENT.md): bỏ consent interstitial,
+Integration B2B2C, footer gọn, chat/phone fit visual viewport; build/lint và static browser
+review 11 kích thước. Source trên develop, chưa push/deploy; live vẫn main 7eaa876.
+
 # Current deployment — 2026-11-30
 
 Live: https://scammind.pacevant.live. Native systemd/Nginx/main đã deploy; real SQL/DeepSeek/SSE

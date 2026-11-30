@@ -1,20 +1,35 @@
+Landing visual refinement: problem-flow căn icon/heading/body theo grid rõ ràng; contribution
+chapter trắng/hồng nhẹ với hai responsibility panels cùng tông, list và dấu cộng. Mobile xếp dọc, dùng
+reveal/reduced-motion và lifecycle ambient hiện hữu. Nền drift/glint/icon hover không tham gia
+state; spacing section/Experience được nới, không đặt hai mảng sáng/tối sát nhau. Không đổi API/core/session/LLM.
+[Actual visual review](../validation/LANDING_CHAPTER_REFINEMENT.md).
+
 # Current product surface — 2026-11-30
 
 Giữ native shell/tokens/artwork/motion, theo master refocus và ADR-0015. Home lần lượt: hero
 bảo vệ quyết định, problem APP ngoài app, partner/Core contribution, context cards, cognitive
 loop5 bước, hai experiences và CTA. Không research/production metrics. Các context levels không
-là mục tiêu bắt buộc. Personal consent checkbox trước session đầu, reset ở New session;
-assessment details mở khi cần, chat message luôn mang hướng dẫn chính. Enter gửi/IME giữ nguyên.
+là mục tiêu bắt buộc. Personal gửi trực tiếp, không checkbox/notice consent trong demo;
+assessment hiện trực tiếp bên phải trên desktop, chat message luôn mang hướng dẫn chính. Enter gửi/IME giữ nguyên.
 
-Simulator9 scenarios: cards bên phải desktop, select mobile; phone recipient/amount/review,
-zero-LLM quick screen, partner warning, consent, adaptive interview/evidence, explanation,
+Simulator9 scenarios: một radio grid hai cột dùng chung desktop/mobile; phone amount với người nhận có sẵn/review,
+zero-LLM quick screen, partner warning, adaptive interview/evidence, explanation,
 decision, server-confirmed mock outcome. No hidden story to model. Draft stream không quyết
-định payment. Integration page mô tả thay Mock Partner bằng real partner, server-only key và
-entry/session/message contracts. API additions có trong API_CONTRACT, không fake engine local.
+định payment. Integration page ưu tiên B2B2C/trách nhiệm đối tác và thay Mock Partner bằng real
+partner. Technical reference thu gọn chứa key/entry/session/message contracts. API không đổi.
 
-Chỉ build/source review/static screenshots revision này; preview fixtures để xem entry layout,
-không AI verdict và không xác minh backend. Chi tiết COGNITIVE_DEFENSE_REVIEW.
-Phần responsive refinement cũ cuối tài liệu là lịch sử; selector/policy mới theo ADR-0015.
+Demo refinement mới: client gửi consent=true khi người dùng bắt đầu kiểm tra, không có screen
+xin consent riêng; partner_consent=false, conversation/evidence sharing vẫn có lựa chọn.
+Flag kỹ thuật không chứng minh informed consent; real partner vẫn theo API consent contract.
+Build/ESLint/static browser review ở 11 kích thước, không SQL/inference/API runtime. Xem
+[Responsive review](../validation/MOBILE_DEMO_REFINEMENT.md). Source mới chưa push/deploy;
+live main vẫn 7eaa876. Các số đo runtime trước đó chỉ có giá trị cho deployment tương ứng.
+
+Chat/Simulator dùng --app-height/--app-top từ visualViewport (resize/scroll qua một rAF;
+pinch zoom không kích hoạt reflow), fallback innerHeight/100dvh. Body chỉ khóa scroll ở route
+thao tác; messages/phone screen/sidebar tự scroll. Header <=55rem dùng hai hàng; visible height
+<460px dùng một hàng. Mobile phone bỏ bezel, chiếm toàn chiều rộng; Situation dialog giữ cùng
+sidebar node. Home/Integration cuộn trang bình thường và có footer mới ba cột, mobile hai cột.
 
 
 # Frontend ScamMind dành cho giám khảo
@@ -49,7 +64,11 @@ Empty state có bốn gợi ý nhập liệu và một ô chat. Người dùng k
 
 Khi gửi, bubble người dùng, trạng thái xử lý và mục lịch sử tạm xuất hiện ngay trước network request. Session được cấp ID/token qua 202. Client mở fetch SSE có Bearer token tới status URL; event text cập nhật bubble đang soạn sau mỗi câu đã kiểm tra, event done thay bằng result cuối. Structured result hiển thị trước final SQL save và client theo dõi persistence ở nền. JSON/polling 400ms là fallback khi không có SSE. Text đầu phụ thuộc model, SQL guards và sentence buffer. [ADR-0013](../decisions/0013-joint-streaming-long-context.md)
 
-Desktop có history trái và chat chính; assessment nằm dưới dạng details mở khi cần. Tablet cũng dùng assessment collapsible. Mobile có nút mở lịch sử, chat rồi assessment. Trạng thái xử lý phản ánh fetch đang chạy. AI unavailable giữ state đã nhận để người dùng gửi lượt mới có chủ đích. Rate limit, pending request, completion và deletion đều có trạng thái riêng.
+Desktop có history bên trái, chat giữa và assessment trực tiếp bên phải. <=68rem mở assessment
+qua dialog để chat đủ rộng. Mobile mở history
+bằng drawer và assessment qua nút Phân tích/dialog, không thêm hàng kéo dài trang. Composer luôn
+ở đáy vùng nhìn thấy. Trạng thái xử lý phản ánh fetch đang chạy. AI unavailable giữ state đã nhận
+để người dùng gửi lượt mới có chủ đích. Rate limit, pending request, completion và deletion giữ nguyên.
 
 Personal API bỏ report intelligence theo quyền hiện tại. Panel vẫn hiển thị decision, response guidance và evidence đã gửi. Chi tiết extraction, missing_information hoặc uncertainty chỉ có khi report hiện diện. OCR ảnh deferred và UI hướng dẫn chép nội dung sang text.
 
@@ -63,7 +82,7 @@ User report dùng `/outcome` và lưu ở server; thông báo “Đã tiếp nh�
 
 ## API và lỗi
 
-Session creation mở công khai và trả access_token một lần. Mọi read, message, outcome và delete gắn Bearer token. Simulator dùng /v1/demo/entry, signed receipt và /v1/demo/sessions sau consent, không tự gắn trusted partner context. Personal và Sandbox đi qua cùng middleware cho visitor/IP limits và cùng quota ngân sách AI. Vượt giới hạn hiển thị thông báo, kèm số giây chờ khi có Retry-After.
+Session creation mở công khai và trả access_token một lần. Mọi read, message, outcome và delete gắn Bearer token. Simulator dùng /v1/demo/entry, signed receipt và /v1/demo/sessions khi entry cần AI, gửi consent=true theo demo UX, không tự gắn trusted partner context. Personal và Sandbox đi qua cùng middleware cho visitor/IP limits và cùng quota ngân sách AI. Vượt giới hạn hiển thị thông báo, kèm số giây chờ khi có Retry-After.
 
 Nếu timeout hoặc lỗi kết nối làm trạng thái gửi chưa rõ, request_id được giữ lại và UI cho kiểm tra `/requests/{id}`. Complete áp dụng cached result, running tiếp tục poll đến deadline, not_found đọc lại session để đồng bộ revision. Các mã lỗi validation/rate limit trước lượt được giải phóng pending để người dùng sửa hoặc thử lại. Browser không tự gửi lại paid inference.
 
@@ -93,21 +112,24 @@ Busy admission 503/service_busy hoặc queue timeout giữ input, không tự PO
 
 Runtime palette/typography/composition hiện tại theo saved HTML do user cung cấp; Nunito700
 cho display, Be Vietnam Pro cho body. conversation-glass.webp là artwork riêng cho hero/empty
-state. Header CTA dùng routing hiện có và ẩn ở <=55rem. Không thay API/business flow.
+state. Header CTA dùng routing hiện có và hiện nay ẩn ở <=68rem để navigation không tràn. Không thay API.
 [Provenance/scope](../validation/SAVED_HTML_DESIGN_REVIEW.md); lần này chỉ build/visual review, không retest.
 
 ## Responsive và tinh gọn luồng demo
 
-Header fixed, body có offset và scrollbar gutter ổn định giữa route. Hero dùng svh và typography
-theo viewport; nội dung dưới fold xuất hiện một lần qua IntersectionObserver. History được đóng
-khung; bỏ privacy dialog và task timeline khỏi UI, API không đổi.
+Header fixed; trang đọc có scrollbar gutter ổn định, route chat/phone khóa outer scroll và dùng
+visual viewport. Hero dùng svh/fluid typography; nội dung dưới fold xuất hiện một lần qua
+IntersectionObserver. History được đóng khung; bỏ privacy dialog/task timeline, API không đổi.
 
-Simulator chỉ có một bộ chọn kịch bản dùng chung desktop/mobile, Làm lại, tình huống ngắn,
-phone và assessment khi có kết quả. Không còn Cấu hình hoặc Intelligence Monitor. Không đổi
-trigger/quyền chia sẻ/state machine/backend. Developers trình bày vị trí trong luồng ngân hàng/ví,
-POST session/messages, Bearer ownership, SSE/status recovery, mapping decision và lỗi. Request
-examples là tài liệu, không thực thi tự động hoặc giả lập partner production integration.
-[Phạm vi và bản render](../validation/UX_REFINEMENT.md).
+Simulator có sáu tình huống chính trong lưới hai cột, mỗi lựa chọn có tên và mô tả ngắn. Nút
+**Xem thêm tình huống** mở các fixture còn lại. Mobile dùng cùng danh sách trong dialog.
+Luồng vào thẳng bước nhập tiền, có thể đổi người nhận mẫu và xem nhãn trong bottom sheet.
+Owner-scoped session API dùng chung. Demo API tách payment-status, payment-review và payment-outcome
+để điều hướng theo quyền thanh toán hiện tại. Wallet actions ghim đáy khung. UI gửi technical consent
+flag khi mở hỗ trợ. [Luồng giao dịch chi tiết](SANDBOX_ARCHITECTURE.md)
+Developers ưu tiên B2B2C/ownership/ba bước kết nối, POST session/messages, Bearer/SSE/recovery,
+mapping decision/lỗi nằm trong details. Request examples là tài liệu, không tự thực thi.
+[Phạm vi và bản render mới](../validation/MOBILE_DEMO_REFINEMENT.md).
 
 Landing có ambient CSS và hover feedback theo yêu cầu. motion.js quản lý visibility/reduced-motion
 và pointer CSS variables, không tham gia state/transport. Đã gỡ control Tắt/Bật, hiệu ứng tự bật.
