@@ -1,5 +1,8 @@
 # Product MVP
 
+[ScamMind AI Context — một file tổng hợp](../SCAMMIND_AI_CONTEXT.md): nội dung UI, bốn tab demo,
+kiến trúc/runtime, API, data/configuration và giới hạn; dùng để cung cấp context cho AI khác.
+
 [Reference refinement](validation/REFERENCE_REFINEMENT.md): chọn lọc từ hai ảnh quét user cung cấp,
 accent typography và chapter layout, pointer verification motif riêng. Chỉ build/visual preview.
 
