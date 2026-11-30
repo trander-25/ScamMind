@@ -1,5 +1,8 @@
 # Product MVP ngày 2026-11-29
 
+Refinement chọn lọc từ hai ảnh quét: typography/chapter/CTA và pointer motif riêng ScamMind.
+Chỉ build/xem screenshot theo yêu cầu; xem docs/validation/REFERENCE_REFINEMENT.md.
+
 Product surface đã cập nhật theo yêu cầu: ảnh nền hero gốc, bỏ research chapter/manual control,
 phone fit viewport. Chỉ build và visual preview; xem docs/validation/PRODUCT_SURFACE.md.
 

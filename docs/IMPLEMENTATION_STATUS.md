@@ -1,5 +1,9 @@
 # ScamMind product status
 
+Landing refinement từ hai ảnh quét: Lora italic cho hai heading, chapter/CTA composition và
+pointer checkbox/link motif bounded8 nodes. Giữ các route/phone/backend, không thêm paper content.
+Build/screenshot normal/reduced và Việt–Anh; không test/inference. [Chi tiết](validation/REFERENCE_REFINEMENT.md).
+
 Product surface: hero dùng ảnh ribbon gốc, gỡ research chapter và manual motion control;
 phone tự fit viewport, nội dung cuộn bên trong. Đã build/xem screenshots, không test/inference.
 Backend không thay đổi hoặc khởi động lại trong lượt này. [Chi tiết](validation/PRODUCT_SURFACE.md).

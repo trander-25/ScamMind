@@ -95,3 +95,7 @@ và pointer CSS variables, không tham gia state/transport. Đã gỡ control T�
 Hero có background ribbon gốc; bỏ chapter giới thiệu paper. PhoneFrame cao theo viewport trừ
 header và toolbar đã đo, screen cuộn bên trong; observer chỉ cập nhật CSS, không đổi simulator
 state machine. [Phạm vi mới](../validation/PRODUCT_SURFACE.md).
+
+Reference refinement chỉ thay Landing: hai heading accent Lora italic, nhịp chapter/CTA composition
+và pointer verification signals. Pool8 nodes được tạo khi cần, dùng rAF pointer hiện có và WAAPI,
+không liên quan verdict/state/network. [Evidence và nguồn](../validation/REFERENCE_REFINEMENT.md).

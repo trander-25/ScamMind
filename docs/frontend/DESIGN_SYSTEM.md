@@ -44,6 +44,9 @@ hiện tại cho đọc hội thoại; chưa thêm dark theme hoặc nút theme 
 
 Body dùng Be Vietnam Pro tự host WOFF2, hai unicode subsets Latin/Vietnamese, ba weights **400/600/700**.
 Display dùng Nunito700, thêm hai WOFF2 Latin/Vietnamese theo OFL, thay cho font độc quyền của nguồn.
+Accent dùng Lora600 italic ở hai heading Landing, không dùng cho hero, body hoặc controls.
+Hai subsets Latin/Vietnamese tự host, tổng29.128 bytes; license tại media/OFL-Lora.txt.
+Lora tạo giọng chữ riêng thay vì mô phỏng chữ ký MoMo; không dùng synthetic italic.
 Đã bỏ 500/800 và bốn font files tương ứng; 600 dùng cho controls/emphasis, 700 cho wordmark/display.
 Không dùng synthetic bold. Preload regular Latin/Vietnamese, các weight còn lại tải theo nhu cầu.
 
@@ -99,7 +102,10 @@ chữ hoặc khung bấm theo chuột. Background gradient được dựng tĩnh
 animate transform/opacity. Hiệu ứng tự bật, không có nút Tắt/Bật hoặc icon video/play/pause.
 Dừng khi offscreen, hidden hoặc route khác; vẫn tôn trọng reduced-motion của hệ điều hành.
 Không có scroll-jacking,
-particle, WebGL hoặc video background. Chat/Simulator/Developers không thêm ambient motion.
+WebGL hoặc video background. Hero có thêm dấu xác minh/nút nối theo chuột: pool tối đa8 nodes,
+tối thiểu110ms/32px giữa hai lần phát, fade900ms, chỉ ở fine pointer và ngoài copy/CTA. Đây là
+trang trí aria-hidden, không biểu thị kết quả phân tích. Dừng/xóa khi rời hero, hidden, đổi route
+hoặc reduced-motion. Chat/Simulator/Developers không thêm ambient motion.
 Card giữ nguyên hitbox, hover tint/full border, heading/CTA dịch nhẹ, underline dưới chính CTA.
 Defense card có một glint khi hover; experience card đổi ánh sáng và icon, button có sweep/arrow.
 Loading dots/ring chỉ xuất hiện khi đang làm việc. `prefers-reduced-motion` tắt toàn bộ animation
@@ -113,6 +119,12 @@ Hero có background gốc `media/hero-ribbon.webp` tạo mới bằng imagegen: 
 vùng trái tối cho HTML heading/CTA, cover theo viewport; artwork conversation vẫn là layer riêng.
 Không nhúng chữ hoặc nút vào ảnh. Đã bỏ chapter giới thiệu paper khỏi trang chủ.
 [Nguồn asset và phạm vi](../validation/PRODUCT_SURFACE.md).
+
+Đối chiếu thêm hai screenshot TechDay/Careers do user cung cấp: duy trì nhịp nền trắng/hồng/mận,
+highlight riêng hàng ScamMind trong problem flow, nối các bước defense và CTA composition lệch
+1.15/.85. Card mô phỏng dùng lại ribbon gốc; card trợ lý nền trắng. Heading cuối đổi thành
+“Bắt đầu từ điều bạn cần.”; không thêm nội dung tuyển dụng/sự kiện hoặc claims mới.
+[Phạm vi và nguồn tham khảo](../validation/REFERENCE_REFINEMENT.md).
 
 [Component API](COMPONENTS.md) · [Performance](PERFORMANCE.md) ·
 [Actual verification](../validation/UI_SYSTEM_REVIEW.md).

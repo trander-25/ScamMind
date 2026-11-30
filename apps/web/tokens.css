@@ -95,6 +95,8 @@
   --duration-float: 7s;
   --duration-glint: 800ms;
   --duration-pointer: 650ms;
+  --duration-signal: 900ms;
+  --font-accent: 'Lora', Georgia, serif;
   --control-height: 2.75rem;
   --phone-width: 26rem;
   --phone-radius: 2.5rem;

@@ -1,5 +1,8 @@
 # Product MVP
 
+[Reference refinement](validation/REFERENCE_REFINEMENT.md): chọn lọc từ hai ảnh quét user cung cấp,
+accent typography và chapter layout, pointer verification motif riêng. Chỉ build/visual preview.
+
 [Product surface](validation/PRODUCT_SURFACE.md): background ảnh gốc, bỏ research chapter và
 nút Tắt hiệu ứng, phone fit viewport. Chỉ build/screenshot; chưa chạy lại test hoặc native backend.
 [Landing motion](validation/LANDING_MOTION.md) ghi đợt motion trước đó; reveal750/900ms giữ nguyên.

@@ -89,3 +89,9 @@ custom property, không reset chu kỳ lúc ra/vào viewport. Pointermove chỉ 
 hai CSS variables ở hero; không có rAF loop hoặc network request. Hiệu ứng luôn tự bật, đã gỡ
 #ambient-toggle và manual pause state; reduced-motion dừng spatial motion. Không có icon
 video/play/pause. Card hover dùng pseudo-element/inner content, giữ target đứng yên.
+
+HeroPointerSignal trong motion.js/landing.css dùng Web Animations API trên pool8 span tái sử
+dụng, không thư viện/canvas. Geometry là checkbox và hai node nối, không sao/mascot từ nguồn.
+Layer pointer-events:none và aria-hidden, không bắt click hoặc thêm tab stop. Không phát trên
+copy/CTA; mobile/reduced-motion giữ nội dung tĩnh. CSS duration được đọc đúng cả ms/s vì minifier
+có thể đổi900ms thành .9s. Không có animation loop JS hoặc request model cho hiệu ứng này.

@@ -32,3 +32,10 @@ Momo Trust, sponsor logos hoặc ảnh nhân sự từ snapshot.
 - hero-ribbon.webp: background mới riêng cho ScamMind, built-in imagegen ngày30/11/2026;
   không lấy từ MoMo. PNG gốc1817×866 được encode WebP quality82, 30.700 bytes. Prompt và
   provenance tại docs/validation/PRODUCT_SURFACE.md; original giữ ngoài repo dưới generated_images.
+
+- Lora600 italic Latin/Vietnamese: official Google Fonts CSS API, self-host WOFF2 tổng29.128 bytes.
+  License nguyên văn tại apps/web/media/OFL-Lora.txt, nguồn
+  https://github.com/google/fonts/blob/main/ofl/lora/OFL.txt. Không dùng Momo Trust/Signature.
+- Hai PNG quét TechDay/Careers do user cung cấp chỉ để xem bố cục/màu/typographic hierarchy,
+  giữ ngoài repo ở Downloads. Không đóng gói ảnh quét, nhân vật, rocket, dice, sponsor logo.
+  Pointer verification/link geometry là CSS mới riêng cho ScamMind, không trích hình sao từ nguồn.

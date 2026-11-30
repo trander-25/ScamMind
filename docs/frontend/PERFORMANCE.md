@@ -70,6 +70,10 @@ Artifacts ở local/design-system-review; metrics đã đối chiếu ở báo c
   có ambient18s/float7s, dừng offscreen/hidden/route khác, tự bật và không có control tắt theo yêu cầu.
   Vẫn giảm motion theo hệ điều hành. Không có continuous
   JavaScript animation loop; pointer updates coalesce một rAF, chỉ ở hero/fine pointer.
+- PointerSignal dùng pool8 nodes và Web Animations API, spacing>=32px và interval>=110ms,
+  duration900ms; cleanup theo cùng lifecycle hero. Không phát khi con trỏ đứng yên.
+- Lora italic600 chỉ cho accent heading Landing, tự host hai subsets tổng29.128 bytes;
+  không thêm preload hoặc font vào composer/controls. Chưa đo lại loading/FPS/field metrics.
 - Ảnh có reserved dimensions/aspect ratio, dùng WebP/AVIF, không lazy LCP content.
 - Code nặng chỉ tải khi mở feature; Promise loader deduplicate và có error/retry.
 - Mọi benchmark phải cùng điều kiện, lưu failure và không xóa chức năng để tăng điểm.
