@@ -1,11 +1,22 @@
-# ScamMind product MVP
+# ScamMind — Context-Adaptive Cognitive Defense
 
-ScamMind hỗ trợ làm rõ yêu cầu chuyển tiền trước giao dịch. Personal Protection và Fintech Sandbox
-chạy cùng API origin, mặc định một joint inference qua DeepSeek cho response và structured intelligence.
-Đã xác minh live HTTP/SSE, persistence và browser lifecycle. PostgreSQL database/runtime role đã provision. 47 targeted offline tests pass.
-[Production review](docs/validation/PRODUCTION_READINESS_REVIEW.md) ghi kết quả, latency và release gates.
+ScamMind giúp người dùng nhận diện sự thao túng và tự kiểm chứng quyết định tài chính.
+Mô hình B2B2C: cung cấp Engine/REST API cho ngân hàng, ví và nền tảng thanh toán; người dùng
+trải nghiệm trong ứng dụng đối tác. Đối tác giữ tài khoản, fraud detection và quyết định thanh toán.
 
-Website có bốn tab **Trang chủ**, **Trợ lý AI**, **Mô phỏng giao dịch** và **Developers**. Ví demo có điện thoại tương tác và bảy kịch bản, dùng chung API/Engine với Trợ lý AI. Monitor lấy state, evidence và timeline từ máy chủ. [Hướng dẫn demo](docs/DEMO_GUIDE.md) · [Frontend](docs/architecture/FRONTEND.md) · [Sandbox](docs/architecture/SANDBOX_ARCHITECTURE.md)
+Ba ranh giới: **Mock Partner demo-only → Integration API → ScamMind Core thực**. Personal Protection
+và Phone Simulator dùng chung Core/JointTurn, không hai AI pipelines. Normal/quick screen zero LLM;
+khi cần AI và user consent mới mở phiên. Partner hard block không thể bị AI mở chặn.
+
+Bốn tab **Trang chủ**, **Kiểm tra an toàn**, **Mô phỏng giao dịch**, **Tích hợp**, VI/EN.
+Nine synthetic scenarios; không copy PII/assets MoMo và không hardcode AI verdict.
+[Demo](docs/DEMO_GUIDE.md) · [Architecture](docs/architecture/SYSTEM_ARCHITECTURE.md) ·
+[ADR-0015](docs/decisions/0015-cognitive-defense-partner-boundary.md) · [AI context](SCAMMIND_AI_CONTEXT.md).
+
+Revision refocus: source lint/type checking + frontend build/static screenshots, **chưa xác minh
+API/SQL/AI hoặc test suite trên code mới**, không deploy/push. Startup từng SQL timeout; xem
+[review và acceptance pending](docs/validation/COGNITIVE_DEFENSE_REVIEW.md). Số test/live samples
+ở các report cũ chỉ áp dụng revision cũ, không chứng nhận chất lượng/production của refactor này.
 
 ```powershell
 uv sync --locked --extra product

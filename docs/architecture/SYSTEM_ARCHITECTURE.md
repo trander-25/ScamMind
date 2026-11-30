@@ -1,100 +1,111 @@
 # Kiến trúc product hiện tại
 
-## Hardening cập nhật ngày 2026-11-29
+Current boundary configuration: `DEMO_ENABLED=false` không đăng ký /v1/demo/* và không
+import/khởi tạo Mock Partner module; Personal/partner REST + Core vẫn được đăng ký độc lập.
+Default true cho website demo hiện tại. Không đổi `.env`; restart process để áp cấu hình.
+Đây là source separation, chưa thực hiện runtime acceptance của chế độ tắt demo.
+SSE draft nay lọc explicit payment guarantee/authorize/unblock bằng cùng regex reconciliation;
+partner blocked có prefix giữ block. Guardrail heuristic, không bảo đảm ngữ nghĩa mọi câu.
 
-ADR-0010 bổ sung checkpoint input, State.processing, recovery lease 120 giây, guarded save và
-owner-scoped request status. Quota scopes/reservation được cập nhật atomic trong SQL transaction,
-global concurrency dùng row lock/usage lease, unknown usage giữ conservative reservation.
-App có deadline HTTP 110s, AI turn 85s, inference 35s, DB/pool 5s. Không tự retry paid requests từ UI.
-Visitor cookie được ký HMAC, kết hợp IP/session limits. Body cap áp dụng actual bytes, kể cả chunked.
-Readiness offload DB và dùng DeepSeek metadata probe cache 60s. Retention purge batch 100 mỗi phút.
-Production factory yêu cầu real PostgreSQL/TLS/AI credentials và chặn custom provider/store injection.
+2026-11-30. Source of truth cho refocus: [ADR-0015](../decisions/0015-cognitive-defense-partner-boundary.md).
+Code đã thay đổi; chưa chạy API/SQL/DeepSeek hoặc test suite trên revision này.
 
-Context coverage optional có bốn nhóm với exact source spans, code tính completeness. State cũ
-không có coverage vẫn được load theo fields đã lưu. Policy version 1.1. amount chưa cung cấp là null.
-Thông báo assistant có source llm hoặc decision_policy. UI giữ owner token/pending ID từng phiên
-trong localStorage, khôi phục sau reload và không tự điền transaction amount cho Personal.
+## Context-Adaptive Cognitive Defense Engine
 
-Kiến trúc hardening và verification xem ADR-0010 và production readiness review.
-Native deployment là hướng vận hành.
+ScamMind là B2B2C: ngân hàng/ví tích hợp engine qua REST; người dùng trải nghiệm trong app đối tác.
+Sandbox chứng minh tích hợp bằng dữ liệu synthetic. USP là adaptive cognitive defense: giúp người
+dùng nhận ra thao túng, xem lại căn cứ tin và tự kiểm chứng, không thay quyết định của ngân hàng.
+
+| Ranh giới | Sở hữu | Không sở hữu |
+| --- | --- | --- |
+| Mock Partner / Phone | Synthetic accounts, balance, recipient/risk/policy inputs, demo outcome | Banking infrastructure thật, AI Engine riêng |
+| Integration API | Context input, defense sessions, guidance/intelligence output, ownership guards | Payment execution/authorization |
+| ScamMind Core | Context, Fast Path, JointTurn, Intelligence/Defense roles, grounding, policy, safety, session persistence | Balance, blacklist, fraud detector, payment processing |
+| External partner | Accounts, recipient intelligence, monitoring/scoring, fraud detection, authorization, mandatory controls và final payment decision | Không chuyển các trách nhiệm này sang Core |
+
+Core không import apps hoặc research implementations. Không paper-to-paper dependency. Native process,
+FastAPI + vanilla web + SQLAlchemy/psycopg PostgreSQL + existing DeepSeek HTTPX provider giữ nguyên.
 
 ```mermaid
 flowchart TD
-    Web[Personal / Sandbox] --> API[FastAPI / ownership / memory rate limit]
-    API --> Checkpoint[SQL create / claim / input checkpoint]
-    Checkpoint --> Mode{orchestration_mode}
-    Mode -->|joint default| Joint[One JointTurn inference]
-    Mode -->|sequential| Seq[Intelligence then Defense]
-    Joint --> Gateway[DeepSeekGateway / atomic SQL budget]
-    Seq --> Gateway
-    Gateway --> DeepSeek[DeepSeek real API / thinking disabled]
-    DeepSeek --> Draft[Message prefix / sentence safety]
-    Draft --> SSE[Owner-scoped SSE text]
-    SSE --> Web
-    DeepSeek --> Structured[JSON schema / audited extra metadata adapter]
-    Structured --> Grounding[Exact excerpts and evidence IDs]
-    Grounding --> Policy[Deterministic policy / final safety]
-    Policy --> Result[Final result / SSE done]
-    Result --> Web
-    Result --> SQL[Background state and replay save]
-    Gateway --> Usage[Background settlement / tracked shutdown]
+    Personal[Personal Protection / user asks] --> Sessions[Shared session and turn API]
+    Mock[Mock Partner / signed synthetic context] --> Entry[Entry policy / no LLM]
+    Partner[Authenticated external partner backend] --> Entry
+    Entry --> Fast[NOT_REQUIRED / QUICK_SCREEN / SCREEN_COMPLETE]
+    Entry -->|intervention needed / consent| Sessions
+    Sessions --> Claim[SQL create / claim / input checkpoint]
+    Claim --> Joint[Default one JointTurn inference]
+    Joint --> Gateway[Provider / atomic SQL budget]
+    Gateway --> AI[DeepSeek real inference when invoked]
+    AI --> Draft[Sentence safety / owner-scoped SSE draft]
+    AI --> Validation[Schema / exact evidence grounding]
+    Validation --> Policy[Deterministic advisory policy v2]
+    Policy --> Final[Response reconciliation / final safety / SSE done]
+    Final --> Save[Background SQL state and replay save]
+    Final --> Client[User guidance / optional report]
+    Client --> Payment[Partner owns payment decision]
 ```
 
-Store.claim so sánh revision bằng atomic update trước paid calls. Chỉ một request có thể chiếm
-revision. Request key và fingerprint bảo vệ replay. Completed replay trả snapshot cũ, không gọi
-model. Crash giữ checkpoint và request running. Khi owner load sau lease, recovery hoàn tất request
-với lỗi interruption đã lưu. Caller có thể gửi lượt mới có chủ đích, không tự retry paid inference.
+## Context và intervention
 
-State JSON bao gồm input, evidence, messages, questions, intelligence, decision, response và timeline.
-Evidence lưu source type/reference, exact content đã redacted, verification unverified. Không có
-automatic independent verification. Product không gọi payment API. Mandatory warning giữ high
-risk pause ngay cả khi model không tìm thấy signal bổ sung.
+Entry policy không gọi provider hoặc tạo session. Với default memory rate limiter, entry request
+không có SQL work; startup/readiness và optional database rate backend vẫn có SQL dependency.
+Hard block/control trước skip/purpose choice. Optional routine choice kết thúc screen, không là
+whitelist safety. Có free text/purpose thì cần adaptive assessment thay vì keyword safety verdict.
 
-Context LIMITED khi chưa biết purpose và không có external conversation, PARTIAL khi đã có một
-phần nội dung, FULL khi có đủ purpose/request/requester/circumstances với grounded excerpts.
-State cũ thiếu context_coverage dùng purpose_known/sufficient_context. Đây là project heuristic
-dựa trên structured extraction, chưa là coverage classifier được đánh giá độc lập.
+Sau consent, mỗi user turn dùng chung Engine; không background interview hoặc inference loop.
+Intelligence/Defense là hai logical roles trong một JointTurn mặc định; sequential hai calls còn
+là cấu hình đối chiếu. Không thêm call intent classifier/safety judge/strategy selector.
 
-Stop khi user end/decline hoặc đạt giới hạn turns; policy terminal là advisory và chat vẫn mở.
-Mỗi lần gửi tạo một
-tracked task; không có vòng lặp inference tự chạy. Joint mode mặc định dùng một call; sequential
-là phương án đối chiếu hai calls. Streaming không tự retry paid call sau khi mở stream. Budget
-reserve trước từng attempt. LLM_MAX_INPUT_BYTES=262144 giới hạn serialized input theo UTF-8 bytes.
-Giữ đủ evidence ID/type/content và ba assistant messages gần nhất; không nhân đôi user history.
-Vượt bound trả context_limit, không âm thầm cắt evidence. Text/external_conversation nhận tối đa
-64.000 ký tự mỗi field, body tối đa 512KiB. Summaries/retrieval nâng cao còn planned.
+LIMITED/PARTIAL/FULL là heuristic completeness của evidence về purpose/request/requester/circumstances,
+không là risk level hoặc mục tiêu phải đạt. FULL cần grounded coverage, không đếm lượt. Chỉ
+ASK_CONTEXT khi có clarification_needed + reason + missing_information. Transfer request, amount,
+new recipient, missing context/decline không tự nâng risk. Credential request hoặc urgent+financial
+cues => PAUSE_AND_VERIFY; grounded meaningful cues => RECOMMEND_VERIFICATION. Partner controls
+được giữ nhưng không tự gán high cognitive risk. Không cần hỏi thêm => NO_ADDITIONAL_WARNING,
+không xác nhận an toàn. Stop/decline/turn cap kết thúc hỏi, không hủy partner control.
 
-Rate limit một worker mặc định ở RAM, 60 mutations/visitor/session/phút và 600/IP/phút;
-RATE_LIMIT_BACKEND=database giữ phương án SQL. AI money/concurrency budget luôn ở SQL. Production
-startup warm ba connections. Final save và usage settlement chạy nền, drain khi shutdown.
-[ADR-0013](../decisions/0013-joint-streaming-long-context.md) ghi boundary và giới hạn.
+CognitiveContext gồm stated purpose/relationship/trust/benefit/pressure/threat/secrecy/verification,
+mỗi finding trỏ exact excerpt/evidence ID. Unknown bỏ trống; unresolved assumptions giữ bất định.
+Không suy đoán personality, bệnh lý hoặc dễ bị lừa. Quotes chưa là verified facts.
 
-## Interactive tasks và deferred final save
+Intervention library EXTENSION gồm 10 guidance strategies; policy lựa chọn context acquisition,
+pause, verification, abstention hoặc escalation. Reconciliation bổ sung grounded trust reflection/
+alternative framing khi có căn cứ, kiểm câu authorize/guarantee và giữ block. Các strategy khác
+là prompt guidance, chưa có selector/đánh giá độc lập. Regex/prompt không phải semantic proof.
 
-Frontend chọn `Prefer: respond-async`. InteractiveSessions giữ owner-scoped cache và trả 202
-để client nhận phiên/trạng thái trước khi SQL write hoàn tất. Engine callback publish kết quả
-trước final save; GET status trả result và persistence pending/saved/failed. Input checkpoint,
-claim và ngân sách vẫn được xác nhận trước inference. Lượt sau chờ save của lượt trước để giữ
-thứ tự. Deletion và graceful shutdown drain tracked tasks.
+## Contracts, storage và payment boundary
 
-Cache có giới hạn 96 session, TTL mặc định 300 giây, kiểm tra retention deadline. Chỉ dùng một
-native worker. Forced kill có thể làm mất dữ liệu chưa commit; SQL recovery vẫn dùng checkpoint
-và lease. Không có durable task queue hoặc multi-worker coordination. [ADR-0012](../decisions/0012-interactive-background-persistence.md)
+PartnerContext server-owned độc lập recipient_status; mode partner chỉ qua authenticated endpoint.
+Demo policy đến signed fixture receipt, không browser flags. Outcome guard thuộc Mock Partner,
+không Core. Đối tác thật tự authorizes/executes; Core chỉ advisory, không gỡ block hoặc quản lý ví.
+Consent processing/storage và partner report sharing tách riêng. Public response bỏ intelligence
+trong Personal hoặc khi chưa partner_consent. Owner token vẫn bảo vệ mọi session resource.
 
-## VPS/cache profile — ADR-0014
+SQL schema v1 không đổi: state JSON thêm partner_context/cognitive_context/strategy/operational_metrics.
+Messages, evidence, decision, response, timeline, outcome, request replay và usage vẫn thật khi runtime
+hoạt động. Không financial tables. Fast-path demo không giữ transcript/session/outcome trong DB.
+Retention/deletion/redaction như security docs; processing và final persistence là hai trạng thái khác.
 
-Claim revision/request và input checkpoint hiện atomic trong cùng transaction; checkpoint()
-riêng chỉ giữ compatibility. Final save không lặp update replay. Global reserve mutex được giữ
-trước statement đọc active count để có fresh snapshot; session check/count được gộp an toàn.
-System prompt/schema cache là immutable, không chứa session data; user verdict không cache chung.
-Joint input ở lượt sau kèm previous_assessment cùng phiên, cần đối chiếu lại evidence/corrections;
-memory không là nguồn xác minh độc lập và không chia sẻ giữa sessions.
-Owner GET backfill session cache, TTL/ownership/retention giữ nguyên. RAM giữ hai recent results,
-replay cũ đọc SQL. Serialized payload target 64MiB/96 sessions; pending output được bảo toàn.
+## Latency, resource và reliability boundary
 
-Admission tối đa 6 active/12 waiting, slot timeout 15s; release AI slot khi có result để final save
-chạy song song. SQL pool 3+2, provider semaphore 6, one Uvicorn worker. Quarantine optional invalid
-hypotheses và canonicalize unique case-only source spans có audit; core grounding vẫn strict.
-Policy terminal là advisory completion, end/decline/turn cap mới đóng session. Xem
-[ADR-0014](../decisions/0014-vps-cache-and-chat-experience.md) và
-[VPS evaluation](../validation/VPS_DEMO_REVIEW.md). Chưa có distributed cache/job queue.
+Giữ ADR-0012/0013/0014: session 202 ID/token trước final create save, bounded RAM cache 96 sessions /
+target64MiB TTL300s, one worker, queue6 active/12 waiting/15s, SQL pool3+2. Paid inference vẫn đợi
+durable claim/checkpoint/budget reservation, không bỏ guard để tăng UX. Final result publish trước
+final save; client theo persistence, graceful shutdown drain. Forced kill có thể mất pending data.
+
+Streaming message-first JSON, sentence filter, final schema/grounding/safety; draft có thể bị rút
+khi final fail, không dùng để bật payment controls. Không tự retry paid streaming. Idempotent
+request ID + revision arbitration + persisted replay ngăn call lặp; retry user có chủ đích.
+
+Text/external_conversation tối đa64k ký tự mỗi field, serialized model input256KiB, body512KiB,
+không âm thầm cắt evidence. Recent3 assistant messages và previous_assessment giữ context, không
+biến nhận định trước thành evidence. System prompt cache process-local, không cache kết luận cross-user.
+
+Giữ model/key/DSN/rate/budget hiện hữu: DeepSeek flash, joint2048 output tokens, thinking disabled;
+35s provider/85s turn/110s HTTP deadlines. Memory limits60 visitor/session và600 IP mutations/min,
+budget/concurrency SQL atomic. Không benchmark hoặc tuning số mới trong đợt này.
+
+VPS mục tiêu2vCPU/3GB/30GB/200Mbps ở VN/SG, DB US East có latency liên vùng. Chưa có host deploy;
+native startup từng SQL timeout. Revision này không chứng nhận production readiness; cần controlled
+runtime acceptance, provider quality và partner tenant/auth review trước rollout.

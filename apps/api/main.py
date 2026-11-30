@@ -1,5 +1,6 @@
 import asyncio
 import hashlib
+import hmac
 import json
 import secrets
 import time
@@ -19,6 +20,7 @@ from starlette.responses import Response
 
 from pipelines.scammind.config import Settings
 from pipelines.scammind.engine import Engine
+from pipelines.scammind.entry import EntryInput, EntryResult, resolve_entry
 from pipelines.scammind.gateway import DeepSeekGateway
 from pipelines.scammind.safety import redact
 from pipelines.scammind.schemas import AnalyzeInput, Evidence, SessionInput, State, TurnInput
@@ -242,8 +244,7 @@ def create_app(
         202: {"description": "Accepted with Prefer: respond-async; processing pending"}
     }
 
-    @app.post("/v1/sessions", status_code=201, responses=async_response)
-    async def create(payload: SessionInput, prefer: str = Header(default="")) -> Any:
+    async def start_session(payload: SessionInput, prefer: str) -> Any:
         if not payload.consent:
             raise HTTPException(422, "ai_processing_consent_required")
         if payload.mode == "personal" and (
@@ -269,6 +270,100 @@ def create_app(
             )
         token = await asyncio.to_thread(database.create, state)
         return {"state": public(state), "access_token": token}
+
+    @app.post("/v1/sessions", status_code=201, responses=async_response)
+    async def create(payload: SessionInput, prefer: str = Header(default="")) -> Any:
+        if payload.partner_context is not None or payload.mode == "partner":
+            raise HTTPException(403, "trusted_partner_context_requires_server_adapter")
+        return await start_session(payload, prefer)
+
+    async def partner_auth(x_partner_key: str = Header(default="")) -> None:
+        expected = settings.partner_api_key.get_secret_value()
+        if not expected:
+            raise HTTPException(503, "partner_integration_not_configured")
+        if not hmac.compare_digest(expected, x_partner_key):
+            raise HTTPException(401, "partner_authentication_required")
+
+    @app.post("/v1/partner/entry", response_model=EntryResult, dependencies=[Depends(partner_auth)])
+    async def partner_entry(payload: EntryInput) -> EntryResult:
+        payload.partner_context.source = "authenticated_partner"
+        return resolve_entry(payload)
+
+    @app.post(
+        "/v1/partner/sessions",
+        status_code=201,
+        responses=async_response,
+        dependencies=[Depends(partner_auth)],
+    )
+    async def partner_session(payload: SessionInput, prefer: str = Header(default="")) -> Any:
+        if payload.partner_context is None:
+            raise HTTPException(422, "partner_context_required")
+        payload.mode = "partner"
+        payload.partner_context.source = "authenticated_partner"
+        payload.partner_context.warning_message = redact(payload.partner_context.warning_message)
+        return await start_session(payload, prefer)
+
+    if settings.demo_enabled:
+        # Optional demo-only adapter. Core and authenticated partner routes do not import it.
+        from .mock_partner import (
+            DemoEntryInput,
+            DemoOutcomeInput,
+            DemoSessionInput,
+            MockPartnerAdapter,
+            scenarios,
+        )
+
+        mock_partner = MockPartnerAdapter(cookie_secret)
+
+        @app.get("/v1/demo/scenarios")
+        async def demo_scenarios() -> dict[str, Any]:
+            return {"source": "synthetic_partner_fixtures", "scenarios": scenarios()}
+
+        @app.post("/v1/demo/entry")
+        async def demo_entry(payload: DemoEntryInput) -> Any:
+            try:
+                return mock_partner.entry(payload)
+            except ValueError as exc:
+                raise HTTPException(422, "invalid_demo_entry_or_receipt") from exc
+
+        @app.post("/v1/demo/sessions", status_code=201, responses=async_response)
+        async def demo_session(payload: DemoSessionInput, prefer: str = Header(default="")) -> Any:
+            try:
+                value = mock_partner.session(payload)
+            except ValueError as exc:
+                raise HTTPException(422, "invalid_demo_consent_or_receipt") from exc
+            return await start_session(value, prefer)
+
+        @app.post("/v1/demo/payment-outcome")
+        async def demo_outcome(
+            payload: DemoOutcomeInput, authorization: str = Header(default="")
+        ) -> Any:
+            state = await owned(payload.session_id, authorization) if payload.session_id else None
+            if state is not None:
+                state = await interactive.durable_state(
+                    state, authorization.removeprefix("Bearer ")
+                )
+            try:
+                result = mock_partner.outcome(payload, state)
+            except ValueError as exc:
+                raise HTTPException(409, "demo_payment_control_not_satisfied") from exc
+            if state is not None and state.status == "active":
+                request_id = "demo-outcome-" + secrets.token_hex(12)
+                await interactive.submit(
+                    state,
+                    authorization.removeprefix("Bearer "),
+                    TurnInput(
+                        revision=state.revision,
+                        request_id=request_id,
+                        end_session=True,
+                        text=json.dumps(result, ensure_ascii=False),
+                    ),
+                    outcome=True,
+                )
+                result["outcome_status_url"] = (
+                    f"/v1/sessions/{state.session_id}/requests/{request_id}"
+                )
+            return result
 
     @app.get("/v1/sessions/{session_id}")
     async def get_session(state: Annotated[State, Depends(owned)]) -> dict[str, Any]:

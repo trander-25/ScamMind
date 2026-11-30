@@ -1,3 +1,33 @@
+# Git/release/deployment rule — user authorization 2026-11-30
+
+User đã yêu cầu commit/push refocus lên develop, merge vào main và deploy main lên VPS
+103.77.243.59, domain scammind.pacevant.live. Được dùng local .env để tạo runtime environment
+trên VPS, chạy native/systemd, dùng lại Nginx, tắt website/service PaceVant cũ nhưng giữ source/
+configuration để rollback. Được smoke nhỏ thực tế để xác minh deployment; không benchmark/load test.
+Authorization này supersede no-push/no-deploy/no-runtime của đợt refocus trước cho lần deploy này.
+
+**Quy tắc lâu dài:** khi user yêu cầu push code, commit/push develop rồi merge và push main.
+Main là deployment branch. Không auto-deploy khi push/merge, không auto-pull/restart trên VPS.
+Chỉ SSH pull main và cập nhật deployment khi user yêu cầu deploy/redeploy rõ ràng. Không Docker.
+Không commit secrets; SSH credentials ở ignored local/deploy/.env.vps, product env local .env,
+runtime env server /etc/scammind/runtime.env. Không in values hoặc đưa credentials vào Git URL/log.
+Xem docs/deployment/GIT_RELEASE_WORKFLOW.md và NATIVE_DEPLOYMENT.md.
+
+# Product refocus ngày 2026-11-30 — current scope
+
+Master Product Refocus + strict B2B2C addendum supersede các instruction visual-only cũ khi
+chúng mâu thuẫn. Theo ADR-0015: Mock Partner demo-only (server JSON fixtures, HMAC receipt),
+Integration API, ScamMind Core. Không financial database/fraud detector/payment engine.
+Payment status độc lập receiver status, partner hard block không bị AI/browser thay đổi.
+Hai UI chung Core/JointTurn. Normal/quick screen zero LLM, không mở AI session; consent rõ
+trước AI processing/storage, report sharing riêng. Không đưa role/hidden story/truth vào LLM.
+Source docs: architecture/SYSTEM_ARCHITECTURE.md, SANDBOX_ARCHITECTURE.md và API_CONTRACT.md.
+Revision này chỉ frontend build, source lint/type checking và static authoring screenshots;
+không test suite mới/cũ, SQL/paid inference, benchmark, provisioning/reset, quota reset, đổi
+key/model/DSN, deploy, đổi nhánh hoặc push. Giữ develop và `.env`. Review/acceptance pending:
+docs/validation/COGNITIVE_DEFENSE_REVIEW.md. Không báo production/live validated từ static preview.
+
+
 # UI task ngày 2026-11-30
 
 Visual authority hiện tại: docs/validation/SAVED_HTML_DESIGN_REVIEW.md + docs/frontend/DESIGN_SYSTEM.md.

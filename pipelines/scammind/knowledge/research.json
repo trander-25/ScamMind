@@ -1,22 +1,118 @@
 {
-  "version": "1.0",
+  "version": "2.0",
   "provenance": "EXTENSION",
   "scope": "Product adaptation. Qualitative, uncalibrated. No research performance claims.",
   "sources": [
-    {"id":"CASE","reference":"arXiv:2508.19932","locator":"System Architecture, Information Extractor","application":"Separate interview and schema-guided intelligence; reassess each turn in this extension."},
-    {"id":"SCRIPTMIND","reference":"2026.eacl-industry.2","locator":"Crime Script Inference Task","application":"Prompt-based crime script hypotheses grounded in observed content; no fine-tuning equivalence."},
-    {"id":"PreScam","reference":"arXiv:2605.12243","locator":"Scam progression task","application":"Qualitative progression with insufficient_context status; no calibrated prediction."},
-    {"id":"Alignment","reference":"arXiv:2604.23973","locator":"Multi-level alignment, cognitive hints","application":"Reflective verification questions, qualitative conversation assessment. Original alignment algorithms are outside product runtime."},
-    {"id":"APP","reference":"Federal Reserve Bank of Kansas City, Ying Lei Toh, 2024-11-15","locator":"Measures pp.4–6","application":"Independent verification and proportionate intervention before payment."},
-    {"id":"FraudRecon","reference":"Henryhe09/FraudRecon@2a7ce10509784661fa1f48a73c4761a7b77192b0","locator":"docs/ARCHITECTURE.md, bench/configs/eval_tasks.yaml","application":"T1–T5 task decomposition and evidence-source links. Independent implementation; upstream license unspecified."}
+    {
+      "id": "CASE",
+      "reference": "arXiv:2508.19932",
+      "locator": "System Architecture, Information Extractor",
+      "application": "Separate interview and schema-guided intelligence; reassess each turn in this extension."
+    },
+    {
+      "id": "SCRIPTMIND",
+      "reference": "2026.eacl-industry.2",
+      "locator": "Crime Script Inference Task",
+      "application": "Prompt-based crime script hypotheses grounded in observed content; no fine-tuning equivalence."
+    },
+    {
+      "id": "PreScam",
+      "reference": "arXiv:2605.12243",
+      "locator": "Scam progression task",
+      "application": "Qualitative progression with insufficient_context status; no calibrated prediction."
+    },
+    {
+      "id": "Alignment",
+      "reference": "arXiv:2604.23973",
+      "locator": "Multi-level alignment, cognitive hints",
+      "application": "Reflective verification questions, qualitative conversation assessment. Original alignment algorithms are outside product runtime."
+    },
+    {
+      "id": "APP",
+      "reference": "Federal Reserve Bank of Kansas City, Ying Lei Toh, 2024-11-15",
+      "locator": "Measures pp.4–6",
+      "application": "Independent verification and proportionate intervention before payment."
+    },
+    {
+      "id": "FraudRecon",
+      "reference": "Henryhe09/FraudRecon@2a7ce10509784661fa1f48a73c4761a7b77192b0",
+      "locator": "docs/ARCHITECTURE.md, bench/configs/eval_tasks.yaml",
+      "application": "T1–T5 task decomposition and evidence-source links. Independent implementation; upstream license unspecified."
+    },
+    {
+      "id": "MentalStates",
+      "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9317489/",
+      "locator": "2.5.2, 3, 4 (primary indexed excerpts)",
+      "application": "Context relevance and concrete verification; no psychological diagnosis."
+    },
+    {
+      "id": "APP-CTA",
+      "reference": "https://www.nottingham.ac.uk/cedex/documents/papers/cedex-discussion-paper-2023-08.pdf",
+      "locator": "2023-08-05 abstract (primary indexed)",
+      "application": "Action-oriented journey design, no reproduced effect size."
+    },
+    {
+      "id": "SMSWarnings",
+      "reference": "10.1109/SP63933.2026.00200",
+      "locator": "CMU CUPS bibliography only; full text unavailable",
+      "application": "Bibliographic reference only; no method/result attribution."
+    },
+    {
+      "id": "ScamPilot",
+      "reference": "https://arxiv.org/html/2601.22426v1",
+      "locator": "Abstract, component structure",
+      "application": "Reflection and actionable verification guidance, not scam-agent simulation/training."
+    }
   ],
   "product_signal_mapping": [
-    {"product":"time_pressure","upstream":"urgency_creation","relation":"broader_product_label","source":"FraudRecon ndrr/annotation/signal_rules.txt"},
-    {"product":"impersonation","upstream":["impersonate_ecommerce_cs","impersonate_bank_finance","impersonate_gov_law","impersonate_leader","impersonate_acquaintance","impersonate_military","impersonate_expert"],"relation":"lossy_grouping","source":"FraudRecon ndrr/annotation/signal_rules.txt"},
-    {"product":"upfront_payment","upstream":["deposit_excuse","unfreeze_fee_excuse","upgrade_fee_excuse","tax_fee_excuse"],"relation":"partial_many_to_one","source":"FraudRecon ndrr/annotation/signal_rules.txt"}
+    {
+      "product": "time_pressure",
+      "upstream": "urgency_creation",
+      "relation": "broader_product_label",
+      "source": "FraudRecon ndrr/annotation/signal_rules.txt"
+    },
+    {
+      "product": "impersonation",
+      "upstream": [
+        "impersonate_ecommerce_cs",
+        "impersonate_bank_finance",
+        "impersonate_gov_law",
+        "impersonate_leader",
+        "impersonate_acquaintance",
+        "impersonate_military",
+        "impersonate_expert"
+      ],
+      "relation": "lossy_grouping",
+      "source": "FraudRecon ndrr/annotation/signal_rules.txt"
+    },
+    {
+      "product": "upfront_payment",
+      "upstream": [
+        "deposit_excuse",
+        "unfreeze_fee_excuse",
+        "upgrade_fee_excuse",
+        "tax_fee_excuse"
+      ],
+      "relation": "partial_many_to_one",
+      "source": "FraudRecon ndrr/annotation/signal_rules.txt"
+    }
   ],
   "guidance": [
-    {"task":"intelligence","text":"Always preserve benign explanations. Separate claims, exact observed excerpts, hypotheses and independent verification. Unknown recipients and missing context alone do not establish risk."},
-    {"task":"conversational","text":"Ask about purpose only if unknown. Explain material gaps. Offer a protective pause when justified and independent verification through a previously known channel. Respect refusal and stopping."}
+    {
+      "task": "intelligence",
+      "text": "Always preserve benign explanations. Separate claims, exact observed excerpts, hypotheses and independent verification. Unknown recipients and missing context alone do not establish risk."
+    },
+    {
+      "task": "conversational",
+      "text": "Ask about purpose only if unknown. Explain material gaps. Offer a protective pause when justified and independent verification through a previously known channel. Respect refusal and stopping."
+    },
+    {
+      "task": "intelligence",
+      "text": "Separate stated purpose, trust, expected benefit and pressure from psychological diagnosis. Every cognitive Finding requires an exact supplied excerpt and evidence ID. Missing information is not risk; mark clarification_needed only for a material gap with a reason."
+    },
+    {
+      "task": "conversational",
+      "text": "Make a warning relevant to the stated circumstances and offer a concrete independent-verification action. Preserve ordinary explanations and respect refusal. Never infer successful fraud prevention from a demo outcome. Partner controls remain partner-owned."
+    }
   ]
 }

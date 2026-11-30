@@ -1,3 +1,14 @@
+# Product refocus 2026-11-30
+
+Bốn tab: Trang chủ / Kiểm tra an toàn / Mô phỏng giao dịch / Tích hợp, VI/EN.
+Simulator fetch server fixtures, đi qua /v1/demo/entry + signed receipt rồi /v1/demo/sessions
+khi user consent. Không dựng verdict/AI pipeline local, không gửi role/story/sample answer
+tự động. Payment outcome phải qua server Mock Partner guard. Personal consent checkbox trước
+phiên đầu, history giữ owner token; không nhầm consent report với consent xử lý.
+Theo master hiện tại chỉ build/source checking/static screenshots; không suite/API/SQL/LLM run.
+Style authority/tokens/artwork và native architecture bên dưới vẫn áp dụng.
+
+
 # Frontend implementation rules
 
 Đọc docs/frontend/DESIGN_SYSTEM.md, COMPONENTS.md, PERFORMANCE.md và docs/architecture/FRONTEND.md

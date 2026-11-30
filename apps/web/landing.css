@@ -64,7 +64,7 @@
 .loop-section { isolation: isolate; overflow: hidden; color: var(--hero-ink); background: var(--stage-background); }
 .loop-section::before { background: radial-gradient(ellipse at 80% 15%, color-mix(in srgb, var(--brand) 35%, transparent), transparent 60%); animation-direction: alternate-reverse; }
 .loop-section h2 { max-width: 23ch; text-align: center; margin-inline: auto; }
-.defense-loop { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-4); list-style: none; padding: 0; margin: var(--space-12) 0 0; counter-reset: loop; }
+.defense-loop { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: var(--space-4); list-style: none; padding: 0; margin: var(--space-12) 0 0; counter-reset: loop; }
 .defense-loop::before { content: ""; position: absolute; z-index: -1; left: var(--space-6); right: var(--space-6); top: 50%; height: 1px; background: var(--border-interactive); opacity: .6; }
 .defense-loop li { position: relative; overflow: hidden; counter-increment: loop; border: 1px solid var(--border-interactive); border-radius: var(--radius-card); padding: var(--space-6); background: color-mix(in srgb, var(--night) 92%, var(--brand)); transition: background var(--duration-normal), border-color var(--duration-normal); }
 .defense-loop li::before { content: "0" counter(loop); display: block; margin-bottom: var(--space-6); color: var(--color-brand-100); font: var(--weight-bold) 2.25rem/1 var(--font-display); transition: transform var(--duration-normal) var(--ease), color var(--duration-normal); }
@@ -74,6 +74,15 @@
 .defense-loop strong { font-size: var(--text-base); font-weight: var(--weight-semibold); }
 .defense-loop span { color: var(--hero-muted); margin-top: var(--space-3); font-size: var(--text-sm); }
 .experiences { background: linear-gradient(145deg, var(--surface), var(--pink-light)); }
+.contribution-section { background: var(--surface); }
+.boundary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); margin-top: var(--space-10); }
+.boundary-grid article { padding-top: var(--space-5); border-top: 1px solid var(--line); }
+.boundary-grid h3 { font-size: var(--text-xl); margin-bottom: var(--space-4); }
+.boundary-grid p { color: var(--muted); max-width: 52ch; }
+.boundary-grid article:last-child h3 { color: var(--brand-dark); }
+.final-invitation { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6); margin-top: var(--space-12); padding-top: var(--space-10); border-top: 1px solid var(--line); }
+.final-invitation h2 { max-width: 22ch; font-size: clamp(1.5rem, 3vw, 2.25rem); }
+@media (max-width: 42rem) { .boundary-grid { grid-template-columns: 1fr; } }
 .experience-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--space-5); margin-top: var(--space-10); }
 .experience-grid article { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; padding: var(--space-10); border-radius: var(--radius-card); background: var(--pink-light); }
 .experience-grid article::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 85% 0, color-mix(in srgb, var(--brand) 13%, transparent), transparent 70%); opacity: 0; transform: translateY(12px); transition: transform var(--duration-enter) var(--ease-enter), opacity var(--duration-normal); }

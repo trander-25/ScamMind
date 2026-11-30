@@ -1,8 +1,27 @@
+# Current product surface — 2026-11-30
+
+Giữ native shell/tokens/artwork/motion, theo master refocus và ADR-0015. Home lần lượt: hero
+bảo vệ quyết định, problem APP ngoài app, partner/Core contribution, context cards, cognitive
+loop5 bước, hai experiences và CTA. Không research/production metrics. Các context levels không
+là mục tiêu bắt buộc. Personal consent checkbox trước session đầu, reset ở New session;
+assessment details mở khi cần, chat message luôn mang hướng dẫn chính. Enter gửi/IME giữ nguyên.
+
+Simulator9 scenarios: cards bên phải desktop, select mobile; phone recipient/amount/review,
+zero-LLM quick screen, partner warning, consent, adaptive interview/evidence, explanation,
+decision, server-confirmed mock outcome. No hidden story to model. Draft stream không quyết
+định payment. Integration page mô tả thay Mock Partner bằng real partner, server-only key và
+entry/session/message contracts. API additions có trong API_CONTRACT, không fake engine local.
+
+Chỉ build/source review/static screenshots revision này; preview fixtures để xem entry layout,
+không AI verdict và không xác minh backend. Chi tiết COGNITIVE_DEFENSE_REVIEW.
+Phần responsive refinement cũ cuối tài liệu là lịch sử; selector/policy mới theo ADR-0015.
+
+
 # Frontend ScamMind dành cho giám khảo
 
 ## Entry points và tổ chức
 
-FastAPI phục vụ cùng một HTML tại `/`, `/protect`, `/sandbox` và `/developers`. Bốn mục navigation tương ứng Trang chủ, Trợ lý AI, Mô phỏng giao dịch và Developers. Query cũ `?view=personal|sandbox|report` tiếp tục mở được. Sidebar tập trung vào lịch sử chat; nút Ghi lại sự việc đã bỏ. Legacy report URLs giữ tương thích. [Hướng dẫn demo](../DEMO_GUIDE.md)
+FastAPI phục vụ cùng một HTML tại `/`, `/protect`, `/sandbox` và `/developers`. Bốn mục navigation tương ứng Trang chủ, Kiểm tra an toàn, Mô phỏng giao dịch và Tích hợp. Query cũ `?view=personal|sandbox|report` tiếp tục mở được. Sidebar tập trung vào lịch sử chat; nút Ghi lại sự việc đã bỏ. Legacy report URLs giữ tương thích. [Hướng dẫn demo](../DEMO_GUIDE.md)
 
 | File | Trách nhiệm |
 | --- | --- |
@@ -19,18 +38,18 @@ FastAPI phục vụ cùng một HTML tại `/`, `/protect`, `/sandbox` và `/dev
 | api-client.js | Transport cùng origin, ownership, 202/SSE, JSON/poll fallback, persistence tracking và HTTP errors. |
 | assessment.js | Render context, risk, evidence và uncertainty từ state, dùng ở cả hai trải nghiệm. |
 | app.js | Routing, i18n, personal sessions, chat, report và lịch sử. |
-| simulator-scenarios.js | Bảy fixture đầu vào tổng hợp, lazy khi mở Simulator. |
+| simulator-scenarios.js | Lazy GET server-owned synthetic fixtures; không còn source fixture trong browser bundle. |
 | simulator.js | Lazy UI state machine, phiên Sandbox và assessment thực của ví demo. |
 
 Hai bề mặt dùng chung `ScamMindAPI.request`, API session workflow và Engine trên máy chủ. UI render dữ liệu bằng textContent, giữ nguyên quyền mà server cấp cho state.intelligence.
 
-## Luồng Trợ lý AI
+## Luồng Kiểm tra an toàn
 
 Empty state có bốn gợi ý nhập liệu và một ô chat. Người dùng kể tình huống, số tiền hoặc dán hội thoại ngay trong ô này. Vùng “Thông tin giao dịch & hội thoại (tùy chọn)” đã được bỏ. Personal tạo transaction rỗng theo mặc định của API; model khai thác thông tin từ nội dung chat. Enter gửi, Shift+Enter xuống dòng và Enter trong lúc IME đang ghép chữ giữ hành vi bộ gõ. Tin nhắn, quick replies và verification guidance lấy từ response thực.
 
 Khi gửi, bubble người dùng, trạng thái xử lý và mục lịch sử tạm xuất hiện ngay trước network request. Session được cấp ID/token qua 202. Client mở fetch SSE có Bearer token tới status URL; event text cập nhật bubble đang soạn sau mỗi câu đã kiểm tra, event done thay bằng result cuối. Structured result hiển thị trước final SQL save và client theo dõi persistence ở nền. JSON/polling 400ms là fallback khi không có SSE. Text đầu phụ thuộc model, SQL guards và sentence buffer. [ADR-0013](../decisions/0013-joint-streaming-long-context.md)
 
-Desktop đặt assessment cạnh chat và sidebar lịch sử. Tablet đặt assessment dưới chat. Mobile có nút mở lịch sử, chat rồi assessment. Trạng thái xử lý phản ánh fetch đang chạy. AI unavailable giữ state đã nhận để người dùng gửi lượt mới có chủ đích. Rate limit, pending request, completion và deletion đều có trạng thái riêng.
+Desktop có history trái và chat chính; assessment nằm dưới dạng details mở khi cần. Tablet cũng dùng assessment collapsible. Mobile có nút mở lịch sử, chat rồi assessment. Trạng thái xử lý phản ánh fetch đang chạy. AI unavailable giữ state đã nhận để người dùng gửi lượt mới có chủ đích. Rate limit, pending request, completion và deletion đều có trạng thái riêng.
 
 Personal API bỏ report intelligence theo quyền hiện tại. Panel vẫn hiển thị decision, response guidance và evidence đã gửi. Chi tiết extraction, missing_information hoặc uncertainty chỉ có khi report hiện diện. OCR ảnh deferred và UI hướng dẫn chép nội dung sang text.
 
@@ -40,11 +59,11 @@ Personal API bỏ report intelligence theo quyền hiện tại. Panel vẫn hi�
 
 Đổi scenario đặt một state UI mới và bỏ con trỏ tới phiên trước. Phiên trước còn trong lịch sử. Khi resume, inputs giao dịch và trigger lấy từ state.input trên server. Context evolution chỉ thêm level thực nhận được. Chỉ thao tác gửi mới tạo inference task. Reload/resume có pending request tự poll GET để nhận kết quả đang xử lý, không gửi lại model request.
 
-User report dùng `/outcome` và lưu ở server; thông báo “Đã tiếp nhận sự việc” không khẳng định final save đã hoàn tất. Outcome thanh toán của ví demo là metadata giao diện, tách với status phiên AI. Server có thể đã hoàn tất phiên AI trước quyết định trong ví. [State machine Sandbox](SANDBOX_ARCHITECTURE.md)
+User report dùng `/outcome` và lưu ở server; thông báo “Đã tiếp nhận sự việc” không khẳng định final save đã hoàn tất. Outcome thanh toán do server Mock Partner guard xác nhận, tách với status phiên AI. Nếu có session, ghi outcome qua task hiện hữu và theo dõi persistence; không financial DB. [State machine Sandbox](SANDBOX_ARCHITECTURE.md)
 
 ## API và lỗi
 
-Session creation mở công khai và trả access_token một lần. Mọi read, message, outcome và delete gắn Bearer token. Simulator tạo mode sandbox và partner_consent trực tiếp. Personal và Sandbox đi qua cùng middleware cho visitor/IP limits và cùng quota ngân sách AI. Vượt giới hạn hiển thị thông báo, kèm số giây chờ khi có Retry-After.
+Session creation mở công khai và trả access_token một lần. Mọi read, message, outcome và delete gắn Bearer token. Simulator dùng /v1/demo/entry, signed receipt và /v1/demo/sessions sau consent, không tự gắn trusted partner context. Personal và Sandbox đi qua cùng middleware cho visitor/IP limits và cùng quota ngân sách AI. Vượt giới hạn hiển thị thông báo, kèm số giây chờ khi có Retry-After.
 
 Nếu timeout hoặc lỗi kết nối làm trạng thái gửi chưa rõ, request_id được giữ lại và UI cho kiểm tra `/requests/{id}`. Complete áp dụng cached result, running tiếp tục poll đến deadline, not_found đọc lại session để đồng bộ revision. Các mã lỗi validation/rate limit trước lượt được giải phóng pending để người dùng sửa hoặc thử lại. Browser không tự gửi lại paid inference.
 

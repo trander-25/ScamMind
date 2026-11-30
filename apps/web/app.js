@@ -320,6 +320,7 @@ function renderAnalysis() {
 let simulatorLoading;
 async function ensureSimulator() {
   if (!simulatorLoading) simulatorLoading = UI.loadScript('/assets/simulator-scenarios.js')
+    .then(() => window.ScamMindScenariosReady)
     .then(() => UI.loadScript('/assets/simulator.js'))
     .catch(error => {simulatorLoading = null;throw error;});
   await simulatorLoading;
@@ -343,7 +344,7 @@ async function activateSimulator() {
 
 function render() {
   document.documentElement.dataset.view = view;
-  document.title = 'ScamMind · ' + (view === 'home' ? t('heroKicker') : view === 'developers' ? (language === 'en' ? 'Developers' : 'Tích hợp') : t(view));
+  document.title = 'ScamMind · ' + (view === 'home' ? t('heroKicker') : view === 'developers' ? (language === 'en' ? 'Integration' : 'Tích hợp') : t(view));
   const landing = view === 'home';
   for (const section of document.querySelectorAll('[data-landing]')) section.hidden = !landing;
   const personal = view === 'personal' || view === 'report';
@@ -357,6 +358,7 @@ function render() {
   }
   if (view === 'sandbox') void activateSimulator();
   if (!personal) return;
+  $('personal-consent-label').hidden = Boolean(current);
   $('workspace-title').textContent = t(view);
   $('analysis-open').hidden = view === 'report';
   $('session-status').textContent = state?.outcome ? t('reportState')
@@ -396,6 +398,7 @@ function navigate(next, push = true) {
 function newSession(next = view) {
   current = null;
   state = null;
+  $('personal-consent').checked = false;
   writeValue(sessionStorage, activeKey, null);
   resetComposer();
   navigate(next);
@@ -478,6 +481,11 @@ async function checkPending() {
 
 async function submit(ending = false) {
   if (busy || state?.status === 'completed' && !current?.pending) return;
+  if (!current && !$('personal-consent').checked) {
+    flash('error', 'consentRequired');
+    $('personal-consent').focus();
+    return;
+  }
   const text = $('message').value.trim();
   if (!text && !ending && !current?.pending) {
     flash('error', 'enterText');

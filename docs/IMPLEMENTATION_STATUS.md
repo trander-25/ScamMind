@@ -1,3 +1,16 @@
+# Current refocus status — 2026-11-30
+
+Implemented in source theo ADR-0015: three-layer B2B2C boundary; zero-LLM entry; server Mock
+Partner signed context/outcome guard; authenticated partner routes (disabled until configured);
+policy v2 không nâng risk từ context thiếu/routine alone; grounded CognitiveContext; prompt
+interventions/final reconciliation; two surfaces one Core; explicit consent; UI/judge flows.
+Không thêm financial tables hoặc inference calls. Không thay `.env`, key/model/DSN, branch/push.
+
+Lint và mypy 8 changed Python files đạt, frontend build đạt; static authoring screenshots đã xem.
+Không test suite/API/SQL/paid inference. Runtime và quality acceptance pending, chưa production-ready
+certification. [Chi tiết](validation/COGNITIVE_DEFENSE_REVIEW.md). Các kết quả cũ bên dưới là lịch sử.
+
+
 # ScamMind product status
 
 Landing refinement từ hai ảnh quét: Lora italic cho hai heading, chapter/CTA composition và

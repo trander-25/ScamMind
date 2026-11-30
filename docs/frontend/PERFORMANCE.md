@@ -1,5 +1,10 @@
 # Frontend performance policy
 
+Refocus2026-11-30: normal/quick screen zero LLM/no AI session, lazy scenario loader chỉ GET
+server JSON. Entry request vẫn có network roundtrip; không claim instantaneous/SLO từ source.
+Model/key/budget/deadlines/queue/cache giữ nguyên. Scoped build/screenshots, không chạy lại
+Lighthouse/load/API hoặc dùng scores cũ cho refactor. Xem COGNITIVE_DEFENSE_REVIEW.md.
+
 Không dùng hiệu ứng để đổi lấy độ trễ. Backend/LLM latency được đo riêng với page rendering;
 điểm Lighthouse không đại diện thời gian trả lời AI hoặc production concurrency.
 

@@ -1,0 +1,16 @@
+{
+  "version": "1.0", "provenance": "EXTENSION",
+  "scope": "Design guidance, not psychological diagnosis or reproduced research effectiveness.",
+  "strategies": {
+    "context_acquisition": "Ask one material question only if it can change the guidance; do not fill a checklist.",
+    "evidence_explanation": "Connect a specific supplied excerpt to the relevant concern and a concrete verification step.",
+    "active_reflection": "Ask what independently supports the stated reason for trusting the requester.",
+    "consider_the_opposite": "Consider a plausible benign explanation and what would distinguish it from manipulation.",
+    "perspective_taking": "When useful, ask what advice the user would give a friend in this same situation.",
+    "cognitive_pause": "Encourage a pause when grounded pressure and payment demands combine; avoid blame or fear tactics.",
+    "independent_verification": "Use a previously known or independently found official channel, not contacts supplied by the requester.",
+    "actionable_defense": "Give one clear next action rather than a generic warning or a claim of safety.",
+    "abstention": "State uncertainty and stop when further questions have no meaningful benefit or sharing is declined.",
+    "human_escalation": "Refer to the payment partner for its mandatory controls; never claim to unlock or authorize a payment."
+  }
+}

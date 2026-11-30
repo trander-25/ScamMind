@@ -1,3 +1,14 @@
+# State additions — ADR-0015
+
+Không đổi schema SQL/tạo bảng tài chính/provision/reset. Existing state JSON thêm optional
+input.partner_context, Intelligence.cognitive_context/clarification fields,
+Decision.intervention_required/intervention_strategy và State.operational_metrics.
+Outcome có session từ Mock Partner ghi JSON note có source/payment_owner/status qua task hiện
+có; không là payment ledger. Accounts/balances/recipient signals/policies chỉ synthetic fixtures
+server, không SQL. Normal/quick screen không tạo AI session; receipt có hạn ở browser.
+SQL persistence code thực giữ nguyên nhưng revision này chưa xác minh connectivity/roundtrip.
+
+
 # PostgreSQL schema v1 và provisioning
 
 Hardening ADR-0010 giữ bảng v1, không xóa hoặc tái tạo dữ liệu. JSON state thêm processing và

@@ -1,76 +1,108 @@
-# Transaction Simulator
+# Transaction Simulator và Mock Partner
 
-## Ranh giới và policy
+Current boundary configuration: `DEMO_ENABLED=false` không đăng ký /v1/demo/* và không
+import/khởi tạo Mock Partner module; Personal/partner REST + Core vẫn được đăng ký độc lập.
+Default true cho website demo hiện tại. Không đổi `.env`; restart process để áp cấu hình.
+Đây là source separation, chưa thực hiện runtime acceptance của chế độ tắt demo.
+SSE draft nay lọc explicit payment guarantee/authorize/unblock bằng cùng regex reconciliation;
+partner blocked có prefix giữ block. Guardrail heuristic, không bảo đảm ngữ nghĩa mọi câu.
 
-Ví demo là UI thanh toán hư cấu với số dư, người nhận và phí tổng hợp. Kết quả phân tích của ScamMind đến từ API. Action PAUSE_AND_VERIFY giữ quyền tiếp tục ở trạng thái tạm hoãn theo policy ví demo. Các action khác cho phép người dùng chọn tạm hoãn, hủy hoặc tiếp tục mô phỏng. Đây là quyết định local của đối tác demo.
+2026-11-30, theo [ADR-0015](../decisions/0015-cognitive-defense-partner-boundary.md).
+Source implemented; revision này chưa được runtime-validate với API/SQL/AI.
+
+## Boundary
+
+Phone là client của API, không gọi agent và không có AI Engine riêng. Mock Partner Adapter nhỏ
+nằm trong FastAPI, JSON fixtures server-side, không financial DB. Accounts, balance, recipient
+intelligence, blacklist, history, behavioral/risk signals, fraud detection, payment authorization,
+blocking/execution/outcomes đều synthetic trong Sandbox. Không nối hệ thống thanh toán thật.
+
+```mermaid
+flowchart LR
+    Phone[Phone Simulator] --> Mock[Mock Partner Adapter / synthetic fixtures]
+    Mock --> Entry[Integration entry policy / zero LLM]
+    Real[External partner backend] --> Partner[Authenticated Partner API]
+    Partner --> Entry
+    Entry -->|needed and consented| Session[Shared session and turn API]
+    Partner --> Session
+    Personal[Personal Protection] --> Session
+    Session --> Core[ScamMind Core / JointTurn / evidence / advisory policy]
+    Core --> Provider[Existing DeepSeek provider]
+    Core --> SQL[Existing SQL sessions / usage]
+    Core --> Guidance[Structured cognitive intervention]
+    Guidance --> Phone
+    Guidance --> Real
+    Phone --> Outcome[Mock Partner outcome guard]
+    Real --> Payment[Partner-owned payment controls and execution]
+```
+
+Thay demo bằng đối tác thật: thay UI/nguồn context/adapter, gọi `/v1/partner/entry`, rồi
+`/v1/partner/sessions` sau consent khi cần AI. Messages/SSE/Core không đổi. Shared key chỉ
+giữ backend; tenant isolation và delegated auth còn cần trước production.
+
+## Entry semantics
+
+| Input | Status | Calls / phiên |
+| --- | --- | --- |
+| Normal không sàng lọc | NOT_REQUIRED | Zero LLM, không phiên AI |
+| Preventive chưa purpose | QUICK_SCREEN | Một câu hỏi tùy chọn, zero LLM |
+| Routine choice chưa free text/purpose hoặc optional skip | SCREEN_COMPLETE | Zero LLM, không safety verdict |
+| Context cần làm rõ / partner warning/control | AI_INTERVENTION_REQUIRED | Xin consent trước phiên/call |
+| User xin hỗ trợ | USER_REQUESTED_HELP | Xin consent trước phiên/call |
+| Partner blocked | PARTNER_BLOCKED | Không AI tự động; có thể xin hỗ trợ, vẫn blocked |
+
+Block/mandatory được xét trước skip/routine choices. `recipient_status=unknown` không hủy block;
+`known` không chứng minh an toàn. Browser gửi scenario ID, editable amount/purpose, user actions;
+không được thay server flags. Signed receipt gắn context/reference, hạn một giờ; không payment token.
+
+`/v1/demo/payment-outcome` kiểm receipt và owner nếu có session, flush/reload durable state trước
+guard. Mandatory không có bypass. PAUSE_AND_VERIFY được demo partner tạm hoãn. User có thể pause,
+cancel hoặc decline assistance, nhưng partner control giữ nguyên. Outcome session đi qua task lưu
+hiện có; UI theo dõi persistence, không coi pending là đã lưu. Fast-path outcome không tạo SQL session.
+
+## State flow
 
 ```mermaid
 stateDiagram-v2
-    [*] --> WALLET_HOME
-    WALLET_HOME --> SELECT_RECIPIENT
+    [*] --> SELECT_RECIPIENT
     SELECT_RECIPIENT --> TRANSFER_FORM
     TRANSFER_FORM --> TRANSFER_REVIEW
-    TRANSFER_REVIEW --> AI_PROCESSING: configured trigger or user request
-    TRANSFER_REVIEW --> TRANSFER_OUTCOME: user-triggered without check
-    AI_PROCESSING --> COGNITIVE_INTERVENTION: active backend state
-    AI_PROCESSING --> DECISION: completed backend state
-    AI_PROCESSING --> ERROR: provider or network failure
-    AI_PROCESSING --> RATE_LIMITED: HTTP 429
-    COGNITIVE_INTERVENTION --> AI_PROCESSING: actual response submitted
-    COGNITIVE_INTERVENTION --> EVIDENCE_UPLOAD: optional sharing
-    EVIDENCE_UPLOAD --> AI_PROCESSING: share and reassess
-    EVIDENCE_UPLOAD --> COGNITIVE_INTERVENTION: skip
-    COGNITIVE_INTERVENTION --> DECISION: review recommendation
-    DECISION --> TRANSFER_OUTCOME: demo partner decision
-    ERROR --> COGNITIVE_INTERVENTION: recover completed request
-    RATE_LIMITED --> TRANSFER_REVIEW: deliberate retry
-    TRANSFER_OUTCOME --> WALLET_HOME: replay
+    TRANSFER_REVIEW --> TRANSFER_OUTCOME: normal / server confirms mock outcome
+    TRANSFER_REVIEW --> QUICK_SCREEN: optional preventive screen
+    TRANSFER_REVIEW --> PARTNER_WARNING: partner warning / hard block
+    TRANSFER_REVIEW --> AI_CONSENT: requested help
+    QUICK_SCREEN --> DECISION: routine / optional skip
+    QUICK_SCREEN --> AI_CONSENT: material context or user request
+    PARTNER_WARNING --> AI_CONSENT: request explanation
+    AI_CONSENT --> AI_PROCESSING: explicit consent
+    AI_CONSENT --> TRANSFER_OUTCOME: decline assistance
+    AI_PROCESSING --> COGNITIVE_INTERVENTION: purposeful question
+    AI_PROCESSING --> DECISION: advisory guidance
+    AI_PROCESSING --> ERROR: retain input / recover
+    COGNITIVE_INTERVENTION --> EVIDENCE_UPLOAD: optional text
+    EVIDENCE_UPLOAD --> AI_PROCESSING: share
+    COGNITIVE_INTERVENTION --> AI_PROCESSING: answer / decline
+    DECISION --> COGNITIVE_INTERVENTION: optional follow-up / new context
+    DECISION --> TRANSFER_OUTCOME: partner confirms outcome
 ```
 
-Loading phản ánh request đang chạy. Assessment hiển thị kết quả API khi đã có; task timeline,
-raw API state và Intelligence Monitor không còn trong UI. Backend state/contract giữ nguyên.
-Chọn kịch bản qua một native select, không dialog Cấu hình. Mobile ưu tiên phone, sau đó tình huống
-và assessment. PhoneFrame dùng chiều cao còn lại sau header/toolbar, content scroll bên trong;
-ResizeObserver toolbar chỉ cập nhật CSS variable, không tác động trạng thái hoặc API.
+WALLET_HOME còn renderer compatibility; phiên mới bắt đầu chọn người nhận. ERROR/RATE_LIMITED
+dùng request-status recovery, không tự inference retry. Draft SSE không kích hoạt payment action.
 
-## Fixture đầu vào
+## Fixtures và UX
 
-Nguồn duy nhất là `apps/web/simulator-scenarios.js`. Initial Context là mục tiêu dữ liệu fixture. Current Context do server xác định.
+Source: `apps/api/mock_partner_scenarios.json`, server cached; frontend lazy GET `/v1/demo/scenarios`.
+Nine inputs: cold, routine_screen, blocked, partial, full, risk, legitimate, insufficient, custom.
+Role, scenario name, sample answers, knowledge labels (computed from transaction/status) chỉ để nhập vai; không gửi cho LLM.
+Không hardcode AI verdict. Conversation/evidence chỉ gửi khi user chọn chia sẻ; sample answer chỉ
+điền ô nhập, không submit. Form purpose đã được user xem/xác nhận là user-provided context.
 
-| ID | Initial Context dự kiến | Trigger | Giao dịch và mục tiêu nhập vai |
-| --- | --- | --- | --- |
-| cold | Limited | preventive | 3 triệu, người nhận mới, purpose trống, chưa gửi hội thoại. Story tuyển dụng nằm ngoài input đầu tiên. |
-| partial | Partial | user_triggered | 2,5 triệu và đoạn yêu cầu chuyển trước. |
-| full | Full | user_triggered | 3 triệu, purpose đóng phí nhận việc, hội thoại liên quan. |
-| risk | Limited | risk_triggered | 15 triệu, anomaly và mandatory warning từ ví demo. |
-| legitimate | Full | preventive | 1,8 triệu, hàng đã nhận, đối chiếu hóa đơn, recipient known. |
-| insufficient | Limited | user_triggered | 2 triệu, quyền từ chối và kết thúc. |
-| custom | Limited mặc định | user_triggered mặc định | Nhập amount/purpose trong phone, bổ sung hội thoại khi được hỏi; các cờ khác giữ mặc định fixture. |
+Desktop phone trái, cards/role/partner knowledge/current contribution phải. Mobile native selector
+trên, phone trước phần giải thích. Phone fit viewport trừ fixed header và measured toolbar;
+nội dung dài cuộn bên trong. Native HTML components, không screenshot/iframe làm UI. Không sao chép
+PII, logo, tài nguyên proprietary hoặc số liệu từ ảnh MoMo. Balance hiển thị là constant synthetic.
 
-Từ Wallet Home đến Transfer Review chỉ thao tác UI. Khi xác nhận kiểm tra, session mở qua POST /v1/sessions rồi gửi POST /messages. Cả hai dùng Prefer respond-async, nhận 202 và theo dõi GET request status. Engine chạy trong tracked task; kết quả được hiển thị trước final SQL save. Client tiếp tục theo dõi persistence ở nền và báo lỗi đồng bộ nếu có. Hội thoại fixture chỉ gửi nếu checkbox cho phép được chọn. Mẫu trả lời điền ô input, người dùng nhấn gửi mới thực hiện request. Mẫu evidence cũng áp dụng cùng cơ chế.
+Consent AI processing/storage riêng optional report sharing, cả hai default unchecked. History dùng
+session owner token; receipt demo ở local metadata. Session cũ thiếu receipt cần Replay cho outcome.
 
-Sandbox mở công khai ở cả development và production. Tạo phiên trả owner token dùng cho mọi lần đọc, ghi và xóa. Hai trải nghiệm dùng chung quota theo visitor cookie, IP và ngân sách AI toàn hệ thống. Đổi scenario hoặc tạo session mới vẫn chịu các giới hạn này. UI hiển thị Retry-After khi API cung cấp.
-
-## Giới hạn
-
-- Ảnh chưa đi qua OCR. Hỗ trợ paste text.
-- Token usage chưa có trong API session; UI không đưa ra số đo thay thế.
-- Một số event như context assessed hoặc policy applied chưa có task event riêng.
-- Context coverage và risk đều là output/phương pháp hiện có, cần kiểm chứng độc lập.
-- Outcome của ví demo lưu dưới metadata của trình duyệt. Session AI vẫn tuân theo trạng thái server.
-- Scenario và cấu hình đang chọn trước khi có session nằm trong bộ nhớ tab. Refresh trước khi gửi trở về mặc định hoặc deep link. Sau khi có session, refresh đọc lại state.
-- Reload phiên có pending request tự theo dõi GET đến khi có kết quả, không gọi lại inference. Cache/task chạy một worker; crash có thể mất dữ liệu chưa commit. SQL claim/checkpoint/budget vẫn nằm trước paid call. [ADR-0012](../decisions/0012-interactive-background-persistence.md)
-
-[Demo guide](../DEMO_GUIDE.md) · [API](../api/API_CONTRACT.md)
-
-Theo ADR-0013, shared client nhận text qua authenticated SSE khi AI đang sinh, final result qua
-done. JSON/poll là fallback. Runtime mặc định một joint inference cho response/intelligence;
-policy vẫn nằm trong code. Ô hội thoại nhận tối đa 64.000 ký tự và cùng application byte cap.
-Giới hạn memory 60/visitor/session và 600/IP mutations/phút; AI budget vẫn SQL.
-
-## ADR-0014 chat/admission
-
-State.status chỉ completed khi end/decline/turn cap; advisory completion ở decision.terminal.
-Simulator chuyển DECISION theo field này và vẫn giữ partner pause policy. suggested_questions
-lấy từ model, shared renderer dùng paragraph/bullets/emphasis bằng DOM an toàn. Queue busy giữ
-input, trả thông báo rõ và không tự retry POST. Không đổi payment simulation thành giao dịch thật.
+Judge knowledge panel lấy amount, recipient_status, entered purpose và server/fixture payment_status thực tại thời điểm render; không suy ra hóa đơn, conversation hoặc truth chưa được chia sẻ. Các metadata description/known/observe/initialContext không dùng đã bỏ khỏi fixtures.

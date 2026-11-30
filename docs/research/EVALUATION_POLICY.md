@@ -1,5 +1,9 @@
 # Evaluation policy
 
+Product refocus 2026-11-30: [Cognitive evaluation proposal](COGNITIVE_DEFENSE_EVALUATION.md)
+định nghĩa USP metrics và human-study gates, chưa chạy. Source/build/screenshots không phải
+experimental validation; không mở live judge/benchmark hoặc test suite trong lượt này.
+
 Evaluation tách khỏi method để tránh tự đánh giá theo assumptions có lợi cho implementation.
 Trước mỗi experiment, định nghĩa task, unit of analysis, target labels, split, baseline, metrics,
 budget và tiêu chí so sánh. Paper khác nhiệm vụ/dataset không thể so sánh trực tiếp chỉ bằng

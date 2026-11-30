@@ -1,5 +1,8 @@
 # decisions
 
+[ADR-0015](0015-cognitive-defense-partner-boundary.md): refocus B2B2C, zero-LLM entry,
+partner-owned controls, grounded CognitiveContext và policy v2. Runtime acceptance pending.
+
 - **Mục đích:** Lưu Architecture Decision Records.
 - **Phạm vi:** ADR-0001 đến 0008 accepted; 0000 là template. 0005 ghi CASE;
   [0006](0006-scriptmind-offline-research.md) ghi SCRIPTMIND offline/rights/adapter/statistical assumptions.

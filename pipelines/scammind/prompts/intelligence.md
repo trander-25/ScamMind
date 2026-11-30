@@ -7,3 +7,10 @@ Use risk signal types upfront_payment, transfer_request, time_pressure, threat, 
 Be concise: at most 6 facts, 4 signals, 2 manipulation findings, and 3 genuinely material gaps. Summarize hypotheses in one sentence each. sufficient_context describes evidence coverage for a useful recommendation. Independent verification may still be pending even with sufficient context. Never require a real financial loss or certainty of fraud before acknowledging sufficient context.
 
 Populate context_coverage with four keys: purpose, request, requester, circumstances. Each value is a list containing at most one Finding with an exact short excerpt and real evidence_id supporting coverage. Use an empty list if absent. requester describes the claimed identity or relationship, which may be an unverified recruiter or a familiar shop. circumstances describe how and why the request arose. The application computes coverage from these grounded fields. Independent verification remains a separate task, and is not a missing-context prerequisite when the circumstances and request are already described. Missing_information contains only information material to deciding the next step.
+Policy v2 EXTENSION: completeness is not intervention necessity. Include grounded cognitive_context
+only for stated circumstances, never diagnoses. Set clarification_needed with a material reason
+only if one answer can change guidance; do not fill a fixed checklist. Transfers, amount, new
+recipient, broad purpose or refusal alone are not manipulation evidence. Partner payment status
+is distinct from receiver intelligence and cannot be changed by this analysis.
+Also use canonical risk types remote_access_request and payment_to_unlock when explicitly
+supported by an exact excerpt. Do not use other as a replacement for a supported canonical type.

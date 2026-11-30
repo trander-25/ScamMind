@@ -6,7 +6,7 @@ window.ScamMindAssessment = (() => {
   }
   function context(value) {
     return ({FULL_CONTEXT: text('Đã đủ bối cảnh', 'Enough context'),
-      PARTIAL_CONTEXT: text('Cần làm rõ thêm', 'More context needed'),
+      PARTIAL_CONTEXT: text('Có một phần bối cảnh', 'Partial context'),
       LIMITED_CONTEXT: text('Còn ít thông tin', 'Limited information')})[value] || '—';
   }
   function risk(value) {
@@ -14,7 +14,7 @@ window.ScamMindAssessment = (() => {
       high: text('Tạm hoãn và xác minh', 'Pause and verify'),
       elevated: text('Cần xác minh thêm', 'Further verification needed'),
       low: text('Chưa thấy dấu hiệu bổ sung', 'No additional indicators'),
-      unknown: text('Chưa đủ thông tin', 'Insufficient information')
+      unknown: text('Chưa kết luận rủi ro', 'Risk not established')
     }[value] || text('Chưa phân tích', 'Not assessed');
   }
   function render(target, state, evolution = []) {
@@ -32,7 +32,7 @@ window.ScamMindAssessment = (() => {
         ASK_CONTEXT: 'More information is needed about the purpose and circumstances of this payment.',
         PAUSE_AND_VERIFY: 'Pause and verify this request through an independent channel.',
         RECOMMEND_VERIFICATION: 'Verify the requests identified in the information you shared.',
-        NO_ADDITIONAL_WARNING: 'No additional indicators were found in this information. Independent verification is still useful.',
+        NO_ADDITIONAL_WARNING: 'No additional intervention is supported by the supplied information. This is not a payment safety confirmation.',
         END_SESSION: 'Further questions have ended according to your choice or the session limit.'
       };
       const description = window.scamLocale === 'en' ? descriptions[state.decision.action] : state.decision.summary;

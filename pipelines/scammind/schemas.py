@@ -22,12 +22,24 @@ class Transaction(Contract):
     mandatory_warning: bool = False
 
 
+class PartnerContext(Contract):
+    """Authoritative only when attached by a server-side authenticated adapter."""
+
+    source: Literal["mock_partner", "authenticated_partner"]
+    reference: str = Field(min_length=1, max_length=100)
+    payment_status: Literal["allowed", "warning", "blocked"] = "allowed"
+    mandatory_control: Literal["none", "verify_with_partner"] = "none"
+    warning_message: str = Field(default="", max_length=500)
+    screening_requested: bool = False
+
+
 class SessionInput(Contract):
-    mode: Literal["personal", "sandbox"] = "personal"
+    mode: Literal["personal", "sandbox", "partner"] = "personal"
     trigger: Literal["user_triggered", "risk_triggered", "preventive"] = "user_triggered"
     consent: bool
     partner_consent: bool = False
     transaction: Transaction = Field(default_factory=Transaction)
+    partner_context: PartnerContext | None = None
 
 
 class TurnInput(Contract):
@@ -59,6 +71,28 @@ class Finding(Contract):
     excerpt: str = Field(min_length=1, max_length=1000)
 
 
+class CognitiveContext(Contract):
+    """Stated circumstances with source spans, never a psychological diagnosis."""
+
+    payment_purpose: list[Finding] = Field(default_factory=list, max_length=2)
+    requester_relationship: list[Finding] = Field(default_factory=list, max_length=2)
+    trust_basis: list[Finding] = Field(default_factory=list, max_length=2)
+    expected_benefit: list[Finding] = Field(default_factory=list, max_length=2)
+    time_pressure: list[Finding] = Field(default_factory=list, max_length=2)
+    threat: list[Finding] = Field(default_factory=list, max_length=2)
+    secrecy_request: list[Finding] = Field(default_factory=list, max_length=2)
+    verification_status: list[Finding] = Field(default_factory=list, max_length=2)
+    unresolved_assumptions: list[str] = Field(default_factory=list, max_length=3)
+
+    def findings(self) -> list[Finding]:
+        return [
+            item
+            for name in type(self).model_fields
+            if name != "unresolved_assumptions"
+            for item in getattr(self, name)
+        ]
+
+
 class Intelligence(Contract):
     suspected_categories: list[str] = Field(default_factory=list, max_length=6)
     observed_facts: list[Finding] = Field(default_factory=list, max_length=12)
@@ -76,6 +110,9 @@ class Intelligence(Contract):
     qualitative_conversation_assessment: str = Field(default="", max_length=1500)
     evidence_strength: Literal["limited", "moderate", "strong"] = "limited"
     uncertainty: Literal["high", "moderate", "low"] = "high"
+    cognitive_context: CognitiveContext | None = None
+    clarification_needed: bool = False
+    clarification_reason: str = Field(default="", max_length=500)
     context_coverage: (
         dict[Literal["purpose", "request", "requester", "circumstances"], list[Finding]] | None
     ) = None
@@ -100,12 +137,25 @@ class JointTurn(Defense):
 
 
 class Decision(Contract):
-    policy_version: str = "1.1"
+    policy_version: str = "2.0"
     risk_level: Literal["unknown", "low", "elevated", "high"]
     assessment_status: str
     action: str
     terminal: bool = False
     summary: str
+    intervention_required: bool = False
+    intervention_strategy: Literal[
+        "context_acquisition",
+        "evidence_explanation",
+        "active_reflection",
+        "consider_the_opposite",
+        "perspective_taking",
+        "cognitive_pause",
+        "independent_verification",
+        "actionable_defense",
+        "abstention",
+        "human_escalation",
+    ] = "abstention"
 
 
 class State(Contract):
@@ -123,3 +173,4 @@ class State(Contract):
     response: Defense | None = None
     timeline: list[dict[str, str | int | float]] = Field(default_factory=list)
     outcome: str | None = None
+    operational_metrics: dict[str, int | float | str] = Field(default_factory=dict)

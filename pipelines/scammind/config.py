@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     database_url: SecretStr = SecretStr("sqlite+pysqlite:///local/scammind.db")
     database_bootstrap_url: SecretStr = SecretStr("")
     deepseek_api_key: SecretStr = SecretStr("")
+    partner_api_key: SecretStr = SecretStr("")
+    demo_enabled: bool = True
     deepseek_base_url: str = "https://api.deepseek.com"
     deepseek_model: str = "deepseek-flash"
     deepseek_timeout_seconds: int = Field(default=35, ge=1, le=120)

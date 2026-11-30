@@ -1,3 +1,14 @@
+# Current product refocus — 2026-11-30
+
+[Architecture](architecture/SYSTEM_ARCHITECTURE.md) · [Mock Partner/Sandbox](architecture/SANDBOX_ARCHITECTURE.md) ·
+[ADR-0015](decisions/0015-cognitive-defense-partner-boundary.md) · [Demo guide](DEMO_GUIDE.md) ·
+[API](api/API_CONTRACT.md) · [Cognitive evaluation proposal](research/COGNITIVE_DEFENSE_EVALUATION.md) ·
+[Validation / pending runtime acceptance](validation/COGNITIVE_DEFENSE_REVIEW.md) ·
+[Single-file AI context](../SCAMMIND_AI_CONTEXT.md).
+Ba ranh giới B2B2C; source implemented, static/source validation only. Các report live/visual cũ
+bên dưới không chứng nhận refactor mới. Không chạy hoặc push/deploy ngoài scope master mới.
+
+
 # Product MVP
 
 [ScamMind AI Context — một file tổng hợp](../SCAMMIND_AI_CONTEXT.md): nội dung UI, bốn tab demo,

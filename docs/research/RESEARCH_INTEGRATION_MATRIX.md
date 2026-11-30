@@ -1,3 +1,13 @@
+# Cognitive refocus additions — 2026-11-30
+
+Product adaptation EXTENSION trong prompts/joint.md v2, entry.py, policy.py, interventions.py
+và knowledge/interventions.json. Source/citation/access scope,10 strategies và9 proposed metrics:
+[Cognitive defense evaluation](COGNITIVE_DEFENSE_EVALUATION.md). Mental States và APP CTA được đọc
+trong phạm vi primary indexed excerpts/abstract; ScamPilot abstract/structure; SMS warnings DOI
+mới xác minh bibliography, chưa full-text method/results. Không claim reproduction/effectiveness.
+No new benchmark/human study hoặc research package; các mappings cũ bên dưới giữ giới hạn cũ.
+
+
 # Research integration matrix
 
 Các implementation sản phẩm và prompt đều là EXTENSION. Các source claim EXPLICIT có locator

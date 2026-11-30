@@ -14,6 +14,7 @@ from scammind_llm_providers.protocol import LLMProvider
 
 from .config import Settings
 from .gateway import ProviderUnavailable, provider_metrics, turn_calls
+from .interventions import CONTRADICTION, reconcile
 from .policy import decide
 from .safety import redact, safe_draft, validate_defense
 from .schemas import Defense, Evidence, Intelligence, JointTurn, State, TurnInput, identifier
@@ -60,7 +61,11 @@ def grounded(report: Intelligence, evidence: list[Evidence]) -> None:
         finding for values in (report.context_coverage or {}).values() for finding in values
     ]
     for finding in (
-        report.observed_facts + report.risk_signals + report.manipulation_hypotheses + coverage
+        report.observed_facts
+        + report.risk_signals
+        + report.manipulation_hypotheses
+        + coverage
+        + (report.cognitive_context.findings() if report.cognitive_context else [])
     ):
         if (
             finding.evidence_id not in sources
@@ -75,7 +80,11 @@ def canonicalize_quote_case(report: Intelligence, evidence: list[Evidence]) -> i
     coverage = [item for group in (report.context_coverage or {}).values() for item in group]
     changed = 0
     for finding in (
-        report.observed_facts + report.risk_signals + report.manipulation_hypotheses + coverage
+        report.observed_facts
+        + report.risk_signals
+        + report.manipulation_hypotheses
+        + coverage
+        + (report.cognitive_context.findings() if report.cognitive_context else [])
     ):
         source = sources.get(finding.evidence_id)
         if source is None or finding.excerpt in source:
@@ -104,7 +113,16 @@ class Engine:
             knowledge = json.loads(
                 (PROMPTS.parent / "knowledge/research.json").read_text(encoding="utf-8")
             )
-            guidance = [item["text"] for item in knowledge["guidance"] if item["task"] == name]
+            guidance = [
+                item["text"]
+                for item in knowledge["guidance"]
+                if item["task"] == name or name == "joint"
+            ]
+            library = json.loads(
+                (PROMPTS.parent / "knowledge/interventions.json").read_text(encoding="utf-8")
+            )
+            if name in {"joint", "conversational"}:
+                guidance.extend(library["strategies"].values())
             self.system_prompts[key] = (
                 prompt
                 + "\nResearch-informed guidance:\n"
@@ -279,8 +297,6 @@ class Engine:
                         for ref in defense.referenced_evidence_ids
                     ):
                         raise ValueError("invalid defense reference")
-                    if defense.question_key and defense.question_key in state.questions_asked:
-                        raise ValueError("repeated question")
                     parts = [
                         ("message", defense.message),
                         ("optional_evidence_reason", defense.optional_evidence_reason),
@@ -302,14 +318,10 @@ class Engine:
                                 }
                             )
                             raise
-                if state.decision and state.decision.risk_level == "high":
-                    keyword, prefix = (
-                        ("pause the transfer", "Pause the transfer and verify independently. ")
-                        if language == "en"
-                        else ("tạm dừng", "Hãy tạm dừng chuyển tiền và xác minh độc lập. ")
-                    )
-                    if keyword not in defense.message.lower():
-                        defense.message = prefix + defense.message
+                reconciled = reconcile(state, defense, report, language, stop)
+                validate_defense(defense.message)
+                if defense.question_key and defense.question_key in state.questions_asked:
+                    raise ValueError("repeated question")
                 if defense.question_key:
                     state.questions_asked.append(defense.question_key)
                 state.response = defense
@@ -318,7 +330,7 @@ class Engine:
                     {
                         "role": "assistant",
                         "content": defense.message,
-                        "source": "decision_policy" if stop else "llm",
+                        "source": "decision_policy" if stop or reconciled else "llm",
                     }
                 )
                 result: dict[str, Any] = {"state": state.model_dump(mode="json")}
@@ -373,6 +385,18 @@ class Engine:
                     for item in exc.errors(include_input=False, include_context=False)[:8]
                 )
         state.processing = False
+        state.operational_metrics = {
+            "question_count": len(state.questions_asked),
+            "last_turn_provider_attempts": turn_calls.get(),
+            "logical_model_calls": sum(
+                item.get("task") in {"joint", "intelligence", "conversational"}
+                for item in state.timeline
+            ),
+            "last_strategy": state.decision.intervention_strategy
+            if state.decision
+            else "abstention",
+            "last_turn_seconds": round(time.monotonic() - started, 3),
+        }
         state.timeline.append(
             {
                 "task": "turn",
@@ -411,6 +435,8 @@ class Engine:
             data["previous_assessment"] = state.intelligence.model_dump(
                 mode="json", exclude_defaults=True
             )
+        if state.input.partner_context:
+            data["partner_context"] = state.input.partner_context.model_dump(mode="json")
         if name == "conversational":
             data["intelligence"] = (
                 state.intelligence.model_dump(mode="json", exclude_defaults=True)
@@ -448,8 +474,17 @@ class Engine:
             def publish(text: str) -> None:
                 nonlocal last_draft, first_text
                 draft = safe_draft(text)
+                if CONTRADICTION.search(draft):
+                    return  # Await a reconciled final response, never stream a payment guarantee.
                 if draft:
-                    if state.input.transaction.mandatory_warning or (
+                    partner = state.input.partner_context
+                    if partner and partner.payment_status == "blocked":
+                        draft = (
+                            "The partner block remains in place. ScamMind cannot unblock it. "
+                            if language == "en"
+                            else "Đối tác vẫn chặn giao dịch. ScamMind không thể mở chặn. "
+                        ) + draft
+                    elif state.input.transaction.mandatory_warning or (
                         state.decision and state.decision.risk_level == "high"
                     ):
                         draft = (

@@ -4,7 +4,7 @@ window.ScamMindSimulator = (() => {
   const L = A.text;
   const storageKey = 'scammind.simulator.v1';
   const phases = new Set(['WALLET_HOME', 'SELECT_RECIPIENT', 'TRANSFER_FORM', 'TRANSFER_REVIEW',
-    'AI_PROCESSING', 'COGNITIVE_INTERVENTION', 'EVIDENCE_UPLOAD', 'DECISION', 'TRANSFER_OUTCOME', 'ERROR', 'RATE_LIMITED']);
+    'QUICK_SCREEN', 'PARTNER_WARNING', 'AI_CONSENT', 'AI_PROCESSING', 'COGNITIVE_INTERVENTION', 'EVIDENCE_UPLOAD', 'DECISION', 'TRANSFER_OUTCOME', 'ERROR', 'RATE_LIMITED']);
   let scenario = window.ScamMindScenarios[0];
   let phase = 'WALLET_HOME';
   let transaction = {};
@@ -18,6 +18,14 @@ window.ScamMindSimulator = (() => {
   let answer = '';
   let evidenceDraft = '';
   let initialized = false;
+  let attemptToken = '';
+  let entryResult = null;
+  let partnerContext = null;
+  let purposeChoice = null;
+  let screeningText = '';
+  let shareInitial = false;
+  let aiConsent = false;
+  let partnerConsent = false;
   window.addEventListener('scammind-text', event => {
     if (!inFlight || !entry?.pending || !event.detail.path.endsWith('/' + entry.pending)) return;
     let draft = byId('sim-live-response');
@@ -47,6 +55,8 @@ window.ScamMindSimulator = (() => {
     entry.scenarioId = scenario.id;
     entry.evolution = evolution;
     entry.simulationOutcome = outcome;
+    entry.attemptToken = attemptToken;
+    entry.entryResult = entryResult;
     write('scammind.history.v2.' + entry.id, entry);
     write(storageKey, {id: entry.id, phase, outcome});
     window.dispatchEvent(new Event('scammind-history'));
@@ -84,7 +94,9 @@ window.ScamMindSimulator = (() => {
     result = null;
     evolution = [];
     errorText = outcome = answer = evidenceDraft = '';
-    phase = 'WALLET_HOME';
+    phase = 'SELECT_RECIPIENT';
+    attemptToken='';entryResult=partnerContext=null;purposeChoice=null;screeningText='';
+    shareInitial=aiConsent=partnerConsent=false;
     persist();
     render();
   }
@@ -98,20 +110,78 @@ window.ScamMindSimulator = (() => {
     recent.prepend(E('span', scenario.recipient.charAt(0), 'avatar'));
     screen.append(recent);
   }
+  async function routeEntry({help=false,skip=false}={}) {
+    if(inFlight)return;
+    inFlight=true;render();
+    try {
+      const response=await request('/v1/demo/entry',{method:'POST',body:JSON.stringify({
+        scenario_id:scenario.id,attempt_token:attemptToken,amount:transaction.amount,purpose:transaction.purpose,
+        purpose_choice:purposeChoice,screening_text:screeningText,skip_screening:skip,user_requested_help:help,language:window.scamLocale
+      })});
+      attemptToken=response.attempt_token;entryResult=response.entry;partnerContext=response.partner_context;
+      if(entryResult.status==='QUICK_SCREEN')phase='QUICK_SCREEN';
+      else if(entryResult.status==='PARTNER_BLOCKED' && !help || partnerContext.payment_status==='warning' && !help)phase='PARTNER_WARNING';
+      else if(entryResult.requires_ai)phase='AI_CONSENT';
+      else phase='DECISION';
+      persist();
+      if(entryResult.status==='NOT_REQUIRED'){inFlight=false;await finish('completed');}
+    }catch{errorText=L('Chưa đọc được chính sách của ví demo. Hãy thử lại; chưa có giao dịch nào hoàn tất.','The demo partner policy is unavailable. Retry; no payment has completed.');phase='ERROR';}
+    finally{inFlight=false;render();}
+  }
+  function quickScreen(screen) {
+    screen.append(heading(entryResult?.question || L('Bạn đang chuyển tiền cho mục đích gì?','What is this payment for?')));
+    const text=field(L('Mô tả ngắn nếu cần','Add a short description if useful'),'sim-screen-text',screeningText,'textarea');
+    text.querySelector('textarea').maxLength=2000;screen.append(text);
+    const choices=E('div','','purpose-choices');
+    for(const [key,vi,en] of [['daily','Sinh hoạt / trả tiền ăn','Daily expenses / meal'],['family','Chuyển cho người thân','Family'],['purchase','Mua hàng','Shopping'],['work','Công việc / tuyển dụng','Work / recruitment'],['investment','Đầu tư','Investment'],['other','Khác','Other']]) {
+      choices.append(button(L(vi,en),()=>{purposeChoice=key;screeningText=byId('sim-screen-text').value;void routeEntry();},'secondary'));
+    }
+    screen.append(choices,button(L('Nhờ AI xem tình huống','Ask AI about this situation'),()=>{screeningText=byId('sim-screen-text').value;void routeEntry({help:true});}));
+    if(entryResult?.can_skip)screen.append(button(L('Bỏ qua câu hỏi tùy chọn','Skip the optional question'),()=>void routeEntry({skip:true}),'ghost'));
+  }
+  function partnerWarning(screen) {
+    const blocked=partnerContext?.payment_status==='blocked';
+    screen.append(heading(blocked?L('Đối tác đã chặn giao dịch','The partner blocked this payment'):L('Cảnh báo từ đối tác','Payment partner warning')),
+      E('p',partnerContext?.warning_message || L('Hãy xác minh qua đối tác.','Verify with the partner.'),'intervention-message warning'),
+      E('p',blocked?L('Bạn vẫn có thể tìm hiểu yêu cầu cùng ScamMind. Để xử lý việc chặn, hãy xác minh qua đối tác.','ScamMind can help you understand the request. Contact the partner independently about its block.'):L('Cùng làm rõ yêu cầu và chọn cách kiểm chứng độc lập.','Understand the request and choose an independent way to verify it.'),'muted'),
+      button(L('Tìm hiểu tình huống cùng ScamMind','Understand the situation with ScamMind'),()=>void routeEntry({help:true})),
+      button(L('Dừng giao dịch','Cancel payment'),()=>void finish('cancelled'),'secondary'));
+  }
+  function consentScreen(screen) {
+    screen.append(heading(L('Cùng làm rõ tình huống','Understand your situation')),
+      E('p',L('ScamMind dùng AI xử lý nội dung bạn chia sẻ và lưu phiên để xem lại. Bạn có thể xóa trong lịch sử. Không gửi mật khẩu hoặc mã xác thực.','ScamMind uses AI to process what you share and stores the session for later review. Delete it from history. Do not share passwords or security codes.')));
+    const label=E('label','','share-permission'),input=E('input');input.type='checkbox';input.id='sim-ai-consent';
+    label.append(input,E('span',L('Tôi đồng ý xử lý và lưu nội dung phiên này.','I agree to this session processing and storage.')));
+    const reportLabel=E('label','','share-permission'),reportInput=E('input');reportInput.type='checkbox';reportInput.id='sim-partner-consent';
+    reportLabel.append(reportInput,E('span',L('Cho ví demo nhận báo cáo ngữ cảnh (tùy chọn).','Share contextual intelligence with the demo partner (optional).')));
+    const proceed=button(L('Chia sẻ và nhận hỗ trợ','Share and get help'),()=>{
+      if(!input.checked)return;aiConsent=true;partnerConsent=reportInput.checked;void send('',{initial:true,share:shareInitial});
+    });proceed.disabled=true;input.onchange=()=>{proceed.disabled=!input.checked;};
+    screen.append(label,reportLabel,proceed,button(L('Không chia sẻ','Do not share'),()=>void finish('declined'),'ghost'));
+  }
   function recipient(screen) {
-    screen.append(heading(L('Chọn người nhận', 'Select recipient')));
+    screen.append(heading(L('Chuyển tiền', 'Send money')));
+    const search = field(L('Tìm người nhận', 'Find recipient'), 'sim-search', '', 'search');
+    const input = search.querySelector('input');
+    input.placeholder = L('Tên hoặc mã người nhận mẫu', 'Name or demo recipient reference');
+    screen.append(search, E('p', L('Chuyển đến ví hoặc ngân hàng', 'Send to a wallet or bank'), 'muted'));
     const choice = button(scenario.recipient, () => goto('TRANSFER_FORM'), 'recipient');
     choice.prepend(E('span', scenario.recipient.charAt(0), 'avatar'));
-    screen.append(choice, E('p', L('Ngân hàng Demo · 0000 2026', 'Demo Bank · 0000 2026'), 'muted'),
-      E('p', transaction.recipient_status === 'reported'
-        ? L('Ví demo có cảnh báo về người nhận.', 'The demo wallet has a recipient warning.')
-        : transaction.recipient_status === 'known'
-          ? L('Người nhận đã biết trong ví demo.', 'Known recipient in the demo wallet.')
-          : L('Ví demo chưa ghi nhận cảnh báo về người nhận này.', 'The demo wallet has no recorded warning for this recipient.')),
-      button(L('Quay lại', 'Back'), () => goto('WALLET_HOME'), 'ghost'));
+    choice.append(E('small', scenario.reference || 'DEMO •• 2026'));
+    input.oninput = () => {choice.hidden = !scenario.recipient.toLowerCase().includes(input.value.toLowerCase());};
+    screen.append(choice, E('p', L('Ví demo độc lập · không phải ứng dụng MoMo chính thức.', 'Independent demo wallet · not an official MoMo app.'), 'muted'));
   }
+
   function transferForm(screen) {
-    screen.append(heading(L('Thông tin chuyển tiền', 'Transfer details'), scenario.recipient));
+    screen.append(heading(L('Chuyển tiền đến', 'Send money to')));
+    const recipientCard=E('section','','recipient-card');
+    const identity=E('div','','recipient-identity');
+    const name=E('div');name.append(E('strong',scenario.recipient),E('small',scenario.reference || 'DEMO •• 2026'));
+    identity.append(E('span',scenario.recipient.charAt(0),'avatar'),name);
+    recipientCard.append(identity,E('p',scenario.recipient_status==='reported'
+      ?L('Đối tác ghi nhận báo cáo về người nhận','Partner reports exist for this recipient')
+      :L('Chưa có báo cáo trong dữ liệu mẫu · không xác nhận an toàn','No reports in sample data · not a safety confirmation'),'receiver-status'));
+    screen.append(recipientCard);
     const form = E('form', '', 'phone-form');
     const amount = field(L('Số tiền (VND)', 'Amount (VND)'), 'sim-amount', transaction.amount, 'number');
     amount.querySelector('input').min = '1';
@@ -133,76 +203,69 @@ window.ScamMindSimulator = (() => {
       button(L('Chọn lại người nhận', 'Choose another recipient'), () => goto('SELECT_RECIPIENT'), 'ghost'));
   }
   function review(screen) {
-    screen.append(heading(L('Xác nhận chuyển tiền', 'Review transfer')));
-    screen.append(E('strong', currency(transaction.amount), 'transfer-amount'));
+    screen.append(heading(L('Thanh toán an toàn', 'Review your payment')));
+    const receipt = E('div', '', 'payment-receipt');
+    receipt.append(E('h3', L('Chuyển tiền', 'Transfer')), E('strong', currency(transaction.amount), 'transfer-amount'));
     const facts = E('dl', '', 'transfer-facts');
-    for (const [title, value] of [
-      [L('Người nhận', 'Recipient'), scenario.recipient],
-      [L('Nội dung', 'Note'), transaction.purpose || L('Chưa cung cấp', 'Not provided')],
-      [L('Phí', 'Fee'), '0 ₫']
-    ]) facts.append(E('dt', title), E('dd', value));
-    screen.append(facts);
-    if (conversation) {
-      const permission = E('label', '', 'share-permission');
-      const input = E('input');
-      input.type = 'checkbox';
-      input.id = 'sim-share';
-      permission.append(input, E('span', L('Cho phép dùng hội thoại mẫu để kiểm tra', 'Use the sample conversation for this check')));
-      screen.append(permission);
-      const preview = E('details');
-      preview.append(E('summary', L('Đọc hội thoại trước khi chia sẻ', 'Read before sharing')), E('p', conversation));
-      screen.append(preview);
+    for (const [title, value] of [[L('Người nhận', 'Recipient'), scenario.recipient],
+      [L('Nội dung', 'Note'), transaction.purpose || '—'], [L('Phí', 'Fee'), currency(0)]]) {
+      facts.append(E('dt', title), E('dd', value));
     }
-    const automatic = scenario.trigger !== 'user_triggered';
-    screen.append(E('p', automatic
-      ? L('Ví demo sẽ yêu cầu ScamMind kiểm tra khi bạn xác nhận.', 'The demo wallet requests a ScamMind check when you confirm.')
-      : L('Bạn có thể chủ động yêu cầu ScamMind kiểm tra trước khi tiếp tục.', 'You can request a ScamMind check before continuing.'), 'muted'));
-    screen.append(button(automatic ? L('Xác nhận & kiểm tra', 'Confirm & check') : L('Kiểm tra với ScamMind', 'Check with ScamMind'),
-      () => void send('', {initial: true, share: Boolean(byId('sim-share')?.checked)})));
-    if (!automatic) screen.append(button(L('Tiếp tục mô phỏng chưa đánh giá', 'Continue simulation without a check'),
-      () => finish('unassessed'), 'secondary'));
-    screen.append(button(L('Sửa giao dịch', 'Edit transfer'), () => {
-      if (entry) reset(scenario.id);
-      goto('TRANSFER_FORM');
-    }, 'ghost'));
+    receipt.append(facts);screen.append(receipt);
+    const source = E('div', '', 'payment-source');
+    source.append(E('strong', L('Ví demo', 'Demo wallet')), E('span', currency(25000000)));
+    screen.append(source);
+    if (conversation) {
+      const label = E('label', '', 'share-permission');
+      const checkbox = E('input');checkbox.type='checkbox';checkbox.id='sim-share';checkbox.checked=shareInitial;
+      checkbox.onchange=()=>{shareInitial=checkbox.checked;};
+      label.append(checkbox,E('span',L('Chia sẻ hội thoại mẫu khi tôi yêu cầu AI kiểm tra', 'Share the sample conversation when I request an AI check')));
+      const preview=E('details');preview.append(E('summary',L('Đọc trước nội dung', 'Read the text first')),E('p',conversation));
+      screen.append(label,preview);
+    }
+    const actions=E('div','','phone-actions');
+    actions.append(button(L('Xác nhận', 'Confirm'),()=>void routeEntry({help:shareInitial})),
+      button(L('Nhờ ScamMind kiểm tra', 'Ask ScamMind to check'),()=>void routeEntry({help:true}),'secondary'),
+      button(L('Sửa giao dịch', 'Edit payment'),()=>{attemptToken='';entryResult=null;partnerContext=null;goto('TRANSFER_FORM');},'ghost'));
+    screen.append(actions);
   }
+
   function intervention(screen) {
-    screen.append(heading('ScamMind', L('Kiểm tra trước khi chuyển tiền', 'Check before you pay')));
-    const response = result?.response;
-    const message = E('div', '', 'intervention-message message-content');
-    A.renderMessage(message, response?.message || L('Dịch vụ chưa trả lời hoàn chỉnh.', 'The service did not return a complete answer.'));
-    if (result?.decision?.risk_level === 'high') message.classList.add('warning');
-    screen.append(E('p', A.risk(result?.decision?.risk_level), 'assessment-label'), message);
-    for (const item of response?.verification_checklist || []) screen.append(E('p', '• ' + item, 'verification-line'));
+    screen.append(heading('ScamMind', L('Cùng kiểm chứng trước khi quyết định', 'Reflect and verify before deciding')));
+    if (partnerContext?.payment_status === 'blocked') screen.append(E('p', L('Đối tác đang chặn giao dịch. ScamMind không thể mở chặn.', 'The partner has blocked this payment. ScamMind cannot unblock it.'), 'alert error'));
+    if (!result) {
+      screen.append(E('p', L('Không cần hỏi thêm ở bước kiểm tra nhanh. Đây không phải xác nhận giao dịch an toàn.', 'No further quick-screen questions are needed. This is not a payment safety verdict.')));
+    } else {
+      const message=E('div','','intervention-message message-content');A.renderMessage(message,result.response?.message || '');
+      if(result.decision?.risk_level==='high')message.classList.add('warning');screen.append(message);
+      for(const item of result.response?.verification_checklist || [])screen.append(E('p',item,'verification-line'));
+    }
     if (phase === 'DECISION' || result?.status === 'completed') {
-      screen.append(button(L('Tạm hoãn để xác minh', 'Pause to verify'), () => finish('paused'), 'secondary'));
-      // Demo partner policy blocks continuing while an explicit high-risk pause applies.
-      if (result?.decision?.action !== 'PAUSE_AND_VERIFY') screen.append(button(L('Tiếp tục giao dịch mô phỏng', 'Continue simulated transfer'), () => finish('completed')));
-      else screen.append(E('p', L('Hãy xác minh yêu cầu trước khi tiếp tục.', 'Verify the request before continuing.'), 'muted'));
-      screen.append(button(L('Hủy giao dịch', 'Cancel transfer'), () => finish('cancelled'), 'ghost'));
+      const actions=E('div','','phone-actions');
+      actions.append(button(L('Tạm hoãn để xác minh','Pause to verify'),()=>void finish('paused')));
+      if(partnerContext?.payment_status!=='blocked' && partnerContext?.mandatory_control!=='verify_with_partner') {
+        actions.append(button(L('Quay lại thanh toán','Return to payment'),()=>void finish('completed'),'secondary'));
+      } else screen.append(E('p',L('Liên hệ đối tác qua kênh chính thức để xử lý kiểm soát thanh toán.', 'Contact the partner through an official channel about its payment control.'),'muted'));
+      actions.append(button(L('Dừng giao dịch','Cancel payment'),()=>void finish('cancelled'),'ghost'));
+      screen.append(actions);
+      if (!result) screen.append(button(L('Tôi vẫn muốn AI hỗ trợ','I still want AI help'),()=>void routeEntry({help:true}),'ghost'));
+      else if(result.status==='active') {
+        screen.append(button(L('Tôi có thông tin mới hoặc muốn hỏi tiếp','Add context or ask a follow-up'),()=>{answer='';goto('COGNITIVE_INTERVENTION');},'ghost'));
+        for(const question of result.response?.suggested_questions || [])screen.append(button(question,()=>{answer=question;goto('COGNITIVE_INTERVENTION');byId('sim-answer').focus();},'secondary'));
+      }
       return;
     }
-    const form = E('form', '', 'phone-form');
-    const group = field(L('Câu trả lời của bạn', 'Your response'), 'sim-answer', answer, 'textarea');
-    const input = group.querySelector('textarea');
-    input.maxLength = 64000;
-    input.required = true;
-    input.oninput = () => { answer = input.value; };
-    const submit = button(L('Gửi câu trả lời', 'Send response'), () => {});
-    submit.type = 'submit';
-    form.append(group, submit);
-    form.onsubmit = event => { event.preventDefault(); void send(input.value); };
-    screen.append(form);
-    const replies = E('div', '', 'sim-replies');
-    for (const reply of A.suggestions(response)) replies.append(button(reply, () => void send(reply), 'secondary'));
-    screen.append(replies);
-    if (response?.optional_evidence_reason) {
-      screen.append(E('p', response.optional_evidence_reason, 'muted'),
-        button(L('Bổ sung bằng chứng', 'Add evidence'), () => goto('EVIDENCE_UPLOAD'), 'secondary'));
-    } else screen.append(button(L('Chia sẻ thêm hội thoại', 'Share a conversation'), () => goto('EVIDENCE_UPLOAD'), 'ghost'));
-    screen.append(button(L('Không chia sẻ thêm & kết thúc', 'Decline & end check'), () => void send('', {decline: true}), 'ghost'),
-      button(L('Xem khuyến nghị & quyết định', 'Review & decide'), () => goto('DECISION'), 'ghost'));
+    const form=E('form','','phone-form');
+    const group=field(L('Câu trả lời của bạn','Your response'),'sim-answer',answer,'textarea');
+    const input=group.querySelector('textarea');input.maxLength=64000;input.required=true;input.oninput=()=>{answer=input.value;};
+    const submit=button(L('Gửi câu trả lời','Send response'),()=>{});submit.type='submit';
+    form.append(group,submit);form.onsubmit=e=>{e.preventDefault();void send(input.value);};screen.append(form);
+    for(const reply of result?.response?.quick_replies || []) screen.append(button(reply,()=>{input.value=answer=reply;input.focus();},'secondary'));
+    if(result?.response?.optional_evidence_reason)screen.append(button(L('Chia sẻ bằng chứng text','Share text evidence'),()=>goto('EVIDENCE_UPLOAD'),'secondary'));
+    screen.append(button(L('Không chia sẻ thêm','Decline further sharing'),()=>void send('',{decline:true}),'ghost'),
+      button(L('Xem khuyến nghị','Review guidance'),()=>goto('DECISION'),'ghost'));
   }
+
   function evidence(screen) {
     screen.append(heading(L('Bổ sung bằng chứng', 'Add evidence'),
       result?.response?.optional_evidence_reason || L('Tự nguyện chia sẻ phần liên quan để có thêm ngữ cảnh.', 'Optionally share relevant details to provide context.')));
@@ -222,20 +285,36 @@ window.ScamMindSimulator = (() => {
     form.onsubmit = event => { event.preventDefault(); void send('', {external: input.value}); };
     screen.append(form, button(L('Bỏ qua', 'Skip'), () => goto('COGNITIVE_INTERVENTION'), 'ghost'));
   }
-  function finish(value) {
-    outcome = value;
-    goto('TRANSFER_OUTCOME');
+  async function finish(value) {
+    if(inFlight)return;
+    if(!attemptToken){errorText=L('Hãy xác nhận giao dịch trước.','Confirm the payment first.');goto('TRANSFER_REVIEW');return;}
+    inFlight=true;render();
+    try {
+      const actions={completed:'complete',unassessed:'complete',paused:'pause',cancelled:'cancel',declined:'decline'};
+      const response=await request('/v1/demo/payment-outcome',{method:'POST',body:JSON.stringify({attempt_token:attemptToken,action:actions[value] || 'end',session_id:entry?.id || null})});
+      outcome=response.outcome;partnerContext={...partnerContext,payment_status:response.partner_payment_status};
+      if(response.outcome_status_url)window.ScamMindAPI.trackPersistence(response.outcome_status_url,entry.token,{persistence:'pending'});
+      phase='TRANSFER_OUTCOME';persist();
+    }catch{errorText=L('Chưa xác nhận được trạng thái của ví demo. Giao dịch chưa hoàn tất.','The demo partner has not confirmed the outcome. Payment is not complete.');phase='ERROR';}
+    finally{inFlight=false;render();}
   }
   function outcomeScreen(screen) {
     const names = {
-      completed: L('Giao dịch mô phỏng hoàn thành', 'Simulated transfer completed'),
+      completed_in_demo: L('Đã hoàn thành trong ví demo', 'Completed in the demo wallet'),
+      partner_blocked:L('Đối tác vẫn chặn giao dịch','The partner still blocks this payment'),
+      partner_verification_required:L('Cần xác minh qua đối tác','Partner verification is required'),
+      paused_by_demo_partner_policy:L('Ví demo tạm hoãn để xác minh','Demo partner paused for verification'),
+      user_paused:L('Bạn đã tạm hoãn','You paused the payment'),
+      user_cancelled:L('Bạn đã dừng giao dịch','You cancelled the payment'),
+      user_declined_assistance:L('Bạn đã từ chối hỗ trợ thêm','You declined further assistance'),
+      assistance_ended:L('Đã kết thúc hỗ trợ','Assistance ended'),
       paused: L('Đã tạm hoãn để xác minh', 'Paused for verification'),
       cancelled: L('Giao dịch mô phỏng đã hủy', 'Simulated transfer cancelled'),
       unassessed: L('Mô phỏng hoàn thành · chưa đánh giá', 'Simulation complete · unassessed')
     };
     screen.append(heading(names[outcome] || L('Phiên mô phỏng kết thúc', 'Simulation ended')),
       E('p', currency(transaction.amount), 'transfer-amount'),
-      E('p', L('Kết quả này do thao tác trong ví demo. Đánh giá ScamMind nằm ở Monitor bên dưới.', 'This outcome follows your demo-wallet action. The ScamMind assessment is available in the Monitor below.'), 'muted'),
+      E('p', L('Trải nghiệm này đã kết thúc. Bạn có thể thử một tình huống khác.', 'This experience has ended. You can try another situation.'), 'muted'),
       button(L('Trải nghiệm lại', 'Replay'), () => reset(scenario.id)));
   }
   async function request(path, options = {}) {
@@ -261,16 +340,16 @@ window.ScamMindSimulator = (() => {
     persist();
   }
   async function send(text, {initial = false, share = false, external = '', decline = false} = {}) {
+    if(!entry && (!aiConsent || !attemptToken)){goto('AI_CONSENT');return;}
     if (inFlight || entry?.pending || (!initial && !text.trim() && !external.trim() && !decline)) return;
     inFlight = true;
     errorText = '';
     goto('AI_PROCESSING');
     try {
       if (!entry) {
-        const created = await request('/v1/sessions', {
+        const created = await request('/v1/demo/sessions', {
           method: 'POST',
-          body: JSON.stringify({mode: 'sandbox', consent: true, partner_consent: true,
-            trigger: scenario.trigger, transaction})
+          body: JSON.stringify({attempt_token:attemptToken,consent:aiConsent,partner_consent:partnerConsent})
         });
         entry = {id: created.state.session_id, token: created.access_token, view: 'sandbox'};
         result = created.state;
@@ -286,7 +365,7 @@ window.ScamMindSimulator = (() => {
       persist();
       const input = {
         revision: result.revision, request_id: entry.pending, language: window.scamLocale,
-        text: initial ? L('Tôi chuẩn bị thực hiện giao dịch này. Hãy giúp tôi kiểm tra.', 'I am about to make this transfer. Please help me check it.') : text,
+        text: initial ? (screeningText || ({daily:L('Tôi trả tiền sinh hoạt.','I am paying daily expenses.'),family:L('Tôi chuyển cho người thân.','I am paying family.'),purchase:L('Tôi mua hàng.','I am buying something.'),work:L('Mục đích là công việc hoặc tuyển dụng.','This concerns work or recruitment.'),investment:L('Mục đích là đầu tư.','This concerns an investment.'),other:L('Tôi muốn làm rõ tình huống.','I want to clarify this situation.')}[purposeChoice]) || L('Tôi muốn kiểm tra hoàn cảnh của yêu cầu chuyển tiền này.','I want to understand the circumstances of this payment request.')) : text,
         external_conversation: initial && share ? conversation : external, decline
       };
       received(await request('/v1/sessions/' + entry.id + '/messages', {method: 'POST', body: JSON.stringify(input)}));
@@ -296,7 +375,7 @@ window.ScamMindSimulator = (() => {
         403: L('Yêu cầu bị từ chối. Hãy tải lại trang và thử lại.', 'The request was rejected. Reload the page and try again.'),
         404: L('Phiên đã hết hạn. Chọn Làm lại để mở phiên mới.', 'The session expired. Choose Replay to start again.'),
         409: L('Phiên vừa thay đổi. Kiểm tra lượt trước để đồng bộ.', 'The session changed. Check the previous turn to sync.'),
-        422: L('Dữ liệu chưa hợp lệ. Kiểm tra Cấu hình và giao dịch.', 'Check your transaction and Settings for invalid inputs.'),
+        422: L('Dữ liệu hoặc lượt demo chưa hợp lệ. Kiểm tra giao dịch hoặc chọn Làm lại.', 'Check the payment or choose Replay; the demo receipt may have expired.'),
         429: L('Đã đạt giới hạn sử dụng. Hãy thử lại sau.', 'Rate limit reached. Try again later.')
       };
       errorText = messages[error.status] || L('Dịch vụ tạm thời chưa hoàn tất yêu cầu. Kiểm tra lượt trước khi gửi lại.', 'The request did not finish. Check the previous turn before resubmitting.');
@@ -338,6 +417,9 @@ window.ScamMindSimulator = (() => {
     render();
     try {
       result = (await request('/v1/sessions/' + entry.id)).state;
+      attemptToken=saved.attemptToken || '';entryResult=saved.entryResult || null;
+      partnerContext=result.input.partner_context || null;
+      aiConsent=true;partnerConsent=result.input.partner_consent;
       transaction = {...result.input.transaction};
       scenario = {...scenario, trigger: result.input.trigger};
       evolution = [...(entry.evolution || [result.context_level])];
@@ -394,10 +476,32 @@ window.ScamMindSimulator = (() => {
       selector.append(option);
     }
     byId('sim-role').textContent = translated(scenario.role);
+    const recipientLabel = {
+      known: L('Người nhận đã lưu trong dữ liệu mẫu', 'Recipient saved in sample data'),
+      unknown: L('Chưa có thông tin độc lập về người nhận', 'No independent recipient information'),
+      reported: L('Có báo cáo mẫu về người nhận', 'Sample reports exist for this recipient')
+    }[transaction.recipient_status];
+    const paymentLabel = {
+      allowed: L('Đối tác chưa chặn', 'No partner block'),
+      warning: L('Đối tác có cảnh báo', 'Partner warning'),
+      blocked: L('Đối tác đang chặn', 'Partner block in place')
+    }[partnerContext?.payment_status || scenario.payment_status];
+    byId('sim-known').textContent = [currency(transaction.amount), recipientLabel,
+      transaction.purpose ? L('Nội dung đã nhập: ', 'Entered note: ') + transaction.purpose : L('Chưa có nội dung chuyển tiền', 'No payment note'),
+      paymentLabel].join(' · ');
+    const stage = inFlight ? L('Đang xử lý yêu cầu thực.','Processing the actual request.') :
+      outcome ? L('Đối tác demo xác nhận outcome; không phải bằng chứng ngăn chặn lừa đảo.','The demo partner confirms an outcome, not prevented fraud.') :
+      result?.decision ? ({context_acquisition:L('Làm rõ một điểm có thể thay đổi hướng dẫn.','Clarifying a point that can change guidance.'),cognitive_pause:L('Giải thích căn cứ và khuyến khích tạm dừng.','Explaining grounded cues and encouraging a pause.'),independent_verification:L('Hướng dẫn kiểm chứng qua nguồn độc lập.','Guiding independent verification.'),active_reflection:L('Cùng xem lại căn cứ tin tưởng đã chia sẻ.','Reflecting on the stated basis for trust.')}[result.decision.intervention_strategy] || L('Hỗ trợ theo thông tin thực sự được chia sẻ.','Helping with the information actually shared.')) :
+      entryResult?.status==='QUICK_SCREEN' ? L('Một câu hỏi tùy chọn; chưa gọi AI.','One optional screen; no AI call yet.') :
+      ['NOT_REQUIRED','SCREEN_COMPLETE'].includes(entryResult?.status) ? L('Không cần hỏi thêm; không phải xác nhận an toàn.','No more questions needed; not a safety verdict.') :
+      L('Chưa can thiệp. Chỉ gọi AI khi người dùng cần hỗ trợ và đồng ý.','No intervention yet. AI is used only when needed and consented.');
+    byId('sim-contribution').textContent=stage;
+    const cards=byId('sim-scenarios');cards.replaceChildren();
+    for(const item of window.ScamMindScenarios){const card=button(translated(item.name),()=>reset(item.id),'secondary');card.dataset.scenario=item.id;card.setAttribute('aria-pressed',String(item.id===scenario.id));cards.append(card);}
     const suggestions = byId('sim-suggestions');
     suggestions.replaceChildren();
     if (phase === 'COGNITIVE_INTERVENTION') {
-      for (const suggestion of scenario.answers) suggestions.append(button(translated(suggestion), () => {
+      for (const suggestion of scenario.answers || []) suggestions.append(button(translated(suggestion), () => {
         answer = translated(suggestion);
         byId('sim-answer').value = answer;
         byId('sim-answer').focus();
@@ -410,6 +514,7 @@ window.ScamMindSimulator = (() => {
       WALLET_HOME: wallet, SELECT_RECIPIENT: recipient, TRANSFER_FORM: transferForm,
       TRANSFER_REVIEW: review, COGNITIVE_INTERVENTION: intervention,
       DECISION: intervention, EVIDENCE_UPLOAD: evidence, TRANSFER_OUTCOME: outcomeScreen
+      ,QUICK_SCREEN:quickScreen,PARTNER_WARNING:partnerWarning,AI_CONSENT:consentScreen
     };
     if (inFlight) {
       const loading = E('div', '', 'phone-loading');

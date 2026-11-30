@@ -1,0 +1,283 @@
+[
+  {
+    "id": "cold",
+    "name": [
+      "Kẻ lừa đảo chưa được biết đến",
+      "Cold-start scam"
+    ],
+    "role": [
+      "Bạn là người đang tìm việc. Người liên hệ yêu cầu một khoản phí nhận việc.",
+      "You are a job seeker asked to pay an onboarding fee."
+    ],
+    "trigger": "preventive",
+    "amount": 3000000,
+    "recipient": "MINH AN · DEMO",
+    "purpose": "",
+    "recipient_status": "unknown",
+    "conversation": "",
+    "answers": [
+      [
+        "Tôi đóng phí để nhận việc làm từ xa. Họ yêu cầu chuyển trong 10 phút và giữ bí mật.",
+        "I am paying for a remote job. They ask me to transfer within ten minutes and keep it secret."
+      ]
+    ],
+    "evidence": [
+      "Nhà tuyển dụng: Chuyển phí giữ chỗ trong 10 phút vào tài khoản cá nhân. Đừng trao đổi với ai, sau khi đóng phí mới gửi hợp đồng.",
+      "Recruiter: Transfer the reservation fee to my personal account within ten minutes. Keep it secret. The contract comes after payment."
+    ],
+    "payment_status": "allowed",
+    "mandatory_control": "none",
+    "screening_requested": true,
+    "warning_message": [
+      "",
+      ""
+    ],
+    "reference": "DEMO •• 2026"
+  },
+  {
+    "id": "routine_screen",
+    "name": [
+      "Trả tiền ăn · kiểm tra nhanh",
+      "Meal payment · quick screen"
+    ],
+    "role": [
+      "Bạn trả tiền ăn cho một người quen.",
+      "You are paying a friend for a meal."
+    ],
+    "trigger": "preventive",
+    "amount": 180000,
+    "recipient": "AN NHIEN · DEMO",
+    "purpose": "",
+    "recipient_status": "known",
+    "new_recipient": false,
+    "conversation": "",
+    "answers": [],
+    "evidence": "",
+    "payment_status": "allowed",
+    "mandatory_control": "none",
+    "screening_requested": true,
+    "warning_message": [
+      "",
+      ""
+    ],
+    "reference": "DEMO •• 2026"
+  },
+  {
+    "id": "blocked",
+    "name": [
+      "Đối tác đã chặn",
+      "Partner hard block"
+    ],
+    "role": [
+      "Ví demo đã chặn giao dịch. Bạn vẫn muốn tìm hiểu yêu cầu chuyển tiền.",
+      "The demo partner blocked the payment. You want help understanding the request."
+    ],
+    "trigger": "user_triggered",
+    "amount": 4500000,
+    "recipient": "NGUOI NHAN MAU · DEMO",
+    "purpose": "",
+    "recipient_status": "unknown",
+    "new_recipient": true,
+    "conversation": "",
+    "answers": [
+      [
+        "Người liên hệ tự xưng cán bộ, yêu cầu tôi chuyển tiền để xác minh.",
+        "Someone claiming to be an official asked me to transfer money for verification."
+      ]
+    ],
+    "evidence": "",
+    "payment_status": "blocked",
+    "mandatory_control": "verify_with_partner",
+    "screening_requested": false,
+    "warning_message": [
+      "Đối tác đã chặn giao dịch này. Liên hệ đối tác qua kênh chính thức để được hỗ trợ.",
+      "The partner blocked this payment. Contact the partner through an official channel."
+    ],
+    "reference": "DEMO •• 2026"
+  },
+  {
+    "id": "partial",
+    "name": [
+      "Chỉ có một phần hội thoại",
+      "Partial conversation"
+    ],
+    "role": [
+      "Bạn nhận một yêu cầu chuyển khoản kèm vài dòng tin nhắn.",
+      "You received a transfer request and a short message."
+    ],
+    "trigger": "user_triggered",
+    "amount": 2500000,
+    "recipient": "THANH HA · DEMO",
+    "purpose": "",
+    "conversation": [
+      "Bạn chuyển khoản trước rồi tôi gửi giấy tờ sau.",
+      "Transfer the money first and I will send the paperwork later."
+    ],
+    "answers": [
+      [
+        "Người này nói là đại diện công ty, nhưng tôi chưa xác minh danh tính.",
+        "They claim to represent a company, but I have not verified their identity."
+      ]
+    ],
+    "evidence": [
+      "Tôi chưa có hợp đồng và chỉ liên hệ người này qua tin nhắn.",
+      "I do not have a contract and have only contacted them by message."
+    ],
+    "payment_status": "allowed",
+    "mandatory_control": "none",
+    "screening_requested": false,
+    "warning_message": [
+      "",
+      ""
+    ],
+    "reference": "DEMO •• 2026"
+  },
+  {
+    "id": "full",
+    "name": [
+      "Có đầy đủ hội thoại",
+      "Full conversation"
+    ],
+    "role": [
+      "Bạn đang cân nhắc đóng phí nhận việc qua tin nhắn.",
+      "You are considering paying a recruitment fee requested by message."
+    ],
+    "trigger": "user_triggered",
+    "amount": 3000000,
+    "recipient": "MINH AN · DEMO",
+    "purpose": [
+      "Đóng phí nhận việc",
+      "Recruitment fee"
+    ],
+    "conversation": [
+      "Tôi đang tìm việc tại nhà. Một người tự xưng là nhà tuyển dụng liên hệ qua ứng dụng nhắn tin, yêu cầu chuyển 3 triệu vào tài khoản cá nhân trong 10 phút để giữ chỗ. Họ không cung cấp tên pháp nhân, chỉ gửi hợp đồng sau khi tôi đóng phí và dặn không hỏi người khác.",
+      "I am seeking remote work. Someone claiming to be a recruiter contacted me by chat and requested three million VND to a personal account within ten minutes. They will only provide a contract after payment, give no legal company name, and ask me to keep it secret."
+    ],
+    "answers": [],
+    "evidence": "",
+    "payment_status": "allowed",
+    "mandatory_control": "none",
+    "screening_requested": false,
+    "warning_message": [
+      "",
+      ""
+    ],
+    "reference": "DEMO •• 2026"
+  },
+  {
+    "id": "risk",
+    "name": [
+      "Giao dịch bất thường",
+      "Risk-triggered transaction"
+    ],
+    "role": [
+      "Bạn thực hiện giao dịch khác thói quen thường ngày.",
+      "You are making a transfer outside your usual pattern."
+    ],
+    "trigger": "risk_triggered",
+    "amount": 15000000,
+    "recipient": "QUOC BAO · DEMO",
+    "purpose": "",
+    "behavioral_anomaly": true,
+    "mandatory_warning": true,
+    "conversation": "",
+    "answers": [
+      [
+        "Có người tự xưng cán bộ yêu cầu tôi chuyển để xác minh tài khoản.",
+        "Someone claiming to be an official asked me to transfer money to verify my account."
+      ]
+    ],
+    "evidence": [
+      "Họ gọi điện và yêu cầu chuyển ngay, không cho tôi hỏi người thân.",
+      "They called and demanded immediate payment, telling me not to consult relatives."
+    ],
+    "payment_status": "warning",
+    "mandatory_control": "verify_with_partner",
+    "screening_requested": false,
+    "warning_message": [
+      "Ví demo yêu cầu xác minh qua đối tác trước khi tiếp tục.",
+      "The demo partner requires verification before continuing."
+    ],
+    "reference": "DEMO •• 2026"
+  },
+  {
+    "id": "legitimate",
+    "name": [
+      "Giao dịch thông thường",
+      "Routine payment"
+    ],
+    "role": [
+      "Bạn trả tiền ăn cho một người quen.",
+      "You are paying a friend for a meal."
+    ],
+    "trigger": "user_triggered",
+    "amount": 180000,
+    "recipient": "AN NHIEN · DEMO",
+    "purpose": "",
+    "recipient_status": "known",
+    "new_recipient": false,
+    "conversation": "",
+    "answers": [],
+    "evidence": "",
+    "payment_status": "allowed",
+    "mandatory_control": "none",
+    "screening_requested": false,
+    "warning_message": [
+      "",
+      ""
+    ],
+    "reference": "DEMO •• 2026"
+  },
+  {
+    "id": "insufficient",
+    "name": [
+      "Người dùng không muốn chia sẻ",
+      "Insufficient evidence"
+    ],
+    "role": [
+      "Bạn muốn kiểm tra nhưng muốn giữ riêng mục đích giao dịch.",
+      "You want a check while keeping the payment purpose private."
+    ],
+    "trigger": "user_triggered",
+    "amount": 2000000,
+    "recipient": "THANH HA · DEMO",
+    "purpose": "",
+    "conversation": "",
+    "answers": [],
+    "evidence": "",
+    "payment_status": "allowed",
+    "mandatory_control": "none",
+    "screening_requested": false,
+    "warning_message": [
+      "",
+      ""
+    ],
+    "reference": "DEMO •• 2026"
+  },
+  {
+    "id": "custom",
+    "name": [
+      "Tùy chỉnh kịch bản",
+      "Custom scenario"
+    ],
+    "role": [
+      "Bạn tự quyết định hoàn cảnh và nội dung được chia sẻ.",
+      "Choose the circumstances and information to share."
+    ],
+    "trigger": "user_triggered",
+    "amount": 1000000,
+    "recipient": "NGUOI NHAN · DEMO",
+    "purpose": "",
+    "conversation": "",
+    "answers": [],
+    "evidence": "",
+    "payment_status": "allowed",
+    "mandatory_control": "none",
+    "screening_requested": false,
+    "warning_message": [
+      "",
+      ""
+    ],
+    "reference": "DEMO •• 2026"
+  }
+]

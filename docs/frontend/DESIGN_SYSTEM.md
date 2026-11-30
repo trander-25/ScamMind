@@ -1,8 +1,8 @@
 # ScamMind Design System
 
-Ngày 30/11/2026. Áp dụng cho Trang chủ, Trợ lý AI, Mô phỏng giao dịch và Developers.
+Ngày 30/11/2026. Áp dụng cho Trang chủ, Kiểm tra an toàn, Mô phỏng giao dịch và Tích hợp.
 Tham chiếu hiện hành là bản HTML MoMo TechDay do user cung cấp; palette, typography và bố cục
-được đối chiếu trực tiếp. Giữ brand ScamMind, thay key visual bằng artwork conversation riêng. Không đổi framework, API, authorization hoặc logic phân tích.
+được đối chiếu trực tiếp. Giữ brand ScamMind, thay key visual bằng artwork conversation riêng. Giữ native framework; API/policy refocus theo ADR-0015, không do visual tokens quyết định.
 
 ## Nguồn chuẩn và thứ tự
 
@@ -83,11 +83,11 @@ Header dùng fixed và body offset theo --header-height; scrollbar-gutter:stable
 navigation giữa route dài/ngắn. Hero tối thiểu calc(100svh - header); tablet dọc stack artwork,
 mobile giữ hai dòng heading và landscape thấp thu gọn copy/actions. Không ép fixed height:
 khi zoom hoặc nội dung dài hơn, trang vẫn tăng chiều cao để không che nội dung.
-History có surface/border/radius riêng. Simulator dùng một select kịch bản và khung tình huống,
+History có surface/border/radius riêng. Simulator dùng scenario cards desktop, native select mobile và khung tình huống,
 không settings/monitor/guide banner. Phone cao theo phần còn lại của viewport sau header/toolbar,
 giới hạn46rem, content scroll bên trong. ResizeObserver đo toolbar thực khi đổi ngôn ngữ/font.
 Mobile ưu tiên phone trước tình huống/assessment; desktop phone sticky khi cuộn phần bên cạnh.
-Developers là hướng dẫn tích hợp, không trang giới thiệu.
+Tích hợp là hướng dẫn thay Mock Partner bằng real backend, không trang giới thiệu.
 
 ## Motion và biểu tượng
 

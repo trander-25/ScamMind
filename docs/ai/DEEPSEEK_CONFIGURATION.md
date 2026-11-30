@@ -1,5 +1,11 @@
 # DeepSeek gateway và giới hạn
 
+Refocus2026-11-30: joint prompt v2.0 và cognitive/intervention guidance EXTENSION, cùng
+JointTurn/provider; không extra strategy/intent/judge call. Cognitive fields optional/grounded,
+prompt ưu tiên tối đa3 findings ngắn để giữ output budget hiện hữu. Không đổi model/key/DSN hoặc
+generation/timeouts/budget. Chưa paid inference hoặc quality/latency validation với prompt mới.
+SSE draft lexical-filter và final reconciliation bổ sung; không semantic guarantee.
+
 Hardening runtime dùng inference deadline 35s, turn 85s và whole HTTP request 110s. Max output mặc
 định 1536 cho Intelligence và 512 cho Defense. Prompts version 1.1 giới hạn độ dài và chỉ yêu cầu
 text evidence. Input gửi theo schema/agent task, giữ evidence đầy đủ trong bound và giảm fields lặp.

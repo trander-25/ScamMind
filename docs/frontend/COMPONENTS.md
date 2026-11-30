@@ -1,5 +1,10 @@
 # Component catalog
 
+Refocus2026-11-30 giữ primitives; native consent checkbox, recipient-card, payment-receipt,
+purpose choices, scenario cards và phone actions do Simulator sở hữu, không payment policy local.
+Personal consent và assessment details do app/workspace sở hữu. Entry/scenario API đọc server,
+không fixtures AI trong components. Core/partner contracts theo ADR-0015.
+
 API tại `apps/web/components.js`, tên runtime `window.ScamMindUI`. Source có JSDoc và được
 check bằng TypeScript; các feature legacy vẫn là JavaScript. Không thêm React runtime.
 Các primitive không biết session, model, payment, database hoặc i18n; caller truyền text/callback.

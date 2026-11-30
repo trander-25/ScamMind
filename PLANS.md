@@ -1,3 +1,14 @@
+# Product refocus 2026-11-30 — current
+
+P0 source implemented: B2B2C boundary, zero-LLM entry, server-owned partner block/control,
+policy v2, grounded CognitiveContext, intervention guidance/reconciliation, homepage/Personal/
+Phone Simulator, 9 synthetic inputs, consent và server outcome. P1 documentation/integration/
+operational fields và proposed evaluation protocol có trong revision này. Runtime acceptance
+chưa chạy; P2 human study/multimodal/extended evaluation chưa bắt đầu. Không push/deploy.
+[Review và next gates](docs/validation/COGNITIVE_DEFENSE_REVIEW.md).
+Các mốc visual-only bên dưới là lịch sử trước master refocus, không mô tả scope hiện tại.
+
+
 # Product MVP ngày 2026-11-29
 
 Refinement chọn lọc từ hai ảnh quét: typography/chapter/CTA và pointer motif riêng ScamMind.

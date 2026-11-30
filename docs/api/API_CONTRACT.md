@@ -1,3 +1,65 @@
+# API refocus additions — ADR-0015 (2026-11-30)
+
+Current boundary configuration: `DEMO_ENABLED=false` không đăng ký /v1/demo/* và không
+import/khởi tạo Mock Partner module; Personal/partner REST + Core vẫn được đăng ký độc lập.
+Default true cho website demo hiện tại. Không đổi `.env`; restart process để áp cấu hình.
+Đây là source separation, chưa thực hiện runtime acceptance của chế độ tắt demo.
+SSE draft nay lọc explicit payment guarantee/authorize/unblock bằng cùng regex reconciliation;
+partner blocked có prefix giữ block. Guardrail heuristic, không bảo đảm ngữ nghĩa mọi câu.
+
+Schema nguồn: `pipelines/scammind/schemas.py`, `entry.py`, `apps/api/mock_partner.py`.
+Giữ messages/status/SSE/revision/idempotency/retention contracts bên dưới. Source implemented,
+chưa runtime acceptance revision này. OpenAPI được FastAPI sinh khi app chạy, không snapshot mới.
+
+| Method/path | Input / auth | Output / semantics |
+| --- | --- | --- |
+| POST /v1/partner/entry | EntryInput + X-Partner-Key backend-only | EntryResult, zero LLM/no AI session |
+| POST /v1/partner/sessions | SessionInput + partner_context + X-Partner-Key, consent | Existing state/access_token; mode forced partner |
+| GET /v1/demo/scenarios | Public | Synthetic fixture metadata, không AI truth |
+| POST /v1/demo/entry | DemoEntryInput | entry, signed attempt_token, server partner_context |
+| POST /v1/demo/sessions | attempt_token, consent, partner_consent=false | Existing session response, common Core |
+| POST /v1/demo/payment-outcome | attempt_token, action, optional session_id + owner token | Mock outcome/source/payment_owner/status, optional outcome_status_url |
+
+X-Partner-Key so sánh constant-time với PARTNER_API_KEY; rỗng =>503 integration not configured,
+sai =>401. Không thay `.env` hoặc lộ key browser. Đây là integration boundary tối thiểu,
+chưa per-tenant production auth. Partner source bị server ép authenticated_partner. Public
+POST /v1/sessions từ chối partner_context hoặc mode partner (403), còn personal/legacy sandbox.
+Không cho browser gửi flags để sửa signed demo context. Owner token bắt buộc với session resource.
+
+EntryInput: transaction(default empty), partner_context(required), purpose_choice optional
+daily/family/purchase/work/investment/other, screening_text<=2000, skip_screening=false,
+user_requested_help=false, language=vi|en. EntryResult: status, requires_ai,
+partner_payment_status, can_skip, question, reason, source=deterministic_entry_policy.
+Statuses: NOT_REQUIRED/QUICK_SCREEN/SCREEN_COMPLETE/AI_INTERVENTION_REQUIRED/PARTNER_BLOCKED/
+USER_REQUESTED_HELP. Không kết quả entry nào authorize payment hoặc chứng minh safety.
+
+PartnerContext: source mock_partner|authenticated_partner, reference1..100 chars,
+payment_status allowed|warning|blocked, mandatory_control none|verify_with_partner,
+warning_message<=500, screening_requested=false. Độc lập transaction.recipient_status.
+Block/mandatory xét trước purpose/skip. Hard block chỉ mở AI khi user xin giúp, vẫn blocked.
+
+DemoEntryInput: scenario_id, attempt_token optional, editable amount>=0 / purpose<=2000 và
+user screening fields như trên. Unknown flags extra-forbid. Receipt HMAC domain-separated,
+expiry1h, gắn reference/context, không URL/log; không phải credential ngân hàng.
+DemoOutcomeInput.action complete|pause|cancel|decline|end. Trước outcome có session: flush/reload
+durable state, kiểm owner/reference/source và processing/final result. complete có thể trả
+partner_blocked, partner_verification_required, paused_by_demo_partner_policy hoặc completed_in_demo.
+User choices trả user_paused/user_cancelled/user_declined_assistance/assistance_ended.
+source=mock_partner, payment_owner=partner; đây là demo outcome, không AI effectiveness.
+Receipt/context invalid422, outcome guard409. Legacy /outcome vẫn là user-reported note,
+không là payment authority. Fast-path outcomes không tạo session hoặc SQL financial data.
+
+State additions optional/default: input.partner_context; Intelligence.cognitive_context,
+clarification_needed=false, clarification_reason; Decision.policy_version=2.0,
+intervention_required=false, intervention_strategy; State.operational_metrics. Cognitive findings
+dùng Finding evidence_id/exact excerpt và validation như facts/risk_signals. Không verified label.
+Các strategy keys trong interventions.json; operational metrics là actual counts/duration khi
+runtime chạy, không kết quả đã đo trong lượt refactor. Không SQL schema migration.
+
+Public state giữ filter: Personal luôn bỏ intelligence; sandbox/partner chỉ trả intelligence
+khi partner_consent. Processing/storage consent không tự cấp report-sharing consent.
+
+
 # API v1
 
 Hardening cập nhật theo ADR-0010. `Transaction.amount` là nullable khi chưa có thông tin.
@@ -31,13 +93,13 @@ sessionStorage, Simulator có con trỏ và metadata riêng trong localStorage.
 Tạo Sandbox mở công khai trong development và production. Personal và Sandbox dùng chung
 visitor/IP limits và ngân sách AI toàn máy chủ. Mỗi session có owner token riêng.
 Personal responses bỏ intelligence report.
-Partner-facing report chỉ hiển thị khi sandbox và partner_consent.
+Partner-facing report chỉ hiển thị khi sandbox/partner và partner_consent.
 
-Frontend **Ghi lại sự việc** lưu tường trình qua `/outcome` với `text`, `revision` và `request_id`. Session GET đọc lại tường trình với owner token. [Frontend và lịch sử](../architecture/FRONTEND.md)
+Legacy report URL (không còn entry navigation) lưu tường trình qua `/outcome` với `text`, `revision` và `request_id`. Session GET đọc lại tường trình với owner token. [Frontend và lịch sử](../architecture/FRONTEND.md)
 
 `TurnInput.language` là tùy chọn với giá trị `vi` hoặc `en`. Khi bỏ qua hay truyền `null`, hệ thống chọn `vi` và giữ tương thích với fingerprint của request cũ. Prompt và phản hồi policy theo ngôn ngữ được chọn. Evidence excerpts được bảo toàn.
 
-GET `/`, `/protect`, `/sandbox` và `/developers` phục vụ cùng HTML native, hỗ trợ reload và deep links. REST contracts giữ nguyên. [Frontend](../architecture/FRONTEND.md)
+GET `/`, `/protect`, `/sandbox` và `/developers` phục vụ cùng HTML native, hỗ trợ reload và deep links. Turn/SSE contracts giữ nguyên; entry/partner/demo additions theo ADR-0015 ở đầu tài liệu. [Frontend](../architecture/FRONTEND.md)
 
 404 gồm session thiếu, hết hạn hoặc token sai. 409 khi revision/key conflict. 422 khi schema/consent
 không hợp lệ. 429 cho rate limit. Provider/validation failure trả state và error=ai_unavailable với
