@@ -1,3 +1,29 @@
+# Current public deployment — context update 2026-11-30
+
+Live https://scammind.pacevant.live, VPS103.77.243.59, native one-worker systemd/user scammind +
+Nginx/Let's Encrypt, source main /opt/scammind. Production runtime env /etc/scammind/runtime.env,
+SSH credentials ignored local/deploy/.env.vps, local product .env được phép thao tác nhưng không
+commit/in secrets. Bootstrap DSN/SSH password không nằm trong service env. Partner backend-only
+key đã cấu hình riêng; DeepSeek/model/DB/session secret/budgets giữ nguyên. Không Docker.
+
+Readiness database/AI ready; SQL TLS/runtime role ít quyền đã kiểm.4 attempts DeepSeek mới,
+28 HTTP +8 browser checks đạt: zero-AI entry/simulator, consent, partner auth/immutable block,
+receipt tampering, replay, SSE, saved state, Enter, reload history, UI deletion. Ba samples
+risk/benign/limited-context, không benchmark/accuracy claim; một collector browser lỗi đã ghi
+trong report, usage không reset. Chỉ xóa synthetic diagnostic sessions, user sessions khác giữ nguyên.
+PaceVant cũ stop/disable, domain cũ410; code/config/data còn để restore khi user yêu cầu.
+
+**Rule lâu dài:** user yêu cầu push → commit/push develop, merge/push main. Main là deploy branch.
+Không auto git pull/restart trên VPS khi push. Chỉ deploy/redeploy khi user yêu cầu rõ ràng.
+Certbot renewal/systemd restart-on-failure không cập nhật code. Không tự chạy benchmark/load/human study.
+
+Authority mới: docs/validation/VPS_DEPLOYMENT_2026-11-30.md,
+docs/deployment/NATIVE_DEPLOYMENT.md, docs/deployment/GIT_RELEASE_WORKFLOW.md và AGENTS.md.
+Các câu “runtime chưa chạy/host chưa deploy/no push/deploy” bên dưới ghi trạng thái **trước**
+authorization deployment; dùng actual report mới cho những runtime cases đã xác minh, không
+suy chúng thành toàn bộ quality/security/production certification. Multi-tenant auth và study vẫn pending.
+
+
 # ScamMind — AI Context hiện tại
 
 Current boundary configuration: `DEMO_ENABLED=false` không đăng ký /v1/demo/* và không

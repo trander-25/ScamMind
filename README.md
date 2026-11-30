@@ -1,3 +1,15 @@
+# ScamMind public demo
+
+**https://scammind.pacevant.live** — native/systemd + Nginx HTTPS, deploy từ `main`.
+Real DeepSeek/SQL/SSE và bounded browser/API smoke đã xác minh; partner payment dữ liệu synthetic
+theo strict Mock boundary, không real payment execution. [Deployment report](docs/validation/VPS_DEPLOYMENT_2026-11-30.md).
+
+Quy tắc: khi được yêu cầu push, cập nhật `develop` rồi merge/push `main`; **chỉ deploy/pull VPS
+khi user yêu cầu deploy lại**, không auto-deploy. [Runbook](docs/deployment/NATIVE_DEPLOYMENT.md)
+· [Git workflow](docs/deployment/GIT_RELEASE_WORKFLOW.md). Giới hạn static-only bên dưới là lịch sử
+của đợt refactor trước authorization deployment, không thay actual report mới.
+
+
 # ScamMind — Context-Adaptive Cognitive Defense
 
 ScamMind giúp người dùng nhận diện sự thao túng và tự kiểm chứng quyết định tài chính.

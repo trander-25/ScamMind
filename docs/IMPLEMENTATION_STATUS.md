@@ -1,3 +1,14 @@
+# Current native deployment — 2026-11-30
+
+https://scammind.pacevant.live đang hoạt động, main clone trên VPS, one-worker systemd/user
+scammind/Nginx/HTTPS. Real SQL TLS/runtime role + DeepSeek inference + SSE + persistence verified.
+28 HTTP checks và8 browser checks nhỏ đạt;4 attempts mới tổng cộng (gồm một browser collector retry),
+không full suite/load/quality benchmark. PaceVant cũ inactive/disabled/HTTP410, source giữ lại.
+[Actual deployment report](validation/VPS_DEPLOYMENT_2026-11-30.md). Push không auto-deploy;
+develop→main khi user yêu cầu push, VPS pull/restart chỉ khi user yêu cầu deploy.
+Các đoạn “chưa runtime/deploy” bên dưới là lịch sử refocus trước authorization mới.
+
+
 # Current refocus status — 2026-11-30
 
 Implemented in source theo ADR-0015: three-layer B2B2C boundary; zero-LLM entry; server Mock

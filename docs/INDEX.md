@@ -1,3 +1,11 @@
+# Current deployment — 2026-11-30
+
+Live: https://scammind.pacevant.live. Native systemd/Nginx/main đã deploy; real SQL/DeepSeek/SSE
+và bounded HTTP/browser smoke đã xác minh. [Actual report](validation/VPS_DEPLOYMENT_2026-11-30.md)
+· [Native operations](deployment/NATIVE_DEPLOYMENT.md) · [Git/deploy rule](deployment/GIT_RELEASE_WORKFLOW.md).
+Các mục static-only/no-runtime bên dưới mô tả đợt refocus trước khi user cấp quyền deploy.
+
+
 # Current product refocus — 2026-11-30
 
 [Architecture](architecture/SYSTEM_ARCHITECTURE.md) · [Mock Partner/Sandbox](architecture/SANDBOX_ARCHITECTURE.md) ·

@@ -1,3 +1,11 @@
+# Demo public hiện tại
+
+Mở https://scammind.pacevant.live. Đã xác minh real API/SQL/DeepSeek/SSE, Enter/history/delete
+và normal no-inference Simulator bằng bounded deployment smoke. [Actual report](validation/VPS_DEPLOYMENT_2026-11-30.md).
+Native đã chạy trên main; không tự cập nhật VPS khi chỉ push code. Các giới hạn static-only
+bên dưới là phạm vi đợt refactor trước deployment, được supersede bởi report mới cho các cases đã chạy.
+
+
 # Hướng dẫn demo ScamMind
 
 2026-11-30. Source refocus B2B2C; API/SQL/AI của revision này chưa được chạy xác minh.

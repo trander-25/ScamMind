@@ -1,3 +1,11 @@
+# Current deployment milestone — 2026-11-30
+
+Native deployment main lên scammind.pacevant.live hoàn tất và bounded HTTP/browser/real AI/SQL
+smoke đạt; PaceVant cũ đã dừng, không xóa project. Quy tắc release được lưu trong AGENTS.md và
+docs/deployment/GIT_RELEASE_WORKFLOW.md. Không tự mở benchmark/human study/P2 hoặc auto-redeploy.
+Report: docs/validation/VPS_DEPLOYMENT_2026-11-30.md. Các no-deploy notes bên dưới là đợt trước.
+
+
 # Product refocus 2026-11-30 — current
 
 P0 source implemented: B2B2C boundary, zero-LLM entry, server-owned partner block/control,
